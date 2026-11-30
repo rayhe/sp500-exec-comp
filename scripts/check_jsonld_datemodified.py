@@ -69,6 +69,13 @@ single re-profile reading inverts the order (all three within
 1.4s, load-sensitive), so the pick stands on the multi-run
 history + freshest state per the 469th note (68) rule, and matches
 the 493rd run's queued pick for shard 2.
+637th review (2026-11-29): S7 asserts the description's hard-coded
+counts (NEO rows, companies, peer nodes/edges, PvP companies/
+company-years, verified %) equal the live data files - the 636th
+fixed the NEO count 7,318 -> 7,330 but the same string's PvP count
+was still stale at 2,466 (wave 38) while wave 39 moved the live
+panel to 2,469, fixed this run; the guard closes the stale-copy
+class instead of another one-off edit.
 """
 import json
 import os
@@ -166,6 +173,68 @@ def static_checks():
     s6 = 'id="dataset-jsonld"' in html
     check("S6 JSON-LD script tag carries id=\"dataset-jsonld\"",
           s6, "" if s6 else "helper lookup id missing from index.html")
+
+    # S7 (637th review, 2026-11-29): the description's hard-coded counts
+    # must equal the live data files. The 636th fixed the NEO count
+    # (7,318 -> 7,330) but the same string's PvP company-year count was
+    # still stale at 2,466 (wave 38) while wave 39 had moved the live
+    # panel to 2,469 - the fourth stale-copy instance in this block, so
+    # the counts are now asserted instead of fixed one-off. Parse the
+    # description's five counts and compare against live recounts.
+    desc = data.get("description") if isinstance(data, dict) else None
+    s7_detail = ""
+    s7 = False
+    if not isinstance(desc, str):
+        s7_detail = "JSON-LD has no string description"
+    else:
+        try:
+            comp = json.load(open(os.path.join(REPO, "data", "compensation.json"),
+                                  encoding="utf-8"))
+            peer = json.load(open(os.path.join(REPO, "data", "peer-network.json"),
+                                  encoding="utf-8"))
+            pvp = json.load(open(os.path.join(REPO, "data", "pay_vs_performance.json"),
+                                 encoding="utf-8"))
+        except OSError as exc:
+            print("INFRA: cannot read a data file for S7: %s" % exc)
+            return 2
+        live_rows = sum(len(c.get("executives", []))
+                        for c in comp.get("companies", []))
+        live_cos = len(comp.get("companies", []))
+        live_nodes = len(peer.get("nodes", []))
+        live_edges = len(peer.get("edges", []))
+        live_pvp_cos = len(pvp.get("companies", {}))
+        live_pvp_cy = sum(len(c.get("years", []))
+                          for c in pvp.get("companies", {}).values())
+        vt = ((comp.get("metadata") or {}).get("data_quality") or {}).get("verified_total")
+        live_pct = ("%.1f" % (100.0 * vt / live_rows)) if vt else None
+        pats = [
+            (r"([\d,]+) named executive officer records", live_rows, "NEO records"),
+            (r"for (\d+) S&P 500 companies", live_cos, "companies"),
+            (r"([\d,]+)-node / ([\d,]+)-edge", (live_nodes, live_edges), "peer network"),
+            (r"(\d+)-company / ([\d,]+) company-year", (live_pvp_cos, live_pvp_cy), "PvP panel"),
+            (r"([\d.]+)% of records verified", live_pct, "verified pct"),
+        ]
+        bad = []
+        for pat, live, label in pats:
+            m = re.search(pat, desc)
+            if not m:
+                bad.append("%s: pattern not found in description" % label)
+                continue
+            if isinstance(live, tuple):
+                got = tuple(int(g.replace(",", "")) for g in m.groups())
+                if got != live:
+                    bad.append("%s: description %s != live %s" % (label, got, live))
+            elif isinstance(live, str):
+                if m.group(1) != live:
+                    bad.append("%s: description %s != live %s" % (label, m.group(1), live))
+            else:
+                if int(m.group(1).replace(",", "")) != live:
+                    bad.append("%s: description %s != live %s"
+                               % (label, m.group(1), live))
+        s7 = not bad
+        s7_detail = "; ".join(bad)
+    check("S7 JSON-LD description counts == live data files (rows/companies/peers/PvP/verified%%)",
+          s7, s7_detail)
 
     return 0
 
