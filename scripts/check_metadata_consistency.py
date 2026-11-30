@@ -1236,6 +1236,17 @@ def check_available_years_proxy_fy(companies, failures):
 # sloppy intro edit does not). A roster add that updates the census but
 # misses the intro would ship a lying headline with every guard green.
 # The assertion now covers the full clause: company count + nodes + edges.
+# 2026-11-30 14:30 PT (646th review): the same class, STILL incompletely
+# covered. Three metadata-level mirrors of metadata.aggregate_stats
+# (mean_ceo_pay 329,481,099, median_ceo_pay 17,188,658, median_worker_pay
+# 82,463) sat stale against the guard-verified aggregate_stats values
+# (331,085,716 / 17,499,399 / 82,819) while section 17 passed, because
+# section 17 recounts aggregate_stats only and section 21 never walked
+# the eight metadata-level duplicates. The 645th synced them by hand;
+# this extension asserts all eight mirrors equal aggregate_stats, so a
+# future aggregate drift fails the commit instead of shipping stale
+# metadata. Section 17 pins aggregate_stats to the live recount, so the
+# parity check transitively pins the mirrors to live data too.
 def check_top_level_duplicate_parity(companies, meta, failures):
     n = sum(len(c.get("executives", [])) for c in companies)
     dq = meta.get("data_quality", {})
@@ -1254,6 +1265,19 @@ def check_top_level_duplicate_parity(companies, meta, failures):
         fail(f"duplicate parity 21: metadata.companies_with_executives="
              f"{meta.get('companies_with_executives')} != recount {n_cwe} -- "
              f"sync or drop the duplicate", failures)
+    # aggregate_stats mirrors: the eight scalars duplicated at metadata
+    # level must equal their guard-verified aggregate_stats counterparts
+    # (section 17 recounts aggregate_stats from live company records).
+    agg = meta.get("aggregate_stats", {})
+    for key in ("total_companies", "companies_with_pay_ratio",
+                "median_ceo_pay", "mean_ceo_pay", "max_ceo_pay",
+                "min_ceo_pay", "median_worker_pay", "median_pay_ratio"):
+        if meta.get(key) != agg.get(key):
+            fail(f"duplicate parity 21: metadata.{key}="
+                 f"{meta.get(key)!r} != aggregate_stats.{key}="
+                 f"{agg.get(key)!r} (recount-exact per section 17) -- "
+                 f"sync the metadata-level mirror to aggregate_stats",
+                 failures)
     # README intro peer-network headline must carry the live counts —
     # the FULL clause: roster company count, then nodes, then edges.
     with open(PEER_JSON_PATH, encoding="utf-8") as f:
