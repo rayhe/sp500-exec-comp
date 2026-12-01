@@ -8,11 +8,17 @@ fetch data.sec.gov submissions and report the latest DEF 14A date +
 accession plus the newest filing of any form. UA per the task body (SEC
 limit 10 req/s); ~0.3s spacing, 8 fetches, seconds of wall time.
 
-Known states (535th/537th notes, re-verified 538th): SKYD and FDXF have
-never filed a DEF 14A; VMRK's latest is the pre-merger EQR 2026-04-14
-proxy; MU/INTU/JBL/COST/ACN latest are their FY2025 proxies (2025-11-25,
-2025-11-26, 2025-12-12, 2025-12-04, 2025-12-12). A latest DEF 14A dated
-after the stored proxy FY is a real enrichment task. Do NOT send
+Known states (535th/537th notes, re-verified 538th; MU/INTU updated 651st):
+SKYD and FDXF have never filed a DEF 14A; VMRK's latest is the pre-merger
+EQR 2026-04-14 proxy; JBL/COST/ACN latest are their FY2025 proxies
+(2025-12-12, 2025-12-04, 2025-12-12). MU's FY2026 proxy 2026-11-24
+(acc 0000723125-26-000034) was ingested in the 582nd review (cd20cc1)
+and INTU's FY2026 proxy 2026-11-25 (acc 0000896878-26-000053) in the
+595th review (f085aac); the 651st review independently re-extracted both
+SCTs and all 24 rows match stored values component-for-component, so a
+latest-DEF-14A date of 2026-11-24 (MU) / 2026-11-25 (INTU) is NOT a new
+enrichment task. A latest DEF 14A dated after the stored proxy FY is a
+real enrichment task. Do NOT send
 Accept-Encoding: gzip: urllib does not decompress it and the parse fails
 with a UTF-8 decode error on the gzip magic bytes (538th lesson)."""
 import json, time, urllib.request
