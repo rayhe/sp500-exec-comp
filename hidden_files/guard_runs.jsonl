@@ -959,3 +959,4 @@
 {"parent":"cf3b088026fa1bfa9a672ed47eeb1c72ec66efcf","tree":"f392b7dd3f7c023a9f6e0afce130e36fb4147a89","guards":239,"hook_sha":"","ts":"2026-12-09T14:34:38Z"}
 {"backfilled":true,"guards":239,"note":"746th review remediation: cf3b088 (guard_runs.jsonl only, 2 insertions) unproven; diff inspected, static suite green this review apart from this proof","parent":"7fd8bbb6ce2f65f475fcf36c8a17d26e5ff0f0ab","tree":"7b5a243b0c91879fa747aa78fc63a7e087f15575","ts":"2026-12-09T17:08:00Z"}
 {"parent":"ee912ec9522b5acd8252b35b6b81382a0a8b2e58","tree":"f392b7dd3f7c023a9f6e0afce130e36fb4147a89","guards":239,"hook_sha":"","ts":"2026-12-09T17:09:31Z"}
+{"parent":"4262476f82b8c4a1707537c03d208f09784a937e","tree":"676287cb6e65fca8b669be84b70311fc699d49f6","guards":239,"hook_sha":"","ts":"2026-12-09T18:37:05Z"}
