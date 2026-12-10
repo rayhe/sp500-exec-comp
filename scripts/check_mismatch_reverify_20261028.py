@@ -188,9 +188,15 @@ def static_checks():
     # NEO sum $89,428,891; 4 overlap rows filing-verbatim, 0 deltas)
     # -> 7325->7330 rows, verified_total 7281->7286, mismatch
     # unchanged at 44.
-    s3 = (len(d["companies"]) == 518 and total == 7330 and mismatch == 44
-          and d["metadata"]["data_quality"]["verified_total"] == 7286)
-    check("S3 counts unchanged (518 / 7330 / mismatch 44 / verified 7286)",
+    # S3 baseline moved 2026-12-09 (750th review): Costco FY2026 SCT
+    # (2026 DEF 14A, filed 2026-12-09) added 5 verified FY2026 rows
+    # (Vachris $14,915,361; Millerchip; Frates; Riel; Polit - FY2026
+    # NEO sum $39,548,159; 8 overlap rows filing-verbatim, 0 deltas)
+    # -> 7330->7335 rows, verified_total 7286->7291, mismatch
+    # unchanged at 44.
+    s3 = (len(d["companies"]) == 518 and total == 7335 and mismatch == 44
+          and d["metadata"]["data_quality"]["verified_total"] == 7291)
+    check("S3 counts unchanged (518 / 7335 / mismatch 44 / verified 7291)",
           s3, "" if s3 else "counts drifted: %d companies, %d rows, %d mismatch"
           % (len(d["companies"]), total, mismatch))
 
