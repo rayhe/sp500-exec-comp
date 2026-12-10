@@ -975,3 +975,6 @@
 {"backfilled": true, "guards": 239, "note": "755th review remediation: 43c135e (754th review, log-entry + guard_runs only, 3 insertions) unproven; diff inspected, shard-3 canary genuine this review (61/61 PASS in-shard)", "parent": "3486ac4dac0c57b5e23ea419d216423b52012727", "tree": "c11fdd99b7efb119d1a4529e30d15b6f9def0045", "ts": "2026-12-10T10:35:29Z"}
 {"guards": 239, "hook_sha": "", "parent": "3486ac4dac0c57b5e23ea419d216423b52012727", "tree": "c11fdd99b7efb119d1a4529e30d15b6f9def0045", "ts": "2026-12-10T10:35:29Z"}
 {"parent":"43c135eef8d23a98a6e8a0d9cefc067bb18ff524","tree":"c11fdd99b7efb119d1a4529e30d15b6f9def0045","guards":239,"hook_sha":"","ts":"2026-12-10T10:37:45Z"}
+{"backfilled": true, "guards": 239, "note": "756th review remediation: 7323dce (755th review, log-entry + guard_runs only, 4 insertions) unproven; diff inspected, shard-4 canary genuine this review (58/58 PASS in-shard)", "parent": "43c135eef8d23a98a6e8a0d9cefc067bb18ff524", "tree": "b3942484b0b7452851b5b585afebcb942d75d68b", "ts": "2026-12-10T13:06:02Z"}
+{"guards": 239, "hook_sha": "", "parent": "43c135eef8d23a98a6e8a0d9cefc067bb18ff524", "tree": "b3942484b0b7452851b5b585afebcb942d75d68b", "ts": "2026-12-10T13:06:02Z"}
+{"parent":"7323dcef532fc11491501ec884854b939d61a827","tree":"b3942484b0b7452851b5b585afebcb942d75d68b","guards":239,"hook_sha":"","ts":"2026-12-10T13:06:02Z"}
