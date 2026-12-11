@@ -1,7 +1,7 @@
 {
  "metadata": {
   "title": "S&P 500 Executive Compensation Data",
-  "description": "518 companies, 7335 NEO records, 517 companies enriched",
+  "description": "518 companies, 7340 NEO records, 517 companies enriched",
   "sources": [
    "SEC EDGAR DEF 14A Proxy Statements (primary)",
    "AFL-CIO Executive Paywatch 2025 (CEO totals, median pay, pay ratios)"
@@ -50,8 +50,8 @@
   "aggregate_stats": {
    "total_companies": 518,
    "companies_with_pay_ratio": 515,
-   "median_ceo_pay": 17499399,
-   "mean_ceo_pay": 331087617,
+   "median_ceo_pay": 17501073,
+   "mean_ceo_pay": 331092841,
    "max_ceo_pay": 158359009867,
    "min_ceo_pay": 2.75,
    "median_worker_pay": 82819,
@@ -171,9 +171,9 @@
   },
   "edgar_coverage": 517,
   "total_companies": 518,
-  "last_updated": "2026-12-09",
-  "total_neo_records": 7335,
-  "title_coverage": "7335/7335",
+  "last_updated": "2026-12-10",
+  "total_neo_records": 7340,
+  "title_coverage": "7340/7340",
   "data_quality": {
    "component_mismatch": 44,
    "def14a_verified_20260907": 63,
@@ -192,13 +192,13 @@
    "def14a_verified_20260928": 44,
    "def14a_verified_20261007": 1,
    "def14a_verified_20261112": 44,
-   "verified": 5833,
+   "verified": 5838,
    "rounding": 0,
-   "verified_total": 7291,
+   "verified_total": 7296,
    "last_audit": "2026-09-28"
   },
-  "median_ceo_pay": 17499399,
-  "mean_ceo_pay": 331087617,
+  "median_ceo_pay": 17501073,
+  "mean_ceo_pay": 331092841,
   "max_ceo_pay": 158359009867,
   "min_ceo_pay": 2.75,
   "say_on_pay_coverage": 512,
@@ -247,9 +247,9 @@
    "def14a_verified_20260928": 44,
    "def14a_verified_20261007": 1,
    "def14a_verified_20261112": 44,
-   "verified": 5833,
+   "verified": 5838,
    "rounding": 0,
-   "verified_total": 7291,
+   "verified_total": 7296,
    "last_audit": "2026-09-28"
   },
   "companies_with_executives": 517,
@@ -257,7 +257,7 @@
   "median_worker_pay": 82819,
   "median_pay_ratio": 198,
   "last_verified": "2026-09-01T09:08:43Z",
-  "total_executives": 7335,
+  "total_executives": 7340,
   "board_independence_count": 499,
   "board_independence_full": 499,
   "last_audit": "2026-09-18",
@@ -287,16 +287,16 @@
    ],
    "note": "BX 3yr complete from 10-K Part III Item 11 SCTs (no DEF 14A ever filed; 2025 10-K 2026-02-27 / 2024 10-K 2024-02-23); FY2023 cross-verified identical across both filings; component-sum verified; last 1yr company resolved"
   },
-  "last_dq_repair": "2026-12-09",
-  "verified_total": 7291,
-  "total_neos": 7335,
+  "last_dq_repair": "2026-12-10",
+  "verified_total": 7296,
+  "total_neos": 7340,
   "phantom_removed": {
-   "cumulative": -1191173514,
+   "cumulative": -1235959262,
    "gross_removed": 3064095898,
-   "restored": 4255269412,
-   "batches": 95,
+   "restored": 4300055160,
+   "batches": 96,
    "since": "2026-09-12",
-   "last_updated": "2026-12-09 17:00 PT",
+   "last_updated": "2026-12-10 14:30 PT",
    "method": "Sum over the 63 DQ-labeled data-repair commits (2026-09-12 to 2026-09-27) of (parent exec-total sum minus commit exec-total sum), computed per git blob. Parser-invented compensation removed counts positive; genuine missing-NEO rows restored filing-verbatim count negative. See goal hidden_files/phantom-counter/cumulative.json for the per-batch table."
   }
  },
@@ -61449,16 +61449,16 @@
    "ticker": "JBL",
    "company_name": "Jabil Inc",
    "ceo_name": "Michael Dastoor",
-   "total_compensation": 16092334,
-   "fiscal_year": 2025,
-   "source": "SEC DEF 14A 2025 — FY2025 CEO",
-   "median_worker_pay": 10191,
-   "pay_ratio": 515,
+   "total_compensation": 18793429,
+   "fiscal_year": 2026,
+   "source": "SEC DEF 14A 2026 — FY2026 CEO",
+   "median_worker_pay": 14276,
+   "pay_ratio": 1316,
    "sector": "Information Technology",
    "data_source": "SEC EDGAR DEF 14A + AFL-CIO",
    "cik": "0000898293",
-   "filing_date": "2025-12-12",
-   "filing_url": "https://www.sec.gov/Archives/edgar/data/898293/000119312525316927/d946966ddef14a.htm",
+   "filing_date": "2026-12-10",
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/898293/000162828026078411/jbl-20261209.htm",
    "executives": [
     {
      "name": "Mark T. Mondello",
@@ -61648,16 +61648,87 @@
      "all_other": 29550,
      "total": 3834555,
      "_total_source": "verified"
+    },
+    {
+     "name": "Michael Dastoor",
+     "title": "Chief Executive Officer",
+     "year": 2026,
+     "salary": 1253973,
+     "bonus": 0,
+     "stock_awards": 13022140,
+     "option_awards": 0,
+     "non_equity_incentive": 4388904,
+     "pension_nqdc": 0,
+     "all_other": 128412,
+     "total": 18793429,
+     "_total_source": "verified"
+    },
+    {
+     "name": "Greg Hebard",
+     "title": "Chief Financial Officer",
+     "year": 2026,
+     "salary": 726353,
+     "bonus": 0,
+     "stock_awards": 2601697,
+     "option_awards": 0,
+     "non_equity_incentive": 1743248,
+     "pension_nqdc": 0,
+     "all_other": 33387,
+     "total": 5104685,
+     "_total_source": "verified"
+    },
+    {
+     "name": "Steven D. Borges",
+     "title": "Executive Vice President, Global Business Units",
+     "year": 2026,
+     "salary": 766681,
+     "bonus": 0,
+     "stock_awards": 2280752,
+     "option_awards": 0,
+     "non_equity_incentive": 1840035,
+     "pension_nqdc": 0,
+     "all_other": 63909,
+     "total": 4951377,
+     "_total_source": "verified"
+    },
+    {
+     "name": "Matthew Crowley",
+     "title": "Executive Vice President, Global Business Units",
+     "year": 2026,
+     "salary": 754748,
+     "bonus": 0,
+     "stock_awards": 5898093,
+     "option_awards": 0,
+     "non_equity_incentive": 1811395,
+     "pension_nqdc": 0,
+     "all_other": 9230,
+     "total": 8473466,
+     "_total_source": "verified"
+    },
+    {
+     "name": "Andrew Priestley",
+     "title": "Executive Vice President, Chief Operations Officer",
+     "year": 2026,
+     "salary": 742228,
+     "bonus": 0,
+     "stock_awards": 4898373,
+     "option_awards": 0,
+     "non_equity_incentive": 1781348,
+     "pension_nqdc": 0,
+     "all_other": 40842,
+     "total": 7462791,
+     "_total_source": "verified"
     }
    ],
    "neo_count": 5,
    "available_years": [
+    2026,
     2025,
     2024,
     2023
    ],
-   "total_neo_compensation": 39378602,
-   "proxy_fiscal_year": 2025,
+   "total_neo_compensation": 44785748,
+   "proxy_fiscal_year": 2026,
    "say_on_pay": {
     "approval_pct": 97.18,
     "votes_for": 84693456,
@@ -61675,11 +61746,14 @@
     ]
    },
    "board_independence": {
-    "total_directors": 10,
+    "total_directors": 9,
     "independent_directors": 8,
-    "independence_pct": 80.0,
+    "independence_pct": 88.9,
     "chair_independent": true,
-    "lead_independent_director": true
+    "lead_independent_director": false,
+    "source": "DEF 14A 2026-12-10: independent directors Ansari, Chandrasekaran, Edman, Holland, Plant, Raymund, Skillern, Tyagarajan (8 of 9); Steven A. Raymund independent Chairman since Jan 2026 (formerly Lead Independent Director, no separate lead); Mondello no longer a nominee",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/898293/000162828026078411/jbl-20261209.htm",
+    "confidence": "high"
    }
   },
   {
@@ -125396,5 +125470,5 @@
    "_index_note": "Added 2026-09-21 (Sept quarterly rebalance; merger of equals of AvalonBay Communities and Equity Residential closed 2026-08-17). Re-checked EDGAR submissions for CIK 906107 on 2026-09-30: no post-merger Vivmark DEF 14A yet (latest DEF 14A on the CIK is the EQR 2026 pre-merger proxy, filed 2026-04-14, accession 0001193125-26-155007). Queued for enrichment when first proxy files. Re-checked 2026-10-04: still no post-merger Vivmark DEF 14A (CIK 906107 shows only Sept 2026 8-Ks and insider forms; no DEF 14A). Remains queued for enrichment when first proxy files. Re-checked 2026-10-06: still no post-merger Vivmark DEF 14A (CIK 906107 latest DEF 14A remains the 2026-04-14 pre-merger EQR proxy, acc. 0001193125-26-155007; recent filings 8-K/144/3/A/4 only). Re-checked 2026-10-07: still no post-merger Vivmark DEF 14A (CIK 906107 latest DEF 14A remains the 2026-04-14 pre-merger EQR proxy, acc. 0001193125-26-155007; recent filings 3/A, 144, 8-K, 4 only). Re-checked 2026-10-25: still no post-merger Vivmark DEF 14A (CIK 906107 latest DEF 14A remains the 2026-04-14 pre-merger EQR proxy, acc. 0001193125-26-155007). Re-checked 2026-10-26: still no post-merger Vivmark DEF 14A (CIK 906107 latest DEF 14A remains the 2026-04-14 pre-merger EQR proxy, acc. 0001193125-26-155007; EDGAR now lists the registrant as VIVMARK RESIDENTIAL, ticker VMRK). Re-checked 2026-10-27: still no post-merger Vivmark DEF 14A (CIK 906107 latest DEF 14A remains the 2026-04-14 pre-merger EQR proxy, acc. 0001193125-26-155007; recent filings 3/A, 144, 8-K only). Re-checked 2026-10-28: still no post-merger Vivmark DEF 14A (CIK 906107 latest DEF 14A remains the 2026-04-14 pre-merger EQR proxy, acc. 0001193125-26-155007; most recent filings 2026-09-24 3/A and 144, no filings after that date in EDGAR submissions). Re-checked 2026-10-29: still no post-merger Vivmark DEF 14A (CIK 906107 latest DEF 14A remains the 2026-04-14 pre-merger EQR proxy, acc. 0001193125-26-155007; recent filings 3/A, 144, 8-K, 4 only). Re-checked 2026-10-31: still no post-merger Vivmark DEF 14A (CIK 906107 latest DEF 14A remains the 2026-04-14 pre-merger EQR proxy, acc. 0001193125-26-155007; recent filings 2026-09-24 3/A and 144, 2026-09-17/16 8-K, no filings after 2026-09-24 in EDGAR submissions). Re-checked 2026-11-03: still no post-merger Vivmark DEF 14A (CIK 906107 latest DEF 14A remains the 2026-04-14 pre-merger EQR proxy, acc. 0001193125-26-155007; EDGAR submissions window still ends 2026-09-24, latest filings 3/A and 144; no post-merger proxy expected before the spring 2027 proxy season. Re-checked 2026-11-05: still no post-merger Vivmark DEF 14A (CIK 906107 latest DEF 14A remains the 2026-04-14 pre-merger EQR proxy, acc. 0001193125-26-155007; new filings today 2026-11-05 are a 144 and an 8-K only). Re-checked 2026-11-06: still no post-merger Vivmark DEF 14A (CIK 906107 latest DEF 14A remains the 2026-04-14 pre-merger EQR proxy, acc. 0001193125-26-155007; new filings 2026-11-05 are a 144 and an 8-K, and 2026-11-06 a 144 only, acc. 0001959173-26-007823). EDGAR DEF 14A sweep Nov 1-6 (42 filings) and 10-K/A sweep Nov 1-6 (19 filings) found zero roster matches, so no FY2026 proxy enrichment this week. Re-checked 2026-11-07: still no post-merger Vivmark DEF 14A (CIK 906107 latest DEF 14A remains the 2026-04-14 pre-merger EQR proxy, acc. 0001193125-26-155007; latest filing 8-K 2026-11-05). Remains queued for enrichment when first proxy files. Re-checked 2026-11-10: still no post-merger Vivmark DEF 14A (CIK 906107 latest DEF 14A remains the 2026-04-14 pre-merger EQR proxy, acc. 0001193125-26-155007; latest filing 10-Q 2026-11-09, acc. 0001193125-26-453735, plus 8-K 2026-11-05 and 144s). Remains queued for enrichment when first proxy files. Re-checked 2026-11-20: still no post-merger Vivmark DEF 14A (CIK 906107 latest DEF 14A remains the 2026-04-14 pre-merger EQR proxy, acc. 0001193125-26-155007; new filings since 2026-11-10: SCHEDULE 13G/A 2026-11-12, 8-Ks 2026-11-13/16/20, Form 4s 2026-11-13/17/18, 144s 2026-11-10/13/16; no DEF 14A). Remains queued for enrichment when first proxy files (first proxy expected spring 2027 proxy season)."
   }
  ],
- "last_updated": "2026-12-09"
+ "last_updated": "2026-12-10"
 }

@@ -194,9 +194,15 @@ def static_checks():
     # NEO sum $39,548,159; 8 overlap rows filing-verbatim, 0 deltas)
     # -> 7330->7335 rows, verified_total 7286->7291, mismatch
     # unchanged at 44.
-    s3 = (len(d["companies"]) == 518 and total == 7335 and mismatch == 44
-          and d["metadata"]["data_quality"]["verified_total"] == 7291)
-    check("S3 counts unchanged (518 / 7335 / mismatch 44 / verified 7291)",
+    # S3 baseline moved 2026-12-10 (761st review): Jabil FY2026 SCT
+    # (2026 DEF 14A, filed 2026-12-10) added 5 verified FY2026 rows
+    # (Dastoor $18,793,429; Hebard; Borges; Crowley; Priestley -
+    # FY2026 NEO sum $44,785,748; 7 overlap rows filing-verbatim,
+    # 0 deltas) -> 7335->7340 rows, verified_total 7291->7296,
+    # mismatch unchanged at 44.
+    s3 = (len(d["companies"]) == 518 and total == 7340 and mismatch == 44
+          and d["metadata"]["data_quality"]["verified_total"] == 7296)
+    check("S3 counts unchanged (518 / 7340 / mismatch 44 / verified 7296)",
           s3, "" if s3 else "counts drifted: %d companies, %d rows, %d mismatch"
           % (len(d["companies"]), total, mismatch))
 

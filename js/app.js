@@ -21228,13 +21228,13 @@ function setupDualSparklineTooltips() {
                 '<li><strong>component_mismatch</strong> — The filing\'s own components don\'t sum to its printed total; stored verbatim, flagged for transparency.</li>' +
                 '</ol>' +
                 '<div id="dataq-coverage-block"><h4>Coverage (last audit 2026-09-28)</h4>' +
-                '<p>7,291 of 7,335 NEO rows verified (99.4%): 0 rounding, 0 recomputed, 44 component_mismatch — the remaining rows are honestly labeled, not silently dropped.</p></div>' +
+                '<p>7,296 of 7,340 NEO rows verified (99.4%): 0 rounding, 0 recomputed, 44 component_mismatch — the remaining rows are honestly labeled, not silently dropped.</p></div>' +
                 '<div id="dataq-phantom-block"><h4>Phantom compensation removed (as of the 2026-09-28 screen)</h4>' +
-                '<p>$3,064,095,898 of parser-invented compensation removed across 95 re-verification batches since 2026-09-12, partly offset by $4,255,269,412 of genuine missing NEO rows restored filing-verbatim. Net: $-1,191,173,514.</p></div>' +
+                '<p>$3,064,095,898 of parser-invented compensation removed across 96 re-verification batches since 2026-09-12, partly offset by $4,300,055,160 of genuine missing NEO rows restored filing-verbatim. Net: $-1,235,959,262.</p></div>' +
                 '<div id="dataq-pvp-block"><h4>Pay vs Performance coverage</h4>' +
                 '<p id="dataq-pvp-counts">Coverage counts render live when the PvP dataset loads. The tickers with principled PvP exclusions (delisted/take-private, filer-side XBRL errors, Item 402(v)-exempt, same-issuer duplicates, and one merger-registrant deferral) are each noted with their filing-grounded reason on the company\'s detail panel.</p></div>' +
                 '<div id="dataq-payratio-block"><h4>Pay ratio methodology</h4>' +
-                '<p id="dataq-payratio-counts">As of the 2026-12-09 screen: 121 of 515 screened companies\' disclosed ratios match <code>total_compensation / median_worker_pay</code> within 3% tolerance; 2 cluster near 2x, 13 near 0.5x, 379 differ otherwise.</p>' +
+                '<p id="dataq-payratio-counts">As of the 2026-12-10 screen: 122 of 515 screened companies\' disclosed ratios match <code>total_compensation / median_worker_pay</code> within 3% tolerance; 2 cluster near 2x, 13 near 0.5x, 378 differ otherwise.</p>' +
                 '<p>Ratios are rendered <strong>as disclosed</strong> from proxy Item 402(u) and never recomputed from the SCT total shown on this site. Deviations are a methodology class, not a data error: the disclosed ratio uses the pay-ratio table\'s CEO-pay figure, which can differ from the anchor-year SCT total.</p>' +
                 '<p>Deviation sources, spot-verified:</p>' +
                 '<ul class="pvp-exclusion-list">' +

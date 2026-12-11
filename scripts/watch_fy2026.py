@@ -10,8 +10,11 @@ limit 10 req/s); ~0.3s spacing, 8 fetches, seconds of wall time.
 
 Known states (535th/537th notes, re-verified 538th; MU/INTU updated 651st):
 SKYD and FDXF have never filed a DEF 14A; VMRK's latest is the pre-merger
-EQR 2026-04-14 proxy; JBL/ACN latest are their FY2025 proxies
-(2025-12-12 each). COST's FY2026 proxy 2026-12-09
+EQR 2026-04-14 proxy; ACN's latest is its FY2025 proxy
+(2025-12-12). JBL's FY2026 proxy 2026-12-10
+(acc 0001628280-26-078411) was ingested in the 761st review, so a
+latest-DEF-14A date of 2026-12-10 (JBL) is NOT a new task.
+COST's FY2026 proxy 2026-12-09
 (acc 0000909832-26-000176) was ingested in the 750th review, so a
 latest-DEF-14A date of 2026-12-09 (COST) is NOT a new task. MU's FY2026 proxy 2026-11-24
 (acc 0000723125-26-000034) was ingested in the 582nd review (cd20cc1)
