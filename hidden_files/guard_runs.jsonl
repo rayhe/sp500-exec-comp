@@ -758,7 +758,6 @@
 {"backfilled":true,"guards":238,"hook_sha":"","parent":"f085aac6184dcc1986ea170db1e6c12eff271042","tree":"8132b072d0ddfa393eb66711608264ec8f38d90c","ts":"2026-11-26T10:34:29Z"}
 {"backfilled":true,"guards":238,"hook_sha":"","parent":"2ac654a8ccf0b3c1e1aa1d5e9544a7c3fe0365f6","tree":"0199a81ca980077a177a5002f09d8c4ce72e96a1","ts":"2026-11-26T13:01:59Z"}
 {"parent":"9ad697acbf15e06399656d0972a51d9b73653a30","tree":"692acdea9b87355e31553640441b53242636062c","guards":238,"hook_sha":"","ts":"2026-11-26T14:41:36Z"}
-
 {"backfilled":true,"guards":238,"hook_sha":"","parent":"9ad697acbf15e06399656d0972a51d9b73653a30","tree":"692acdea9b87355e31553640441b53242636062c","ts":"2026-11-26T14:42:04Z"}
 {"parent":"853236a4ee581911ca305ab746296b968f9d8061","tree":"7e61c68758de6aa78226766df9cecd7ccd42e0b6","guards":238,"hook_sha":"","ts":"2026-11-26T17:04:50Z"}
 {"backfilled":true,"guards":238,"hook_sha":"","parent":"853236a4ee581911ca305ab746296b968f9d8061","tree":"7e61c68758de6aa78226766df9cecd7ccd42e0b6","ts":"2026-11-26T17:05:38Z"}
@@ -1046,3 +1045,4 @@
 {"backfilled":true,"guards":239,"note":"819th review remediation: ef75415 (818th review, log-entry + guard_runs only) unproven; diff inspected, shard-3 canary genuine this review (61/61 PASS + 0 FAIL + 0 INFRA in-shard)","parent":"044dc2fd8f1444a8c37bdf8461a5a6efd5cda769","tree":"c906498890fe86131a0330048d8c01ef6bad8ee0","ts":"2026-12-15T18:36:30Z"}
 {"backfilled":true,"guards":239,"note":"820th review remediation: 2c43c1f (819th review, log-entry + guard_runs only, 2 insertions) unproven; diff inspected, shard-4 canary genuine this review (57/58 PASS + 1 FAIL stub in-shard)","parent":"ef754152e6e7bfa06d2e03b35f0a5edcb857b06a","tree":"64676b96ab25820be88bc49b1ed028409edf6b5d","ts":"2026-12-15T21:09:32Z"}
 {"backfilled":true,"guards":239,"note":"821st review remediation: 7e591ad (820th review, log-entry + guard_runs only, 2 insertions) unproven; diff inspected, shard-1 canary genuine this review (63/63 PASS + 0 FAIL + 0 INFRA in-shard)","parent":"2c43c1f34b80ec068a6b69625b2a43604c1aac6f","tree":"1f9defc8949d49beb85290c4e5eb4ee83a4ea535","ts":"2026-12-15T22:35:40Z"}
+{"backfilled":true,"guards":239,"note":"822nd review remediation: 412ea09 (821st review, log-entry + guard_runs only, 2 insertions) unproven; diff inspected, shard-2 canary genuine this review (55/57 PASS + 0 FAIL + 2 INFRA hook pair in-shard)","parent":"7e591ad5621ed0a7bcb0cfe85a5f5fa7e90fd250","tree":"59343f593461839d26a204cfe02966b459302213","ts":"2026-12-16T01:01:34Z"}
