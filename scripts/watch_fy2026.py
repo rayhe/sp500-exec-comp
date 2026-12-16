@@ -49,8 +49,16 @@ for ticker, cik in WATCH.items():
     accs = rec.get("accessionNumber", [])
     def14a = [(d, a) for f, d, a in zip(forms, dates, accs) if f == "DEF 14A"]
     latest = def14a[0] if def14a else None
+    # 828th review: ACN filed a PRE 14A 2026-12-07 (acc 0001308179-26-000443)
+    # that this DEF-only watch never surfaced. A PRE 14A newer than the latest
+    # DEF 14A means the definitive proxy (and its SCT) is imminent: report it.
+    pre14a = [(d, a) for f, d, a in zip(forms, dates, accs) if f == "PRE 14A"]
+    latest_pre = pre14a[0] if pre14a else None
+    pre_note = ""
+    if latest_pre and (not latest or latest_pre[0] > latest[0]):
+        pre_note = " | PRE 14A PENDING %s acc %s (DEF imminent)" % latest_pre
     newest_any = (forms[0], dates[0]) if forms else (None, None)
-    print("%s: latest DEF 14A %s acc %s | newest filing %s %s | n DEF 14A in recent: %d"
+    print("%s: latest DEF 14A %s acc %s | newest filing %s %s | n DEF 14A in recent: %d%s"
           % (ticker, latest[0] if latest else "NONE", latest[1] if latest else "-",
-             newest_any[0], newest_any[1], len(def14a)))
+             newest_any[0], newest_any[1], len(def14a), pre_note))
     time.sleep(0.3)
