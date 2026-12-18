@@ -200,9 +200,15 @@ def static_checks():
     # FY2026 NEO sum $44,785,748; 7 overlap rows filing-verbatim,
     # 0 deltas) -> 7335->7340 rows, verified_total 7291->7296,
     # mismatch unchanged at 44.
-    s3 = (len(d["companies"]) == 518 and total == 7340 and mismatch == 44
-          and d["metadata"]["data_quality"]["verified_total"] == 7296)
-    check("S3 counts unchanged (518 / 7340 / mismatch 44 / verified 7296)",
+    # S3 baseline moved 2026-12-17 (848th review): December FY2026
+    # batches landed without moving this pin - 845th review V/APD/DHI/
+    # EMR/HRL/TSN/BDX +37 rows (mismatch 44->50, verified 7296->7327),
+    # 846th review ACN +5 verified rows, 847th review J +6 rows
+    # (mismatch 50->53, verified 7332->7335) -> 7340->7388 rows,
+    # verified_total 7296->7335, mismatch 44->53.
+    s3 = (len(d["companies"]) == 518 and total == 7388 and mismatch == 53
+          and d["metadata"]["data_quality"]["verified_total"] == 7335)
+    check("S3 counts unchanged (518 / 7388 / mismatch 53 / verified 7335)",
           s3, "" if s3 else "counts drifted: %d companies, %d rows, %d mismatch"
           % (len(d["companies"]), total, mismatch))
 
