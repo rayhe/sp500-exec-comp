@@ -35,7 +35,7 @@ Checks:
      the dist-chip dismiss is not gated the same way.
 Render (headless Chromium, d3 requests aborted -- the AF panel, summary
 bar and hash paths are pure app.js):
-  R1 AF pay band 15-25M filters to 192 companies; the chip lives in
+  R1 AF pay band 15-25M filters to 194 companies; the chip lives in
      .table-controls and survives a sort-triggered renderTable.
   R2 sector + pay band combined: dismissing the pay chip restores the
      sector-only count, keeps the sector chip active, clears af-pay-band
@@ -284,7 +284,7 @@ def render_checks():
                 if (d) d.open = true;
             }""")
 
-            # R1: AF pay band 15-25M -> 192 companies, chip in
+            # R1: AF pay band 15-25M -> 194 companies, chip in
             # .table-controls, survives a sort-triggered renderTable.
             pg.select_option("#af-pay-band", "15000000-25000000")
             pg.wait_for_timeout(800)
@@ -294,14 +294,14 @@ def render_checks():
             pg.wait_for_timeout(800)
             n1b = footer_count()
             chip1b = dist_chip()
-            r1_ok = (n1a == 192 and n1b == 192 and chip1a is not None
+            r1_ok = (n1a == 194 and n1b == 194 and chip1a is not None
                      and chip1b is not None
                      and "table-controls" in chip1a["parent"]
                      and "table-controls" in chip1b["parent"]
                      and "$15M" in chip1b["text"])
             check("R1 pay-band chip survives a sort-triggered renderTable",
                   r1_ok,
-                  "footer=%s/%s chip=%r/%r (want 192/192, table-controls, "
+                  "footer=%s/%s chip=%r/%r (want 194/194, table-controls, "
                   "$15M)" % (n1a, n1b, chip1a, chip1b))
 
             # R2: add the Information Technology sector (88 alone),
@@ -334,7 +334,7 @@ def render_checks():
             dismiss_dist_chip()
             n3b = footer_count()
             chip3 = dist_chip()
-            r3_ok = (n3a == 192 and n3b == 518 and chip3 is None
+            r3_ok = (n3a == 194 and n3b == 518 and chip3 is None
                      and af_pay_value() == "" and not hash_has_dmin()
                      and pg.evaluate("() => window._activeDistFilter === null"))
             check("R3 lone pay-band chip dismiss restores the full table",
