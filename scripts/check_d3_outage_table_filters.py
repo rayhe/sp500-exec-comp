@@ -100,6 +100,7 @@ note (27) checked).
 Test hook: SP500_REPO env var overrides the repo path (used only to
 prove the guard FAILS on a pre-fix tree).
 """
+import json
 import os
 import re
 import socket
@@ -281,8 +282,18 @@ def render_checks():
             }""")
             pg.wait_for_timeout(1200)
             n1 = footer_count()
+            # 915th review: derive the bucket count from the data instead
+            # of hardcoding it. The 914th ATO/BEN/ROK FY2026 ingest moved
+            # two companies out of [100,200) (175 -> 173) and the stale
+            # literal failed R1 even though filtering worked. Bucket
+            # semantics match filterByRatioBucket: min <= ratio < max.
+            with open(os.path.join(REPO, "data", "compensation.json")) as f:
+                companies = json.load(f)["companies"]
+            want1 = sum(1 for c in companies
+                        if c.get("pay_ratio") is not None
+                        and 100 <= c["pay_ratio"] < 200)
             check("R1 ratio-bar click filters table with d3 unavailable",
-                  n1 == 175, "footer count=%s (want 175)" % n1)
+                  n1 == want1, "footer count=%s (want %s)" % (n1, want1))
 
             # R2: sector-chip click filters the table with d3 unavailable.
             pg.evaluate("() => { location.hash = ''; }")
@@ -325,7 +336,7 @@ def render_checks():
             check("R5 zero page errors across the render half",
                   len(errors) == 0, "; ".join(errors[:3]) if errors else "")
             browser.close()
-            return (n1 == 175 and 0 < n2 < 518 and 0 < n3 < 518 and chip3
+            return (n1 == want1 and 0 < n2 < 518 and 0 < n3 < 518 and chip3
                     and theme_before != theme_after and len(errors) == 0)
     finally:
         server.terminate()
