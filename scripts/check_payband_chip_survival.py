@@ -35,7 +35,10 @@ Checks:
      the dist-chip dismiss is not gated the same way.
 Render (headless Chromium, d3 requests aborted -- the AF panel, summary
 bar and hash paths are pure app.js):
-  R1 AF pay band 15-25M filters to 194 companies; the chip lives in
+  R1 AF pay band 15-25M filters to the data-derived count (917th
+     review: was hard-coded 194, stale after the 914th/917th ingests
+     moved anchors across the band edge; now counted from
+     data/compensation.json); the chip lives in
      .table-controls and survives a sort-triggered renderTable.
   R2 sector + pay band combined: dismissing the pay chip restores the
      sector-only count, keeps the sector chip active, clears af-pay-band
@@ -284,7 +287,7 @@ def render_checks():
                 if (d) d.open = true;
             }""")
 
-            # R1: AF pay band 15-25M -> 194 companies, chip in
+            # R1: AF pay band 15-25M -> data-derived count, chip in
             # .table-controls, survives a sort-triggered renderTable.
             pg.select_option("#af-pay-band", "15000000-25000000")
             pg.wait_for_timeout(800)
@@ -294,15 +297,24 @@ def render_checks():
             pg.wait_for_timeout(800)
             n1b = footer_count()
             chip1b = dist_chip()
-            r1_ok = (n1a == 194 and n1b == 194 and chip1a is not None
+            import json as _json, os as _os
+            _data = _json.load(open(_os.path.join(
+                _os.path.dirname(_os.path.dirname(
+                    _os.path.abspath(__file__))),
+                "data", "compensation.json")))
+            want_band = sum(1 for c in _data["companies"]
+                            if 15000000 <= c["total_compensation"]
+                            <= 25000000)
+            r1_ok = (n1a == want_band and n1b == want_band and chip1a is not None
                      and chip1b is not None
                      and "table-controls" in chip1a["parent"]
                      and "table-controls" in chip1b["parent"]
                      and "$15M" in chip1b["text"])
             check("R1 pay-band chip survives a sort-triggered renderTable",
                   r1_ok,
-                  "footer=%s/%s chip=%r/%r (want 194/194, table-controls, "
-                  "$15M)" % (n1a, n1b, chip1a, chip1b))
+                  "footer=%s/%s chip=%r/%r (want %d/%d, table-controls, "
+                  "$15M)" % (n1a, n1b, chip1a, chip1b,
+                             want_band, want_band))
 
             # R2: add the Information Technology sector (88 alone),
             # then dismiss the pay chip: sector-only count returns,
@@ -334,7 +346,7 @@ def render_checks():
             dismiss_dist_chip()
             n3b = footer_count()
             chip3 = dist_chip()
-            r3_ok = (n3a == 194 and n3b == 518 and chip3 is None
+            r3_ok = (n3a == want_band and n3b == 518 and chip3 is None
                      and af_pay_value() == "" and not hash_has_dmin()
                      and pg.evaluate("() => window._activeDistFilter === null"))
             check("R3 lone pay-band chip dismiss restores the full table",
