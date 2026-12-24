@@ -211,9 +211,14 @@ def static_checks():
     # pin - +16 NEO rows (15 foot-exact verified, BEN Murphy $1
     # filing-side rounding as component_mismatch) -> 7388->7404
     # rows, verified_total 7335->7350, mismatch 53->54.
-    s3 = (len(d["companies"]) == 518 and total == 7404 and mismatch == 54
-          and d["metadata"]["data_quality"]["verified_total"] == 7350)
-    check("S3 counts unchanged (518 / 7404 / mismatch 54 / verified 7350)",
+    # S3 baseline moved 2026-12-23 (920th review): 917th review SMCI
+    # FY2026 DEF 14A ingest (filed 2026-12-23, acc
+    # 0001375365-26-000029) landed without moving this pin - +5 NEO
+    # rows, all foot-exact verified -> 7404->7409 rows,
+    # verified_total 7350->7355, mismatch unchanged at 54.
+    s3 = (len(d["companies"]) == 518 and total == 7409 and mismatch == 54
+          and d["metadata"]["data_quality"]["verified_total"] == 7355)
+    check("S3 counts unchanged (518 / 7409 / mismatch 54 / verified 7355)",
           s3, "" if s3 else "counts drifted: %d companies, %d rows, %d mismatch"
           % (len(d["companies"]), total, mismatch))
 
