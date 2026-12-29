@@ -95,6 +95,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/modern.css">
     <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
     <!-- d3 CDN fallback chain: jsdelivr -> unpkg -> cdnjs (pinned 7.9.0, latest d3 7.x).
          document.write is safe here: these execute synchronously during <head>
@@ -144,6 +145,11 @@
             <a class="section-nav-link" href="#trends-section" data-section="trends-section">Trends</a>
         </div>
     </nav>
+
+    <div class="ledger-hero">
+        <p class="ledger-hero-sentence" id="ledger-hero-sentence">Executive pay, traced to the filing.</p>
+        <p class="ledger-provenance">FY2025 &middot; 518 companies &middot; 7,355 of 7,409 rows verified against SEC DEF 14A</p>
+    </div>
 
     <section class="metrics-strip" id="metrics-strip" role="region" aria-label="Key compensation metrics" tabindex="-1">
         <div class="metric-card">
@@ -1109,5 +1115,6 @@
 
     <script src="js/charts.js"></script>
     <script src="js/advanced-filters.js"></script>
+    <script src="js/modern.js"></script>
 </body>
 </html>
