@@ -148,6 +148,23 @@ tbody tr.selected{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 .sbr-row td:first-child b{color:var(--accent)}
 [data-theme="light"] .scatter-brush-results{background:color-mix(in srgb,var(--accent) 5%,transparent);border-color:color-mix(in srgb,var(--accent) 24%,transparent)}
 [data-theme="light"] .sbr-row:hover,[data-theme="light"] .sbr-row:focus-visible{background:color-mix(in srgb,var(--accent) 6%,transparent)}
+/* Sector-analytics rows/sort headers and network global-stats
+   clickable/active states still hardcode the pre-redesign cyan in
+   style.css (row hover/focus/active fill + outline, light sort-header
+   cyan, ngs hover/focus/active fill + active label). Re-state warm at
+   matching specificity; semantic eq/ratio colors preserved. */
+.sector-analytics-row:hover,.sector-analytics-row:focus-visible{background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.sector-analytics-row.sa-active{background:color-mix(in srgb,var(--accent) 12%,transparent);outline:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+[data-theme="light"] .sa-sortable:hover,[data-theme="light"] .sa-sortable.sa-sorted-asc,[data-theme="light"] .sa-sortable.sa-sorted-desc,[data-theme="light"] .sa-sortable.sa-sorted-asc::after,[data-theme="light"] .sa-sortable.sa-sorted-desc::after{color:var(--accent)}
+[data-theme="light"] .sa-sortable:focus-visible{outline-color:var(--accent)}
+[data-theme="light"] .sector-analytics-row:hover,[data-theme="light"] .sector-analytics-row:focus-visible{background:color-mix(in srgb,var(--accent) 5%,transparent)}
+[data-theme="light"] .sector-analytics-row.sa-active{background:color-mix(in srgb,var(--accent) 8%,transparent);outline-color:color-mix(in srgb,var(--accent) 20%,transparent)}
+.ngs-stat-clickable:hover,.ngs-stat-clickable:focus-visible{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.ngs-stat-active{background:color-mix(in srgb,var(--accent) 15%,transparent)}
+.ngs-stat-active .ngs-label{color:color-mix(in srgb,var(--accent) 80%,transparent)}
+[data-theme="light"] .ngs-stat-clickable:hover,[data-theme="light"] .ngs-stat-clickable:focus-visible{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+[data-theme="light"] .ngs-stat-active{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+[data-theme="light"] .ngs-stat-active .ngs-label{color:color-mix(in srgb,var(--accent) 90%,transparent)}
 .metrics-strip{gap:0;padding:18px 32px 8px;border-bottom:1px solid var(--border)}
 .metric-card{background:transparent;border:none;border-top:1px solid var(--border);border-radius:0;padding:16px 18px 14px 0}
 .metric-card:hover{background:transparent;transform:none;box-shadow:none;border-top-color:var(--accent)}
