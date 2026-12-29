@@ -31,6 +31,21 @@ header h1{font-family:Georgia,'Times New Roman',serif;font-size:2.1rem;font-weig
 .section-nav{backdrop-filter:none;border-bottom:1px solid var(--border)}
 .section-nav-link{padding:12px 14px;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em}
 .section-nav-link.active{color:var(--text-primary);border-bottom:3px solid var(--accent)}
+/* style.css light rules ([data-theme="light"] .section-nav-link.active /
+   .badge.accent, hardcoded #0077b6 blue) outrank the overlay rules above
+   on specificity, so light theme kept the old blue nav + cyan Live Data
+   badge against the warm ledger palette. Re-state at matching
+   specificity here. Nav backdrop/fades were pure white, not cream. */
+[data-theme="light"] .section-nav{background:color-mix(in srgb,var(--bg-primary) 92%,transparent)}
+[data-theme="light"] .section-nav::before{background:linear-gradient(to right,color-mix(in srgb,var(--bg-primary) 92%,transparent) 0%,transparent 100%)}
+[data-theme="light"] .section-nav::after{background:linear-gradient(to left,color-mix(in srgb,var(--bg-primary) 92%,transparent) 0%,transparent 100%)}
+[data-theme="light"] .section-nav-link.active{color:var(--text-primary);border-bottom-color:var(--accent)}
+[data-theme="light"] .badge.accent{background:transparent;color:var(--text-muted);border-color:var(--border)}
+/* Metric sparklines hardcode cyan stroke/fill as SVG presentation
+   attributes in app.js; CSS overrides presentation attributes, so the
+   trend lines follow the theme accent in both themes. */
+.metric-trend svg polyline{stroke:var(--accent)}
+.metric-trend svg circle{fill:var(--accent)}
 .metrics-strip{gap:0;padding:18px 32px 8px;border-bottom:1px solid var(--border)}
 .metric-card{background:transparent;border:none;border-top:1px solid var(--border);border-radius:0;padding:16px 18px 14px 0}
 .metric-card:hover{background:transparent;transform:none;box-shadow:none;border-top-color:var(--accent)}
