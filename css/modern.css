@@ -114,6 +114,24 @@ tbody tr.selected{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 [data-theme="light"] .peer-overlap-tag-link:focus-visible{color:var(--accent);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);outline-color:var(--accent)}
 [data-theme="light"] .peer-overlap-tag-link.common:hover,
 [data-theme="light"] .peer-overlap-tag-link.common:focus-visible{background:color-mix(in srgb,var(--accent) 15%,transparent);border-color:var(--accent)}
+/* Main-table data accents still hardcode the pre-redesign cyan (dark)
+   / blue (light) in style.css: the inline comp-bar behind every pay
+   value, the pctile-high badge, and the detail NEO CEO row/badge.
+   Re-state warm at matching specificity, keeping the stronger
+   prefers-contrast comp-bar strengths. Print hides comp-bars and
+   keeps its own badge palette. */
+.comp-bar{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 20%,transparent) 0%,color-mix(in srgb,var(--accent) 8%,transparent) 100%)}
+[data-theme="light"] .comp-bar{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 16%,transparent) 0%,color-mix(in srgb,var(--accent) 6%,transparent) 100%)}
+@media (prefers-contrast: high){
+  .comp-bar{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 34%,transparent) 0%,color-mix(in srgb,var(--accent) 16%,transparent) 100%)}
+  [data-theme="light"] .comp-bar{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 26%,transparent) 0%,color-mix(in srgb,var(--accent) 10%,transparent) 100%)}
+}
+.pctile-badge.pctile-high{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 28%,transparent)}
+[data-theme="light"] .pctile-badge.pctile-high{background:color-mix(in srgb,var(--accent) 8%,transparent);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 24%,transparent)}
+.neo-ceo-row{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+[data-theme="light"] .neo-ceo-row{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.neo-badge{background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent)}
+[data-theme="light"] .neo-badge{background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent)}
 .metrics-strip{gap:0;padding:18px 32px 8px;border-bottom:1px solid var(--border)}
 .metric-card{background:transparent;border:none;border-top:1px solid var(--border);border-radius:0;padding:16px 18px 14px 0}
 .metric-card:hover{background:transparent;transform:none;box-shadow:none;border-top-color:var(--accent)}
