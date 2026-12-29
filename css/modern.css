@@ -75,6 +75,20 @@ header h1{font-family:Georgia,'Times New Roman',serif;font-size:2.1rem;font-weig
    trend lines follow the theme accent in both themes. */
 .metric-trend svg polyline{stroke:var(--accent)}
 .metric-trend svg circle{fill:var(--accent)}
+/* Main exploration-flow accents still hardcode the pre-redesign cyan
+   (dark) / blue (light) in style.css: selected table row, detail
+   profile summary, distribution-bar dot glow, table-search ticker.
+   Re-state warm at matching specificity. Categorical sector colors
+   and network direction colors (out cyan / in green) are semantic
+   and intentionally untouched. */
+tbody tr.selected{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+[data-theme="light"] tbody tr.selected{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.detail-profile-summary{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 7%,transparent) 0%,color-mix(in srgb,var(--accent) 2%,transparent) 100%);border-color:color-mix(in srgb,var(--accent) 22%,transparent)}
+[data-theme="light"] .detail-profile-summary{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 6%,transparent) 0%,color-mix(in srgb,var(--accent) 2%,transparent) 100%);border-color:color-mix(in srgb,var(--accent) 20%,transparent);color:var(--text-secondary)}
+.detail-stat-distbar-dot{box-shadow:0 0 0 2px var(--bg-elevated),0 0 6px color-mix(in srgb,var(--accent) 45%,transparent)}
+[data-theme="light"] .detail-stat-distbar-dot{box-shadow:0 0 0 2px var(--bg-secondary),0 0 6px color-mix(in srgb,var(--accent) 35%,transparent)}
+.table-search-result .tsr-ticker{color:var(--accent)}
+[data-theme="light"] .table-search-result .tsr-ticker{color:var(--accent)}
 .metrics-strip{gap:0;padding:18px 32px 8px;border-bottom:1px solid var(--border)}
 .metric-card{background:transparent;border:none;border-top:1px solid var(--border);border-radius:0;padding:16px 18px 14px 0}
 .metric-card:hover{background:transparent;transform:none;box-shadow:none;border-top-color:var(--accent)}
