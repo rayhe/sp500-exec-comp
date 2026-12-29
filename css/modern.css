@@ -132,6 +132,22 @@ tbody tr.selected{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 [data-theme="light"] .neo-ceo-row{background:color-mix(in srgb,var(--accent) 7%,transparent)}
 .neo-badge{background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent)}
 [data-theme="light"] .neo-badge{background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent)}
+/* Scatter controls and brush-selection results still hardcode the
+   pre-redesign cyan in style.css (metric-select hover/focus, preset
+   active fill, toggle accent-color, brush panel border/fill, count,
+   row hover, ticker). Re-state warm at matching specificity; the
+   community toggle keeps its semantic purple. Print hides the brush
+   panel and keeps its own palette. */
+.scatter-metric-select:hover{border-color:var(--accent)}
+.scatter-metric-select:focus{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 18%,transparent)}
+.scatter-preset-btn.active{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.scatter-toggle:not(.scatter-community-toggle) input[type="checkbox"]{accent-color:var(--accent)}
+.scatter-brush-results{border-color:color-mix(in srgb,var(--accent) 28%,transparent);background:color-mix(in srgb,var(--accent) 4%,transparent)}
+.sbr-count{color:var(--accent)}
+.sbr-row:hover,.sbr-row:focus-visible{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.sbr-row td:first-child b{color:var(--accent)}
+[data-theme="light"] .scatter-brush-results{background:color-mix(in srgb,var(--accent) 5%,transparent);border-color:color-mix(in srgb,var(--accent) 24%,transparent)}
+[data-theme="light"] .sbr-row:hover,[data-theme="light"] .sbr-row:focus-visible{background:color-mix(in srgb,var(--accent) 6%,transparent)}
 .metrics-strip{gap:0;padding:18px 32px 8px;border-bottom:1px solid var(--border)}
 .metric-card{background:transparent;border:none;border-top:1px solid var(--border);border-radius:0;padding:16px 18px 14px 0}
 .metric-card:hover{background:transparent;transform:none;box-shadow:none;border-top-color:var(--accent)}
