@@ -4450,7 +4450,7 @@ function populateInsights(comp, trends, sectorFilter) {
                 if (chartPanel) {
                     var headerHeight = document.querySelector('.sticky-header') ? document.querySelector('.sticky-header').offsetHeight : 0;
                     var topPos = chartPanel.getBoundingClientRect().top + window.scrollY - headerHeight - 12;
-                    window.scrollTo({ top: topPos, behavior: 'smooth' });
+                    window.scrollTo({ top: topPos, behavior: getScrollBehavior() });
                 }
             },
             actionHint: 'View sector breakdown'
@@ -8731,7 +8731,7 @@ window.openPvpDetail = function(ticker) {
     if (!sec) return;
     requestAnimationFrame(function() {
         if (sec.scrollIntoView) {
-            try { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+            try { sec.scrollIntoView({ behavior: getScrollBehavior(), block: 'start' }); }
             catch (e) { sec.scrollIntoView(); }
         }
         sec.classList.add('pvp-flash');

@@ -7955,7 +7955,7 @@ function drawCorrelationMatrix(companies) {
             xSel.dispatchEvent(new Event('change'));
             var scatterPanel = document.getElementById('scatter-chart-panel');
             if (scatterPanel) {
-                scatterPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                scatterPanel.scrollIntoView({ behavior: (typeof getScrollBehavior === 'function' ? getScrollBehavior() : 'smooth'), block: 'start' });
             }
         }
         // Also update cross-sector correlation chart with the clicked pair
@@ -11108,7 +11108,7 @@ function _updateAnomalyCompareLink() {
         // Scroll to comparison section
         var section = document.getElementById('comparison-section');
         if (section) {
-            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            section.scrollIntoView({ behavior: (typeof getScrollBehavior === 'function' ? getScrollBehavior() : 'smooth'), block: 'start' });
         }
     };
 }
