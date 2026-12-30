@@ -252,6 +252,23 @@ tbody tr.selected{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 body.light-mode .cross-sector-pair-select:hover,body.light-mode .cross-sector-pair-select:focus{border-color:var(--accent)}
 .quartile-narrative{background:color-mix(in srgb,var(--accent) 8%,transparent);border-color:color-mix(in srgb,var(--accent) 18%,transparent)}
 [data-theme="light"] .quartile-narrative{background:color-mix(in srgb,var(--accent) 6%,transparent);border-color:color-mix(in srgb,var(--accent) 16%,transparent)}
+/* 992nd review: search-result hovers, tenure/governance badge tiers and
+   tooltip mid/low tiers. style.css tints network/table search-result
+   hover+active with pre-redesign cyan (dark) and pure-white panels with
+   cool-grey hover (light), and colors the tenure-mid / gov-A badges and
+   tooltip PageRank-mid / clustering-low tiers cyan / #0078b4. Re-state
+   warm at matching specificity via --accent; the rest of each tier
+   scale (tenure long/short/new, gov B-F, tooltip high tiers) and the
+   no-node search row's transparent hover are untouched. */
+.network-search-result:hover,.network-search-result.active{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.table-search-result:hover,.table-search-result.active{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+[data-theme="light"] .network-search-results,[data-theme="light"] .table-search-results{background:var(--bg-secondary);border-color:var(--border)}
+[data-theme="light"] .network-search-result:hover,[data-theme="light"] .network-search-result.active,[data-theme="light"] .table-search-result:hover,[data-theme="light"] .table-search-result.active{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.tenure-mid{background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 25%,transparent)}
+[data-theme="light"] .tenure-mid{background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 18%,transparent)}
+.gov-a{background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 25%,transparent)}
+[data-theme="light"] .gov-a{background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 18%,transparent)}
+.tt-pr-mid,.tt-cc-low{color:var(--accent)}
 .metrics-strip{gap:0;padding:18px 32px 8px;border-bottom:1px solid var(--border)}
 .metric-card{background:transparent;border:none;border-top:1px solid var(--border);border-radius:0;padding:16px 18px 14px 0}
 .metric-card:hover{background:transparent;transform:none;box-shadow:none;border-top-color:var(--accent)}
