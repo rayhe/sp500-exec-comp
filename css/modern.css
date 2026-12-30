@@ -371,6 +371,20 @@ body.light-mode .cross-sector-pair-select:hover,body.light-mode .cross-sector-pa
 [data-theme="light"] #comp-table > tbody > tr.selected > td:nth-child(-n+3){background:linear-gradient(color-mix(in srgb,var(--accent) 7%,transparent),color-mix(in srgb,var(--accent) 7%,transparent)),var(--bg-secondary)}
 .peer-pay-rank{background:color-mix(in srgb,var(--accent) 12%,transparent)}
 .neo-diff-toggle[aria-expanded="true"]{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+/* 998th review: print stylesheet follows Proxy Ledger warm palette.
+   style.css @media print still forces the pre-redesign blue accent
+   (#0077b6 !important) plus blue badge/insight/ticker/percentile/
+   comparison/peer-overlap/trend fills, so a printed page reverted
+   to the old palette even though both screen themes are warm.
+   Print is white paper, so use the light-theme rust accent family;
+   semantic ratio/outlier colors in print are untouched. */
+@media print{
+  :root,[data-theme="light"],html{--accent:#7a2e1d !important;--accent-hover:#93402a !important}
+  .badge.accent{background:#f7ece7 !important;color:#7a2e1d !important;border-color:#d9b8a8 !important}
+  .insight-value,.ticker,.comparison-card-ticker,.trend-value{color:#7a2e1d !important}
+  .pctile-badge.pctile-high{color:#7a2e1d !important;background:#f7ece7 !important;border-color:#7a2e1d !important}
+  .peer-overlap-tag.common{background:#f7ece7 !important;border-color:#7a2e1d !important;color:#7a2e1d !important}
+}
 .metrics-strip{gap:0;padding:18px 32px 8px;border-bottom:1px solid var(--border)}
 .metric-card{background:transparent;border:none;border-top:1px solid var(--border);border-radius:0;padding:16px 18px 14px 0}
 .metric-card:hover{background:transparent;transform:none;box-shadow:none;border-top-color:var(--accent)}
