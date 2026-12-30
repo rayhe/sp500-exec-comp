@@ -338,6 +338,24 @@ body.light-mode .cross-sector-pair-select:hover,body.light-mode .cross-sector-pa
 .crosstab-narrative{border-left-color:var(--accent)}
 [data-theme="light"] .crosstab-narrative{border-left-color:var(--accent)}
 .scatter-community-label-pay strong,[data-theme="light"] .scatter-community-label-pay strong{color:var(--accent)}
+/* Path-finder CSV export, correlation-cell hover and light anomaly
+   compare float still hardcode pre-redesign cyan/blue in style.css.
+   CSV export is the generic third action beside purple copy-path and
+   green show-on-scatter, so it takes --accent (copied success green
+   preserved). Corr-cell hover is a generic outline over the semantic
+   red/green heatmap. Anomaly compare float is semantic green in dark
+   but blue in light; light now matches the green family used by
+   other light success/compare states. asp-tbl-over cyan kept: it is
+   the extreme tier of a diverging scale (red/orange/slate/green/cyan)
+   and a warm hue would collide with the aspirational warm side. */
+.pf-export-csv-btn{background:color-mix(in srgb,var(--accent) 10%,transparent);border-color:color-mix(in srgb,var(--accent) 25%,transparent);color:var(--accent)}
+.pf-export-csv-btn:hover,.pf-export-csv-btn:focus-visible{background:color-mix(in srgb,var(--accent) 20%,transparent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+[data-theme="light"] .pf-export-csv-btn{background:color-mix(in srgb,var(--accent) 6%,transparent);border-color:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent)}
+[data-theme="light"] .pf-export-csv-btn:hover,[data-theme="light"] .pf-export-csv-btn:focus-visible{background:color-mix(in srgb,var(--accent) 12%,transparent);border-color:color-mix(in srgb,var(--accent) 30%,transparent)}
+.corr-cell-active:hover{box-shadow:0 0 6px color-mix(in srgb,var(--accent) 40%,transparent);outline-color:color-mix(in srgb,var(--accent) 50%,transparent)}
+[data-theme="light"] .corr-cell-active:hover{box-shadow:0 0 6px color-mix(in srgb,var(--accent) 30%,transparent);outline-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+[data-theme="light"] .anomaly-compare-float{background:rgba(5,150,105,.08);border-color:rgba(5,150,105,.3);color:#059669}
+[data-theme="light"] .anomaly-compare-float:hover{background:rgba(5,150,105,.15);border-color:rgba(5,150,105,.5)}
 .metrics-strip{gap:0;padding:18px 32px 8px;border-bottom:1px solid var(--border)}
 .metric-card{background:transparent;border:none;border-top:1px solid var(--border);border-radius:0;padding:16px 18px 14px 0}
 .metric-card:hover{background:transparent;transform:none;box-shadow:none;border-top-color:var(--accent)}
