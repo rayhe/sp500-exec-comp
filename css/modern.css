@@ -228,6 +228,30 @@ tbody tr.selected{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 .sector-peer-bar-company{background:var(--accent)}
 .reach-peer-ticker:hover,.reach-peer-ticker:focus-visible{color:var(--accent)}
 [data-theme="light"] .reach-peer-ticker:hover,[data-theme="light"] .reach-peer-ticker:focus-visible{color:var(--accent)}
+/* 991st review: network legend/cluster-stats, degree-distribution and
+   cross-sector accents. style.css fills the active legend item, cluster
+   accent value, intra-sector edge bar/label, cluster ticker hover,
+   degree-distribution stat values and darling hover/focus, cross-sector
+   pair select hover/focus, and quartile narrative with pre-redesign cyan
+   (dark) / blue (light). Re-state warm at matching specificity via
+   --accent; semantic direction colors (out cyan / in green), PvP canvas
+   ring cyan, cross-sector purple and orphan amber untouched. Cluster
+   ticker also gets the focus-visible state style.css lacked. */
+.legend-item.legend-active{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.ngs-ddp-stat-val{color:var(--accent)}
+[data-theme="light"] .ngs-ddp-stat-val{color:var(--accent)}
+.ngs-ddp-darling:hover .ngs-ddp-darling-ticker,.ngs-ddp-darling:focus-visible .ngs-ddp-darling-ticker{color:var(--accent)}
+.ngs-ddp-darling:focus-visible{outline-color:var(--accent)}
+[data-theme="light"] .ngs-ddp-darling:hover .ngs-ddp-darling-ticker,[data-theme="light"] .ngs-ddp-darling:focus-visible .ngs-ddp-darling-ticker{color:var(--accent)}
+[data-theme="light"] .ngs-ddp-darling:focus-visible{outline-color:var(--accent)}
+.cs-stat-value.cs-accent{color:var(--accent)}
+.cs-edge-bar-fill.cs-intra{background:var(--accent)}
+.cs-edge-labels .cs-intra-label{color:var(--accent)}
+.cs-node-ticker:hover,.cs-node-ticker:focus-visible{color:var(--accent);text-decoration:underline}
+.cross-sector-pair-select:hover,.cross-sector-pair-select:focus{border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+body.light-mode .cross-sector-pair-select:hover,body.light-mode .cross-sector-pair-select:focus{border-color:var(--accent)}
+.quartile-narrative{background:color-mix(in srgb,var(--accent) 8%,transparent);border-color:color-mix(in srgb,var(--accent) 18%,transparent)}
+[data-theme="light"] .quartile-narrative{background:color-mix(in srgb,var(--accent) 6%,transparent);border-color:color-mix(in srgb,var(--accent) 16%,transparent)}
 .metrics-strip{gap:0;padding:18px 32px 8px;border-bottom:1px solid var(--border)}
 .metric-card{background:transparent;border:none;border-top:1px solid var(--border);border-radius:0;padding:16px 18px 14px 0}
 .metric-card:hover{background:transparent;transform:none;box-shadow:none;border-top-color:var(--accent)}
