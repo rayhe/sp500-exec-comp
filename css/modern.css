@@ -211,6 +211,23 @@ tbody tr.selected{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 .af-select.af-active{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 [data-theme="light"] .af-select.af-active{background:color-mix(in srgb,var(--accent) 8%,transparent);border-color:var(--accent);color:var(--accent)}
 .advanced-filters-toggle .af-count-badge,.af-cat-count{color:var(--bg-primary)}
+/* 990th review: peer-distribution and sector-peer company highlights.
+   style.css marks the self bucket, percentile label, marker, filter-strip
+   accent and company bar in pre-redesign cyan / #0284c7, and reach-peer
+   ticker hover/focus likewise (light hover was also outranked by the
+   later light base rule at equal specificity, so it never changed).
+   Re-state warm at matching specificity via --accent/--accent-hover;
+   sector purple and peers green categorical bars untouched. */
+.peer-dist-pctile{color:var(--accent)}
+.peer-dist-self-bucket .peer-dist-bar{background:var(--accent)}
+[data-theme="light"] .peer-dist-self-bucket .peer-dist-bar{background:var(--accent)}
+.peer-dist-self-bucket:hover .peer-dist-bar,.peer-dist-self-bucket:focus-visible .peer-dist-bar{background:var(--accent-hover)}
+.peer-dist-marker{color:var(--accent)}
+[data-theme="light"] .peer-dist-marker{color:var(--accent)}
+#peer-dist-strip .peer-dist-section{border-left-color:var(--accent)}
+.sector-peer-bar-company{background:var(--accent)}
+.reach-peer-ticker:hover,.reach-peer-ticker:focus-visible{color:var(--accent)}
+[data-theme="light"] .reach-peer-ticker:hover,[data-theme="light"] .reach-peer-ticker:focus-visible{color:var(--accent)}
 .metrics-strip{gap:0;padding:18px 32px 8px;border-bottom:1px solid var(--border)}
 .metric-card{background:transparent;border:none;border-top:1px solid var(--border);border-radius:0;padding:16px 18px 14px 0}
 .metric-card:hover{background:transparent;transform:none;box-shadow:none;border-top-color:var(--accent)}
