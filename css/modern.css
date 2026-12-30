@@ -269,6 +269,25 @@ body.light-mode .cross-sector-pair-select:hover,body.light-mode .cross-sector-pa
 .gov-a{background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 25%,transparent)}
 [data-theme="light"] .gov-a{background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 18%,transparent)}
 .tt-pr-mid,.tt-cc-low{color:var(--accent)}
+/* 993rd review: dark-theme detail/compare/insight interactive fills.
+   The light states were re-stated warm earlier, but style.css still
+   fills the dark hover/focus/selected states of the detail compare
+   button, insight compare button, table compare button, detail peer
+   tag links and NEO year tabs with pre-redesign cyan even though
+   their border/text already use --accent. Re-state warm at matching
+   specificity, preserving each fill strength. Compare-selected paired
+   white text with the pale dark accent; use --bg-primary text (readable
+   on peach dark and rust light). Semantic insight-compare selected
+   green / remove red states untouched. Same-sector tooltip/edge cyan
+   and PageRank heatmap toggle cyan match canvas colors, kept. */
+.detail-compare-btn:hover:not(:disabled),.detail-compare-btn:focus-visible:not(:disabled){background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.detail-compare-btn.selected{background:color-mix(in srgb,var(--accent) 15%,transparent)}
+.insight-compare-btn:hover,.insight-compare-btn:focus-visible{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.compare-btn:hover,.compare-btn:focus-visible{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.compare-btn.selected{color:var(--bg-primary)}
+.detail-peer-tag-link:hover,.detail-peer-tag-link:focus-visible{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+.neo-year-tab:hover{background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.neo-year-tab.active{background:color-mix(in srgb,var(--accent) 12%,transparent)}
 .metrics-strip{gap:0;padding:18px 32px 8px;border-bottom:1px solid var(--border)}
 .metric-card{background:transparent;border:none;border-top:1px solid var(--border);border-radius:0;padding:16px 18px 14px 0}
 .metric-card:hover{background:transparent;transform:none;box-shadow:none;border-top-color:var(--accent)}
