@@ -356,6 +356,21 @@ body.light-mode .cross-sector-pair-select:hover,body.light-mode .cross-sector-pa
 [data-theme="light"] .corr-cell-active:hover{box-shadow:0 0 6px color-mix(in srgb,var(--accent) 30%,transparent);outline-color:color-mix(in srgb,var(--accent) 40%,transparent)}
 [data-theme="light"] .anomaly-compare-float{background:rgba(5,150,105,.08);border-color:rgba(5,150,105,.3);color:#059669}
 [data-theme="light"] .anomaly-compare-float:hover{background:rgba(5,150,105,.15);border-color:rgba(5,150,105,.5)}
+/* 997th review: selected-row frozen cells, peer-pay-rank chip and
+   expanded NEO diff toggle. The warm selected-row override above
+   restated tbody tr.selected, but style.css paints the frozen first
+   three cells of a selected row through a higher-specificity
+   #comp-table rule with pre-redesign cyan (dark) / blue (light), so a
+   selected row showed a cyan frozen pane against a warm body. The
+   peer-pay-rank chip and the expanded repair-diff toggle likewise
+   keep cyan fills behind accent text/border. Re-state warm at
+   matching specificity; frozen-cell strength matches the restated
+   row fill (8% dark / 7% light) so the row reads as one surface,
+   chip/toggle strengths preserved. */
+#comp-table > tbody > tr.selected > td:nth-child(-n+3){background:linear-gradient(color-mix(in srgb,var(--accent) 8%,transparent),color-mix(in srgb,var(--accent) 8%,transparent)),var(--bg-secondary)}
+[data-theme="light"] #comp-table > tbody > tr.selected > td:nth-child(-n+3){background:linear-gradient(color-mix(in srgb,var(--accent) 7%,transparent),color-mix(in srgb,var(--accent) 7%,transparent)),var(--bg-secondary)}
+.peer-pay-rank{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.neo-diff-toggle[aria-expanded="true"]{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 .metrics-strip{gap:0;padding:18px 32px 8px;border-bottom:1px solid var(--border)}
 .metric-card{background:transparent;border:none;border-top:1px solid var(--border);border-radius:0;padding:16px 18px 14px 0}
 .metric-card:hover{background:transparent;transform:none;box-shadow:none;border-top-color:var(--accent)}
