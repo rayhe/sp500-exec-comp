@@ -165,6 +165,25 @@ tbody tr.selected{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 [data-theme="light"] .ngs-stat-clickable:hover,[data-theme="light"] .ngs-stat-clickable:focus-visible{background:color-mix(in srgb,var(--accent) 10%,transparent)}
 [data-theme="light"] .ngs-stat-active{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 [data-theme="light"] .ngs-stat-active .ngs-label{color:color-mix(in srgb,var(--accent) 90%,transparent)}
+/* Insight/trend card hovers, sector-rank rows, CSV export, scroll hint,
+   detail network button and compare tray tags still hardcode the
+   pre-redesign cyan in style.css (hover ring/fill, button/tag fills and
+   borders). Re-state warm at matching specificity; the copied-state
+   green and print hiding are preserved. Detail-network hover text uses
+   --text-primary so it stays readable on the pale dark-theme accent. */
+.insight-clickable:hover,.trend-clickable:hover{box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 15%,transparent),var(--shadow) !important}
+@media (prefers-contrast: high){.insight-clickable:hover,.trend-clickable:hover{box-shadow:0 0 0 2px var(--accent) !important}}
+.src-row:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+[data-theme="light"] .src-row:hover{background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.export-csv-btn{background:color-mix(in srgb,var(--accent) 8%,transparent);border-color:color-mix(in srgb,var(--accent) 25%,transparent)}
+.export-csv-btn:hover,.export-csv-btn:focus-visible{background:color-mix(in srgb,var(--accent) 18%,transparent);border-color:color-mix(in srgb,var(--accent) 50%,transparent)}
+.export-csv-btn:active{background:color-mix(in srgb,var(--accent) 25%,transparent)}
+.scroll-hint{background:color-mix(in srgb,var(--accent) 18%,transparent);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+[data-theme="light"] .scroll-hint{background:rgba(0,0,0,0.7);color:#faf8f3}
+.detail-network-btn{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.detail-network-btn:hover,.detail-network-btn:focus-visible{background:color-mix(in srgb,var(--accent) 25%,transparent);color:var(--text-primary)}
+.compare-tray-tag{background:color-mix(in srgb,var(--accent) 12%,transparent);border-color:color-mix(in srgb,var(--accent) 30%,transparent)}
+[data-theme="light"] .compare-tray-tag{background:#e8e9ee;color:#1a1a2e}
 .metrics-strip{gap:0;padding:18px 32px 8px;border-bottom:1px solid var(--border)}
 .metric-card{background:transparent;border:none;border-top:1px solid var(--border);border-radius:0;padding:16px 18px 14px 0}
 .metric-card:hover{background:transparent;transform:none;box-shadow:none;border-top-color:var(--accent)}
