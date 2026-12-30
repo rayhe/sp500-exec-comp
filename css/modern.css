@@ -312,6 +312,32 @@ body.light-mode .cross-sector-pair-select:hover,body.light-mode .cross-sector-pa
 [data-theme="light"] .sector-comp-heatmap td.hm-sector-label:hover,[data-theme="light"] .sector-comp-heatmap td.hm-sector-label:focus-visible{background:color-mix(in srgb,var(--accent) 6%,transparent)}
 .role-table tbody tr:hover td{background:color-mix(in srgb,var(--accent) 4%,transparent)}
 [data-theme="light"] .role-table tbody tr:hover td{background:color-mix(in srgb,var(--accent) 6%,transparent)}
+/* Remaining generic selection/hover states still hardcode pre-redesign
+   cyan (dark) / blue (light) in style.css: sector-correlation sort
+   hover/sorted, community + verification legend hover/active,
+   community-matrix active row, detail trajectory hover/focus/hint,
+   comp-twin card hover, crosstab narrative rule, scatter community
+   pay label. Re-state warm at matching specificity, fill strengths
+   preserved. Semantic purple community/cm hover, heatmap and
+   direction colors untouched. */
+.sector-corr-sortable:hover{background:color-mix(in srgb,var(--accent) 12%,transparent) !important;color:var(--accent)}
+[data-theme="light"] .sector-corr-sortable:hover{background:color-mix(in srgb,var(--accent) 8%,transparent) !important;color:var(--accent)}
+.sector-corr-sorted,[data-theme="light"] .sector-corr-sorted{color:var(--accent) !important}
+.community-legend-item[data-community]:hover,[data-theme="light"] .community-legend-item[data-community]:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.community-legend-active{background:color-mix(in srgb,var(--accent) 15%,transparent) !important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 40%,transparent)}
+[data-theme="light"] .community-legend-active{background:color-mix(in srgb,var(--accent) 12%,transparent) !important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 35%,transparent)}
+.verification-legend-active{background:color-mix(in srgb,var(--accent) 15%,transparent) !important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 40%,transparent)}
+[data-theme="light"] .verification-legend-active{background:color-mix(in srgb,var(--accent) 12%,transparent) !important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 35%,transparent)}
+.cm-row.cm-active{background:color-mix(in srgb,var(--accent) 12%,transparent);box-shadow:inset 2px 0 0 color-mix(in srgb,var(--accent) 60%,transparent)}
+[data-theme="light"] .cm-row.cm-active{background:color-mix(in srgb,var(--accent) 8%,transparent);box-shadow:inset 2px 0 0 color-mix(in srgb,var(--accent) 50%,transparent)}
+.detail-trajectory-clickable:hover,.detail-trajectory-clickable:focus-visible{background:color-mix(in srgb,var(--accent) 10%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 30%,transparent)}
+[data-theme="light"] .detail-trajectory-clickable:hover,[data-theme="light"] .detail-trajectory-clickable:focus-visible{background:color-mix(in srgb,var(--accent) 8%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 25%,transparent)}
+.detail-trajectory-hint,[data-theme="light"] .detail-trajectory-hint{color:var(--accent)}
+.comp-twin-card:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+[data-theme="light"] .comp-twin-card:hover{background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.crosstab-narrative{border-left-color:var(--accent)}
+[data-theme="light"] .crosstab-narrative{border-left-color:var(--accent)}
+.scatter-community-label-pay strong,[data-theme="light"] .scatter-community-label-pay strong{color:var(--accent)}
 .metrics-strip{gap:0;padding:18px 32px 8px;border-bottom:1px solid var(--border)}
 .metric-card{background:transparent;border:none;border-top:1px solid var(--border);border-radius:0;padding:16px 18px 14px 0}
 .metric-card:hover{background:transparent;transform:none;box-shadow:none;border-top-color:var(--accent)}
