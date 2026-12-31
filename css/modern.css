@@ -527,3 +527,24 @@ input,textarea,select,[contenteditable]{caret-color:var(--accent)}
 @media (forced-colors: active){
   ::selection{background:Highlight;color:HighlightText}
 }
+/* 1009th review: touch text-entry controls get a 16px floor.
+   Every text input and select on the site is sized 0.72-0.85rem
+   (11.5-13.6px: table/network/path search, af-select,
+   scatter-metric-select, cross-sector-pair-select). Below 16px,
+   iOS Safari auto-zooms the page when the control gains focus and
+   does not zoom back out on blur, leaving the dashboard shifted
+   and clipped after a single search tap. Raise only text-entry
+   controls to 16px on coarse pointers; desktop density, range
+   sliders and checkboxes are untouched. Explicit class selectors
+   match/beat style.css specificity (including its mobile
+   path-finder 0.72rem rule); the generic selectors cover any
+   future unclassed control. */
+@media (pointer:coarse){
+  input[type="text"],input[type="search"],input[type="email"],
+  input[type="url"],input[type="tel"],input[type="number"],
+  input[type="password"],select,textarea,
+  .search-box input,.network-search-box input,
+  .path-finder-search-box input,.af-select,
+  .scatter-metric-select,.cross-sector-pair-select{
+    font-size:16px}
+}
