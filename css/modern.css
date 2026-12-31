@@ -19,6 +19,15 @@
   --border:rgba(27,26,23,.14); --border-hover:rgba(27,26,23,.3);
 }
 body{background:var(--bg-primary);font-variant-numeric:tabular-nums}
+/* Sticky header + section nav overlay the top of the viewport, so native
+   anchor jumps, keyboard-focus scrolling and scrollIntoView(block:'start')
+   landed targets hidden underneath them (manual window.scrollTo sites
+   already subtract getStickyOffset()). scroll-padding-top reserves that
+   space for every native scroll path. 160px is the pre-JS fallback
+   (header ~105px + nav ~43px + gap); initSectionNav() in app.js refines
+   it to the measured sticky height on load and resize, since the header
+   wraps taller on narrow screens. */
+html{scroll-padding-top:160px}
 header{padding:28px 32px 18px;backdrop-filter:none;border-bottom:2px solid var(--text-primary)}
 header h1{font-family:Georgia,'Times New Roman',serif;font-size:2.1rem;font-weight:600;letter-spacing:-.01em;line-height:1.1}
 .subtitle{font-size:.95rem;margin-top:6px}

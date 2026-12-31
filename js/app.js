@@ -21003,6 +21003,10 @@ function setupDualSparklineTooltips() {
             if (header) {
                 nav.style.top = header.offsetHeight + 'px';
             }
+            // Keep native anchor/focus/scrollIntoView landings clear of the
+            // sticky header + nav (CSS fallback in modern.css covers pre-JS).
+            document.documentElement.style.scrollPaddingTop =
+                (getStickyOffset() + 12) + 'px';
         }
         updateNavTop();
         window.addEventListener('resize', function() {
