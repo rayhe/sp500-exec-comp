@@ -2179,7 +2179,7 @@ function initNetwork(peerData) {
             var elapsed = (performance.now() - searchFocusedTime) / 1000; // seconds
             var pulsePhase = (elapsed % 1.5) / 1.5; // 0-1 over 1.5 seconds
             var pulseRadius = _sfr + (4 + pulsePhase * 12) / scale;
-            var pulseAlpha = 0.7 * (1 - pulsePhase);
+            var pulseAlpha = (typeof prefersReducedMotion === 'function' && prefersReducedMotion()) ? 0 : 0.7 * (1 - pulsePhase);
             if (pulseAlpha > 0.01) {
                 ctx.beginPath();
                 ctx.arc(_sfn.x, _sfn.y, pulseRadius, 0, 2 * Math.PI);
@@ -2997,8 +2997,32 @@ function initNetwork(peerData) {
             draw();
         });
 
+    /* Reduced motion (1002nd review): the force layout itself is the
+       largest remaining animation on the page - initial settling at
+       alpha 0.8 plus alpha restarts on filter/resize/heatmap-toggle
+       and an alphaTarget hold during drag all move ~1,000 nodes for
+       seconds, and the search-focus pulse ring loops forever.
+       settleSimulation pre-ticks synchronously to a settled layout
+       (alpha <= 0.01, residual force invisible in a static snapshot)
+       and stops the timer, so reduced-motion users land directly on
+       the final layout; everyone else keeps the animated settle. */
+    function settleSimulation(alpha) {
+        if (typeof prefersReducedMotion === 'function' && prefersReducedMotion()) {
+            simulation.stop();
+            simulation.alphaTarget(0);
+            simulation.alpha(alpha);
+            for (var i = 0; i < 300 && simulation.alpha() > 0.01; i++) {
+                simulation.tick();
+            }
+            rebuildQuadtree();
+            draw();
+        } else {
+            simulation.alpha(alpha).restart();
+        }
+    }
+
     // Cool down faster — stop ticking after layout stabilizes
-    simulation.alpha(0.8);
+    settleSimulation(0.8);
 
     // Zoom + pan
     var zoom = d3.zoom()
@@ -3031,7 +3055,9 @@ function initNetwork(peerData) {
             var pt = transform.invert([mx, my]);
             dragNode.fx = pt[0];
             dragNode.fy = pt[1];
-            simulation.alphaTarget(0.3).restart();
+            if (!(typeof prefersReducedMotion === 'function' && prefersReducedMotion())) {
+                simulation.alphaTarget(0.3).restart();
+            }
         }
     });
 
@@ -3053,6 +3079,14 @@ function initNetwork(peerData) {
             var pt = transform.invert([mx, my]);
             dragNode.fx = pt[0];
             dragNode.fy = pt[1];
+            if (typeof prefersReducedMotion === 'function' && prefersReducedMotion()) {
+                // Simulation timer is stopped: move the node directly
+                // under the pointer instead of relying on tick redraws.
+                dragNode.x = pt[0];
+                dragNode.y = pt[1];
+                rebuildQuadtree();
+                draw();
+            }
             return;
         }
 
@@ -3488,7 +3522,7 @@ function initNetwork(peerData) {
                 return { source: e.source, target: e.target, group_type: e.group_type };
             });
             simulation.force('link').links(newLinks);
-            simulation.alpha(0.5).restart();
+            settleSimulation(0.5);
         });
     });
 
@@ -3507,7 +3541,7 @@ function initNetwork(peerData) {
             ctx = canvas.getContext('2d');
             ctx.scale(dpr, dpr);
             simulation.force('center', d3.forceCenter(width / 2, height / 2));
-            simulation.alpha(0.3).restart();
+            settleSimulation(0.3);
         }, 200);
     });
 
@@ -3630,6 +3664,7 @@ function initNetwork(peerData) {
     var _pulseAnimFrame = null;
     function _startPulseAnimation() {
         if (_pulseAnimFrame) cancelAnimationFrame(_pulseAnimFrame);
+        if (typeof prefersReducedMotion === 'function' && prefersReducedMotion()) return;
         var startTime = searchFocusedTime;
         function _pulseLoop() {
             if (!searchFocusedNode || searchFocusedTime !== startTime) return;
@@ -4150,7 +4185,7 @@ function initNetwork(peerData) {
             // Update node-size legend and recalculate collision force for new radii
             updateNodeSizeLegend();
             simulation.force('collision', d3.forceCollide().radius(function(d) { return getRadius(d) + 2; }).iterations(1));
-            simulation.alpha(0.15).restart();
+            settleSimulation(0.15);
             draw();
             announce(ccHeatmapMode ? 'Clustering coefficient heatmap enabled — cyan = bridge, green = dense cluster' : 'Sector coloring restored');
             if (activeLegendSector) updateClusterStats(activeLegendSector);
