@@ -511,3 +511,19 @@ footer{border-top:2px solid var(--text-primary)}
   [data-theme="light"] .anomaly-compare-float,[data-theme="light"] .scatter-path-label{
     background:var(--bg-elevated);color:var(--text-primary)}
 }
+/* 1007th review: text caret and selection follow the ledger theme.
+   1006 declared color-scheme, but no caret-color or ::selection
+   existed anywhere, so search/filter inputs showed a default caret
+   and selected text used the OS blue highlight against the warm
+   paper/ink palette in both themes. Selection is solid accent with
+   the page background as text (8.1:1 dark peach-on-ink, 8.9:1 light
+   rust-on-cream); forced-colors keeps the system Highlight pair.
+   :root accent-color is the fallback for any future native control;
+   existing controls keep their scoped accent-colors (scatter/density
+   already warm above, community purple and GER pink semantic). */
+:root{accent-color:var(--accent)}
+input,textarea,select,[contenteditable]{caret-color:var(--accent)}
+::selection{background:var(--accent);color:var(--bg-primary)}
+@media (forced-colors: active){
+  ::selection{background:Highlight;color:HighlightText}
+}
