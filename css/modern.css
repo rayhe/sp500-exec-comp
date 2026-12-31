@@ -548,3 +548,15 @@ input,textarea,select,[contenteditable]{caret-color:var(--accent)}
   .scatter-metric-select,.cross-sector-pair-select{
     font-size:16px}
 }
+/* 1010th review: pin automatic text inflation to 100%.
+   No text-size-adjust was declared anywhere, so iOS Safari's
+   default (auto) inflates small text when the phone rotates to
+   landscape, reflowing the dense tables/cards and invalidating
+   the measured sticky-header offsets, then shrinks it back in
+   portrait. 100% keeps authored sizes in both orientations;
+   pinch zoom stays enabled (viewport untouched), so this only
+   stops the automatic inflation, not user scaling. The -webkit-
+   prefix is the form iOS Safari honors; the standard property
+   covers Chrome/Android. Never use none: it can block desktop
+   zoom scaling in some engines. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
