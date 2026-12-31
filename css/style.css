@@ -8384,6 +8384,13 @@ footer li::before {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
+        /* 1004th review: delays survived the flattening above, so
+           staggered entrances (e.g. inline transitionDelay on the NEO
+           pay-gap bars) still held elements at their start state and
+           released them one by one. Zero both delays too; the
+           !important here overrides inline transitionDelay. */
+        transition-delay: 0ms !important;
+        animation-delay: 0ms !important;
     }
 
     /* Skeleton loading: static fill instead of shimmer */

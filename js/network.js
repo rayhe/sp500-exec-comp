@@ -2026,13 +2026,12 @@ function initNetwork(peerData) {
                 }
             });
 
-            // Request continuous redraw for animation (throttled)
-            if (!activePath._animFrame) {
-                activePath._animFrame = true;
-                requestAnimationFrame(function() {
-                    if (activePath) { activePath._animFrame = false; draw(); }
-                });
-            }
+            // 1004th review: no continuous redraw loop here. Nothing in
+            // the path overlay is time-varying (static glow rings, badges,
+            // gradient edges, arrowheads), so the old rAF loop redrew an
+            // identical full canvas frame forever while a path was active.
+            // Layout changes already redraw via the simulation tick, drag,
+            // hover, and zoom handlers.
         }
 
         // Labels
@@ -6972,12 +6971,19 @@ function initNetwork(peerData) {
     };
     window._redrawNetwork = draw;
 
-    // Update extent periodically during simulation warmup
-    var mmExtentTimer = setInterval(function() {
+    // Update extent periodically during simulation warmup. Under
+    // reduced motion the layout is pre-settled (1002nd review), so the
+    // extent cannot change: one update + draw, no 8s interval.
+    if (typeof prefersReducedMotion === 'function' && prefersReducedMotion()) {
         updateMiniMapExtent();
         drawMiniMap();
-    }, 500);
-    setTimeout(function() { clearInterval(mmExtentTimer); }, 8000);
+    } else {
+        var mmExtentTimer = setInterval(function() {
+            updateMiniMapExtent();
+            drawMiniMap();
+        }, 500);
+        setTimeout(function() { clearInterval(mmExtentTimer); }, 8000);
+    }
 
     // Mini-map click/drag to pan the main view
     var mmDragging = false;
