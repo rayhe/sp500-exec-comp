@@ -1160,7 +1160,7 @@ function drawTrendChart(trends) {
     ratioData.forEach(function(d) { ratioByYear[d.year] = d; });
 
     var dark = typeof isDarkTheme === 'function' ? isDarkTheme() : true;
-    var textColor = dark ? '#e4e4e7' : '#1a1a2e';
+    var textColor = dark ? '#efebe2' : '#1b1a17';
     var mutedColor = '#6b7280';
     var bgColor = dark ? 'rgba(15,15,26,0.8)' : 'rgba(255,255,255,0.85)';
     var dotStroke = dark ? '#0f0f1a' : '#fff';
@@ -2309,8 +2309,8 @@ function drawTop10Chart(companies, mode) {
         .attr('text-anchor', function(d) { return x(cfg.value(d)) > 60 ? 'end' : 'start'; })
         .attr('fill', function(d) {
             return x(cfg.value(d)) > 60
-                ? (typeof isDarkTheme === 'function' && isDarkTheme() ? '#e4e4e7' : '#ffffff')
-                : (typeof getThemeTextColor === 'function' ? getThemeTextColor() : '#e4e4e7');
+                ? (typeof isDarkTheme === 'function' && isDarkTheme() ? '#efebe2' : '#ffffff')
+                : (typeof getThemeTextColor === 'function' ? getThemeTextColor() : '#efebe2');
         })
         .attr('font-size', '9px')
         .attr('opacity', 0.7)
@@ -3029,7 +3029,7 @@ function drawCompositionChart(trends) {
     });
 
     var dark = typeof isDarkTheme === 'function' ? isDarkTheme() : true;
-    var textColor = dark ? '#e4e4e7' : '#1a1a2e';
+    var textColor = dark ? '#efebe2' : '#1b1a17';
     var mutedColor = dark ? '#6b7280' : '#6b7280';
     var bgStroke = dark ? 'rgba(15,15,26,0.6)' : 'rgba(255,255,255,0.8)';
 
@@ -4448,7 +4448,7 @@ function drawScatterChart(companies) {
         .attr('class', 'scatter-label')
         .attr('x', function(d) { return dotX(d) + r(d.total_compensation || 0) + 4; })
         .attr('y', function(d) { return dotY(d) + 3; })
-        .attr('fill', hasSectorOverlay ? sectorColor : (typeof getThemeTextColor === 'function' ? getThemeTextColor() : '#e4e4e7'))
+        .attr('fill', hasSectorOverlay ? sectorColor : (typeof getThemeTextColor === 'function' ? getThemeTextColor() : '#efebe2'))
         .attr('font-size', '10px')
         .attr('font-weight', hasSectorOverlay ? '600' : '500')
         .attr('pointer-events', 'none')
@@ -5084,7 +5084,7 @@ function drawYoYDistChart(companies) {
         .attr('x', x.bandwidth() / 2)
         .attr('y', function(b) { return y(b.count) - 5; })
         .attr('text-anchor', 'middle')
-        .attr('fill', typeof getThemeTextColor === 'function' ? getThemeTextColor() : '#e4e4e7')
+        .attr('fill', typeof getThemeTextColor === 'function' ? getThemeTextColor() : '#efebe2')
         .attr('font-size', '11px')
         .attr('font-weight', '600')
         .attr('opacity', function(b) {
@@ -5125,7 +5125,7 @@ function drawYoYDistChart(companies) {
     svg.append('text')
         .attr('x', margin.left)
         .attr('y', 16)
-        .attr('fill', typeof getThemeTextColor === 'function' ? getThemeTextColor() : '#e4e4e7')
+        .attr('fill', typeof getThemeTextColor === 'function' ? getThemeTextColor() : '#efebe2')
         .attr('font-size', '11px')
         .attr('font-weight', '500')
         .text(summaryText);
@@ -5757,7 +5757,7 @@ function drawGenderPayChart(trends) {
     var femaleColor = '#e879a0';  // rose/pink
     var overallColor = '#00b4d8'; // cyan (matches the tracker's primary)
     var premiumColor = '#ffd166'; // gold for annotations
-    var textColor = dark ? '#e4e4e7' : '#1a1a2e';
+    var textColor = dark ? '#efebe2' : '#1b1a17';
     var mutedColor = dark ? '#a1a1aa' : '#6b7280';
     var subtleColor = dark ? '#3f3f46' : '#e5e7eb';
 
@@ -6172,7 +6172,7 @@ function drawCeoCfoChart(companies) {
     }
 
     var dark = typeof isDarkTheme === 'function' && isDarkTheme();
-    var textColor = dark ? '#e4e4e7' : '#1a1a2e';
+    var textColor = dark ? '#efebe2' : '#1b1a17';
     var mutedColor = dark ? '#a1a1aa' : '#6b7280';
     var subtleColor = dark ? '#3f3f46' : '#e5e7eb';
 
@@ -7372,7 +7372,7 @@ function drawCompTreemap(companies) {
     if (valid.length === 0) return;
 
     var dark = typeof isDarkTheme === 'function' && isDarkTheme();
-    var textColor = dark ? '#e4e4e7' : '#1a1a2e';
+    var textColor = dark ? '#efebe2' : '#1b1a17';
     var mutedColor = dark ? '#a1a1aa' : '#6b7280';
     var bgColor = dark ? 'rgba(0,0,0,0.55)' : 'rgba(255,255,255,0.65)';
 
@@ -7619,7 +7619,7 @@ function drawCompTreemap(companies) {
     leafGroups.append('text')
         .attr('x', function(d) { return d.x0 + 3; })
         .attr('y', function(d) { return d.y0 + 13; })
-        .style('fill', function() { return dark ? '#fff' : '#1a1a2e'; })
+        .style('fill', function() { return dark ? '#fff' : '#1b1a17'; })
         .style('font-size', function(d) {
             var w = d.x1 - d.x0;
             var h = d.y1 - d.y0;
@@ -7907,7 +7907,7 @@ function drawCorrelationMatrix(companies) {
         if (r == null) return '#71717a';
         var abs = Math.abs(r);
         if (abs > 0.5) return '#fff';
-        return dark ? '#e4e4e7' : '#27272a';
+        return dark ? '#efebe2' : '#27272a';
     };
 
     // Column labels (top, rotated)
@@ -7984,7 +7984,7 @@ function drawCorrelationMatrix(companies) {
                     .attr('width', cellSize - pad * 2)
                     .attr('height', cellSize - pad * 2)
                     .attr('rx', 4)
-                    .attr('fill', isDiagonal ? (dark ? '#3f3f46' : '#e4e4e7') : colorScale(r))
+                    .attr('fill', isDiagonal ? (dark ? '#3f3f46' : '#efebe2') : colorScale(r))
                     .attr('stroke', 'none')
                     .attr('cursor', isDiagonal ? 'default' : 'pointer')
                     .attr('opacity', isDiagonal ? 0.5 : 1);
@@ -8091,7 +8091,7 @@ function drawCorrelationMatrix(companies) {
                             if (cellOverallR != null && sector) {
                                 var dSign = cellDelta >= 0 ? '+' : '';
                                 var dColor = Math.abs(cellDelta) >= 0.15 ? (cellDelta > 0 ? '#34d399' : '#f87171') : (Math.abs(cellDelta) >= 0.05 ? '#fbbf24' : '#94a3b8');
-                                html += '<div class="ct-row" style="border-top:1px solid ' + (dark ? '#3f3f46' : '#e4e4e7') + ';margin-top:4px;padding-top:4px;"><span class="ct-label">S&P 500 r</span><span class="ct-val">' + (cellOverallR >= 0 ? '+' : '') + cellOverallR.toFixed(3) + '</span></div>' +
+                                html += '<div class="ct-row" style="border-top:1px solid ' + (dark ? '#3f3f46' : '#efebe2') + ';margin-top:4px;padding-top:4px;"><span class="ct-label">S&P 500 r</span><span class="ct-val">' + (cellOverallR >= 0 ? '+' : '') + cellOverallR.toFixed(3) + '</span></div>' +
                                     '<div class="ct-row"><span class="ct-label">Sector Δ</span><span class="ct-val" style="color:' + dColor + '">' + dSign + cellDelta.toFixed(3) + '</span></div>';
                             }
                             html += '<div style="margin-top:6px;font-size:0.65rem;color:#a1a1aa;text-align:center;">Click to explore in scatter plot</div>';
@@ -8451,7 +8451,7 @@ function drawCrossSectorCorrelation(companies, metricIdxX, metricIdxY) {
 
     // Color scale: diverging blue-red (same as correlation matrix)
     function barColor(r) {
-        if (r == null) return dark ? '#3f3f46' : '#e4e4e7';
+        if (r == null) return dark ? '#3f3f46' : '#efebe2';
         var abs = Math.abs(r);
         if (r >= 0) {
             var warmR = Math.round(255 - (255 - 239) * abs);
@@ -8474,7 +8474,7 @@ function drawCrossSectorCorrelation(companies, metricIdxX, metricIdxY) {
         .selectAll('text')
         .attr('fill', dark ? '#a1a1aa' : '#71717a')
         .attr('font-size', '0.7rem');
-    g.selectAll('.domain, .tick line').attr('stroke', dark ? '#3f3f46' : '#e4e4e7');
+    g.selectAll('.domain, .tick line').attr('stroke', dark ? '#3f3f46' : '#efebe2');
 
     // X axis label
     g.append('text')
@@ -8543,7 +8543,7 @@ function drawCrossSectorCorrelation(companies, metricIdxX, metricIdxY) {
                 .attr('width', 3)
                 .attr('height', barH - 4)
                 .attr('rx', 2)
-                .attr('fill', dark ? '#3f3f46' : '#e4e4e7');
+                .attr('fill', dark ? '#3f3f46' : '#efebe2');
 
             g.append('text')
                 .attr('x', xScale(0) + 10)
@@ -8603,7 +8603,7 @@ function drawCrossSectorCorrelation(companies, metricIdxX, metricIdxY) {
             .attr('x', endX)
             .attr('y', y + barH / 2 + 4)
             .attr('text-anchor', anchor)
-            .attr('fill', dark ? '#e4e4e7' : '#27272a')
+            .attr('fill', dark ? '#efebe2' : '#27272a')
             .attr('font-size', '0.68rem')
             .attr('font-weight', '500')
             .html(function() {
@@ -8632,7 +8632,7 @@ function drawCrossSectorCorrelation(companies, metricIdxX, metricIdxY) {
                     var dSign = (datum.r - overallCorr.r) >= 0 ? '+' : '';
                     var dVal = datum.r - overallCorr.r;
                     var dColor = Math.abs(dVal) >= 0.15 ? (dVal > 0 ? '#34d399' : '#f87171') : (Math.abs(dVal) >= 0.05 ? '#fbbf24' : '#94a3b8');
-                    html += '<div class="ct-row" style="border-top:1px solid ' + (dark ? '#3f3f46' : '#e4e4e7') + ';margin-top:4px;padding-top:4px;"><span class="ct-label">S&P 500 r</span><span class="ct-val">' + (overallCorr.r >= 0 ? '+' : '') + overallCorr.r.toFixed(3) + '</span></div>' +
+                    html += '<div class="ct-row" style="border-top:1px solid ' + (dark ? '#3f3f46' : '#efebe2') + ';margin-top:4px;padding-top:4px;"><span class="ct-label">S&P 500 r</span><span class="ct-val">' + (overallCorr.r >= 0 ? '+' : '') + overallCorr.r.toFixed(3) + '</span></div>' +
                         '<div class="ct-row"><span class="ct-label">Δ vs S&P</span><span class="ct-val" style="color:' + dColor + '">' + dSign + dVal.toFixed(3) + '</span></div>';
                 }
                 html += '<div style="margin-top:6px;font-size:0.65rem;color:#a1a1aa;text-align:center;">Click to filter table to this sector</div>';
@@ -8788,7 +8788,7 @@ function drawQuartileComposition(companies) {
     };
 
     var dark = typeof isDarkTheme === 'function' ? isDarkTheme() : true;
-    var textColor = dark ? '#e4e4e7' : '#1a1a2e';
+    var textColor = dark ? '#efebe2' : '#1b1a17';
     var mutedColor = '#6b7280';
     var ghostStroke = dark ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.25)';
     var ghostFill = dark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)';
@@ -9702,7 +9702,7 @@ function drawGovQuartileComp(companies) {
     });
 
     var dark = typeof isDarkTheme === 'function' ? isDarkTheme() : true;
-    var textColor = dark ? '#e4e4e7' : '#1a1a2e';
+    var textColor = dark ? '#efebe2' : '#1b1a17';
     var mutedColor = '#6b7280';
 
     var cw = container.clientWidth || 700;
@@ -9990,7 +9990,7 @@ function drawGovPayScatter(companies) {
     };
 
     var dark = typeof isDarkTheme === 'function' ? isDarkTheme() : true;
-    var textColor = dark ? '#e4e4e7' : '#1a1a2e';
+    var textColor = dark ? '#efebe2' : '#1b1a17';
     var mutedColor = '#6b7280';
     var gridColor = dark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
 
@@ -10503,7 +10503,7 @@ function drawPayAnomalyChart(companies) {
     }
 
     var dark = typeof isDarkTheme === 'function' ? isDarkTheme() : true;
-    var textColor = dark ? '#e4e4e7' : '#1a1a2e';
+    var textColor = dark ? '#efebe2' : '#1b1a17';
     var mutedColor = '#6b7280';
     var sectorColor = _anomalySectorFilter && typeof getSectorColor === 'function' ? getSectorColor(_anomalySectorFilter) : null;
 
@@ -11337,7 +11337,7 @@ function drawTenurePayGrowthChart(companies) {
     });
 
     var dark = typeof isDarkTheme === 'function' ? isDarkTheme() : true;
-    var textColor = dark ? '#e4e4e7' : '#1a1a2e';
+    var textColor = dark ? '#efebe2' : '#1b1a17';
     var mutedColor = '#6b7280';
     var gridColor = dark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
     var bgPanel = dark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)';
@@ -11835,7 +11835,7 @@ function drawTenureGovCrossTab(companies) {
                     cellTextColor = intensity > 0.6 ? '#fff' : textColor;
                 } else {
                     bgColor = 'rgba(239, 71, 111, ' + (0.05 + intensity * 0.35) + ')';
-                    cellTextColor = intensity > 0.7 ? '#1a1a2e' : '#1a1a2e';
+                    cellTextColor = intensity > 0.7 ? '#1b1a17' : '#1b1a17';
                 }
             }
 
@@ -13440,7 +13440,7 @@ function drawVolatilityDistChart(companies) {
     var x = d3.scaleBand().domain(buckets.map(function(b) { return b.label; })).range([0, chartW]).padding(0.15);
     var y = d3.scaleLinear().domain([0, maxCount * 1.12]).range([chartH, 0]);
 
-    var textColor = typeof getThemeTextColor === 'function' ? getThemeTextColor() : '#e4e4e7';
+    var textColor = typeof getThemeTextColor === 'function' ? getThemeTextColor() : '#efebe2';
     var mutedColor = typeof getThemeMutedColor === 'function' ? getThemeMutedColor() : '#6b7280';
     var strokeColor = typeof chartStrokeColor === 'function' ? chartStrokeColor() : 'rgba(255,255,255,0.06)';
 
@@ -13832,7 +13832,7 @@ function drawVolatilitySectorChart(companies) {
     var y = d3.scaleBand().domain(sectors.map(function(s) { return s.sector; })).range([0, chartH]).padding(0.2);
     var x = d3.scaleLinear().domain([0, maxMed * 1.2]).range([0, chartW]);
 
-    var textColor = typeof getThemeTextColor === 'function' ? getThemeTextColor() : '#e4e4e7';
+    var textColor = typeof getThemeTextColor === 'function' ? getThemeTextColor() : '#efebe2';
     var mutedColor = typeof getThemeMutedColor === 'function' ? getThemeMutedColor() : '#6b7280';
     var strokeColor = typeof chartStrokeColor === 'function' ? chartStrokeColor() : 'rgba(255,255,255,0.06)';
 
@@ -14145,7 +14145,7 @@ function drawVolatilityTenureChart(companies) {
     });
 
     var dark = typeof isDarkTheme === 'function' ? isDarkTheme() : true;
-    var textColor = dark ? '#e4e4e7' : '#1a1a2e';
+    var textColor = dark ? '#efebe2' : '#1b1a17';
     var mutedColor = '#6b7280';
     var gridColor = dark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
 
@@ -14671,7 +14671,7 @@ function drawVolGovCrossTab(companies) {
                     cellTextColor = intensity > 0.6 ? '#fff' : textColor;
                 } else {
                     bgColor = 'rgba(' + r + ',' + g + ',' + b + ',' + (0.06 + intensity * 0.28) + ')';
-                    cellTextColor = '#1a1a2e';
+                    cellTextColor = '#1b1a17';
                 }
             }
 
@@ -15449,7 +15449,7 @@ function drawSopTierComp(companies) {
     });
 
     var dark = typeof isDarkTheme === 'function' ? isDarkTheme() : true;
-    var textColor = dark ? '#e4e4e7' : '#1a1a2e';
+    var textColor = dark ? '#efebe2' : '#1b1a17';
     var mutedColor = '#6b7280';
 
     var cw = container.clientWidth || 700;

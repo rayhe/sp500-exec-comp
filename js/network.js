@@ -6083,9 +6083,9 @@ function initNetwork(peerData) {
                 var textColor;
                 if (_cfNormMode === 'diff' && !isDiag && val > 0) {
                     var absD2 = Math.min(Math.abs(diffVal), 50);
-                    textColor = absD2 > 30 ? '#fff' : (dark ? '#e4e4e7' : '#1a1a2e');
+                    textColor = absD2 > 30 ? '#fff' : (dark ? '#efebe2' : '#1b1a17');
                 } else {
-                    textColor = val === 0 ? (dark ? '#4a4a5a' : '#b0b0b8') : (alpha > 0.5 ? '#fff' : (dark ? '#e4e4e7' : '#1a1a2e'));
+                    textColor = val === 0 ? (dark ? '#4a4a5a' : '#b0b0b8') : (alpha > 0.5 ? '#fff' : (dark ? '#efebe2' : '#1b1a17'));
                 }
 
                 // Directional asymmetry arrow for non-diagonal off-diagonal cells in raw/row/col modes

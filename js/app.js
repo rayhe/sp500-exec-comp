@@ -237,16 +237,20 @@ function isDarkTheme() {
     return document.documentElement.getAttribute('data-theme') !== 'light';
 }
 
+// Canvas/SVG cannot read CSS variables at draw time in every path, so
+// these mirror the Proxy Ledger tokens in css/modern.css exactly:
+// --text-primary, --text-muted, --text-secondary (dark / light).
+// Guard: scripts/check_js_theme_colors.py keeps them in sync.
 function getThemeTextColor() {
-    return isDarkTheme() ? '#e4e4e7' : '#1a1a2e';
+    return isDarkTheme() ? '#efebe2' : '#1b1a17';
 }
 
 function getThemeMutedColor() {
-    return isDarkTheme() ? '#6b7280' : '#6b7280';
+    return isDarkTheme() ? '#9a927f' : '#756e5e';
 }
 
 function getThemeSecondaryColor() {
-    return isDarkTheme() ? '#a1a1aa' : '#4b5563';
+    return isDarkTheme() ? '#c9c2b4' : '#4c473c';
 }
 
 var SECTOR_COLORS_APP = {
@@ -5011,7 +5015,7 @@ function populateInsights(comp, trends, sectorFilter) {
                     var rv = mat[ri][ci];
                     var rDisp = ri === ci ? '' : (rv >= 0 ? '+' : '') + rv.toFixed(2);
                     var bg = ri === ci ? (isLight ? 'rgba(0,0,0,0.04)' : 'rgba(255,255,255,0.04)') : corrColor(rv);
-                    var txtColor = ri === ci ? 'transparent' : (Math.abs(rv) >= 0.5 ? '#fff' : (isLight ? '#1a1a2e' : '#e4e4e7'));
+                    var txtColor = ri === ci ? 'transparent' : (Math.abs(rv) >= 0.5 ? '#fff' : (isLight ? '#1b1a17' : '#efebe2'));
                     var cellTitle = ri === ci ? mets[ri].label : mets[ri].label + ' × ' + mets[ci].label + ': r=' + (rv >= 0 ? '+' : '') + rv.toFixed(3) + ' (' + corrStrLabel(rv) + ')';
                     var dataAttrs = ri !== ci ? ' data-corr-ri="' + ri + '" data-corr-ci="' + ci + '"' : '';
                     html += '<td class="corr-cell' + (ri !== ci ? ' corr-cell-active' : '') + '" style="background:' + bg + ';color:' + txtColor + '" title="' + cellTitle + '"' + dataAttrs + '>' + rDisp + '</td>';
@@ -17416,7 +17420,7 @@ function setupDualSparklineTooltips() {
                 var intensity = Math.min(0.92, 0.18 + (comp.pct / globalMaxPct) * 0.74);
                 var bgColor = hexToRgba(ck.color, intensity);
                 // Text contrast: light text on dark backgrounds, dark on light
-                var textColor = intensity > 0.55 ? '#fff' : (isDarkTheme() ? '#e4e4e7' : '#1a1a2e');
+                var textColor = intensity > 0.55 ? '#fff' : (isDarkTheme() ? '#efebe2' : '#1b1a17');
                 var title = row.sector + ' — ' + ck.label + ': ' + comp.pct.toFixed(1) + '% (median ' + formatCompact(comp.dollar) + ')';
                 html += '<td><div class="hm-cell" style="background:' + bgColor + ';color:' + textColor + '" data-sector="' + row.sector + '" data-component="' + ck.key + '" title="' + title + '"><span class="hm-cell-val">' + Math.round(comp.pct) + '%</span><span class="hm-cell-dollar">' + formatCompact(comp.dollar) + '</span></div></td>';
             });
@@ -17684,7 +17688,7 @@ function setupDualSparklineTooltips() {
                     } else {
                         bgColor = hexToRgba('#ef476f', cellIntensity); // red
                     }
-                    textColor = cellIntensity > 0.45 ? '#fff' : (isDarkTheme() ? '#e4e4e7' : '#1a1a2e');
+                    textColor = cellIntensity > 0.45 ? '#fff' : (isDarkTheme() ? '#efebe2' : '#1b1a17');
 
                     var title = row.sector + ' ' + role + ': ' + deltaLabel + ' vs S&P 500 ' + role + ' median (' + formatCompact(globalRb.median) + '). Sector median: ' + formatCompact(data.median) + ' (' + data.count + ' execs)' + topStr;
 
@@ -17697,7 +17701,7 @@ function setupDualSparklineTooltips() {
                     var maxM = roleMaxMedian[role] || 1;
                     var intensity = Math.min(0.88, 0.15 + (data.median / maxM) * 0.73);
                     var bgColor = hexToRgba(rc, intensity);
-                    var textColor = intensity > 0.50 ? '#fff' : (isDarkTheme() ? '#e4e4e7' : '#1a1a2e');
+                    var textColor = intensity > 0.50 ? '#fff' : (isDarkTheme() ? '#efebe2' : '#1b1a17');
                     var vsGlobalStr = '';
                     if (globalRb && globalRb.median > 0) {
                         var vsPct = ((data.median - globalRb.median) / globalRb.median * 100);
@@ -18378,7 +18382,7 @@ function setupDualSparklineTooltips() {
         if (barAreaW < 100) barAreaW = 100;
         var n = selected.length;
         var dark = typeof isDarkTheme === 'function' ? isDarkTheme() : true;
-        var textCol = dark ? '#e4e4e7' : '#1a1a2e';
+        var textCol = dark ? '#efebe2' : '#1b1a17';
         var mutedCol = dark ? '#6b7280' : '#6b7280';
         var gridCol = dark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
         var hoverBg = dark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)';
