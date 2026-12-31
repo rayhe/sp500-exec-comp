@@ -1046,7 +1046,7 @@ function initNetwork(peerData) {
 
         // Theme-aware colors for canvas
         var _dark = typeof isDarkTheme === 'function' ? isDarkTheme() : true;
-        var _hiContrast = window.matchMedia && window.matchMedia('(prefers-contrast: high)').matches;
+        var _hiContrast = window.matchMedia && window.matchMedia('(prefers-contrast: more)').matches;
 
         var labelColor = _dark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.65)';
         var labelHoverColor = _dark ? '#fff' : '#000';
@@ -6909,7 +6909,7 @@ function initNetwork(peerData) {
         if (!mmExtentReady) updateMiniMapExtent();
 
         var _dark = typeof isDarkTheme === 'function' ? isDarkTheme() : true;
-        var _mmHiContrast = window.matchMedia && window.matchMedia('(prefers-contrast: high)').matches;
+        var _mmHiContrast = window.matchMedia && window.matchMedia('(prefers-contrast: more)').matches;
         mmCtx.clearRect(0, 0, MM_W, MM_H);
 
         // Background

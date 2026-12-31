@@ -122,7 +122,7 @@ tbody tr.selected{background:color-mix(in srgb,var(--accent) 8%,transparent)}
    keeps its own badge palette. */
 .comp-bar{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 20%,transparent) 0%,color-mix(in srgb,var(--accent) 8%,transparent) 100%)}
 [data-theme="light"] .comp-bar{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 16%,transparent) 0%,color-mix(in srgb,var(--accent) 6%,transparent) 100%)}
-@media (prefers-contrast: high){
+@media (prefers-contrast: more){
   .comp-bar{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 34%,transparent) 0%,color-mix(in srgb,var(--accent) 16%,transparent) 100%)}
   [data-theme="light"] .comp-bar{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 26%,transparent) 0%,color-mix(in srgb,var(--accent) 10%,transparent) 100%)}
 }
@@ -172,7 +172,7 @@ tbody tr.selected{background:color-mix(in srgb,var(--accent) 8%,transparent)}
    green and print hiding are preserved. Detail-network hover text uses
    --text-primary so it stays readable on the pale dark-theme accent. */
 .insight-clickable:hover,.trend-clickable:hover{box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 15%,transparent),var(--shadow) !important}
-@media (prefers-contrast: high){.insight-clickable:hover,.trend-clickable:hover{box-shadow:0 0 0 2px var(--accent) !important}}
+@media (prefers-contrast: more){.insight-clickable:hover,.trend-clickable:hover{box-shadow:0 0 0 2px var(--accent) !important}}
 .src-row:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 [data-theme="light"] .src-row:hover{background:color-mix(in srgb,var(--accent) 6%,transparent)}
 .export-csv-btn{background:color-mix(in srgb,var(--accent) 8%,transparent);border-color:color-mix(in srgb,var(--accent) 25%,transparent)}
@@ -427,6 +427,24 @@ footer{border-top:2px solid var(--text-primary)}
   .metric-card:nth-child(-n+3) .metric-value{font-size:1.5rem}
   .metric-value{font-size:1.3rem}.metric-delta{font-size:.72rem}
   .metric-card svg,.metric-card-cta,.d3-fallback-banner{display:none}
+}
+/* 1003rd review: prefers-contrast actually fires. Every high-contrast
+   rule on the site queried prefers-contrast with a `high` value,
+   which is not valid (the feature takes no-preference / less / more /
+   custom), so all of it was dead code: the style.css border/focus
+   strengthening, the comp-bar and insight-hover strengths above, and
+   the network canvas/minimap contrast branches in network.js never
+   matched for anyone. Those sites now query `more`. This block also
+   re-states the strengthened text/border variables in the warm
+   palette, because the :root variables at the top of this file load
+   after style.css and would otherwise override its high-contrast
+   variable overrides at equal specificity. */
+@media (prefers-contrast: more){
+  :root{--text-secondary:#e2dac8;--text-muted:#c9c0ab;
+    --border:rgba(239,235,226,.34);--border-hover:rgba(239,235,226,.55)}
+  [data-theme="light"]{--text-secondary:#2e2a22;--text-muted:#4c473c;
+    --border:rgba(27,26,23,.36);--border-hover:rgba(27,26,23,.6)}
+  .section-nav{border-bottom-width:2px}
 }
 /* 1000th review: forced-colors (Windows High Contrast) support.
    The page had no forced-colors rules at all: the UA strips tinted

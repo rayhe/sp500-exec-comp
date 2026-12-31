@@ -389,7 +389,7 @@ header h1 {
     background: linear-gradient(to left, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0) 100%);
 }
 /* High-contrast support */
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
     .section-nav {
         border-bottom-width: 2px;
     }
@@ -8037,7 +8037,7 @@ footer li::before {
 }
 
 /* === High Contrast Mode — WCAG 1.4.11 non-text contrast === */
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
     /* --- Root variable overrides --- */
     :root {
         --border: rgba(255,255,255,0.25);
@@ -11901,7 +11901,7 @@ footer li::before {
 }
 :root[data-theme="light"] .cs-aspir-label { color: #b59313 !important; }
 /* High contrast */
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
     .network-cluster-stats { border-width: 2px; }
     .cs-stat-label { color: #d4d4d8; }
     .cs-edge-bar { height: 8px; }
