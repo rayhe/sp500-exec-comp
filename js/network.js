@@ -3259,10 +3259,10 @@ function initNetwork(peerData) {
             ev.preventDefault();
             // Zoom in
             var t = d3.zoomTransform(canvas);
-            d3.select(canvas).transition().duration(200).call(zoom.scaleBy, 1.3, [width/2, height/2]);
+            d3.select(canvas).transition().duration(motionDuration(200)).call(zoom.scaleBy, 1.3, [width/2, height/2]);
         } else if (ev.key === '-' || ev.key === '_') {
             ev.preventDefault();
-            d3.select(canvas).transition().duration(200).call(zoom.scaleBy, 0.77, [width/2, height/2]);
+            d3.select(canvas).transition().duration(motionDuration(200)).call(zoom.scaleBy, 0.77, [width/2, height/2]);
         } else if (ev.key.length === 1 && /[a-zA-Z0-9]/.test(ev.key)) {
             // Quick-jump: focus search input if user types alphanumeric
             var searchInput = document.getElementById('network-search');

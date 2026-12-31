@@ -8889,8 +8889,8 @@ function drawQuartileComposition(companies) {
                 .attr('rx', cumX === 0 ? 4 : 0)
                 .attr('ry', cumX === 0 ? 4 : 0)
                 .transition()
-                .duration(400)
-                .delay(segDelay + ki * 40)
+                .duration(motionDuration(400))
+                .delay(motionDelay(segDelay + ki * 40))
                 .ease(d3.easeCubicOut)
                 .attr('width', segW);
 
@@ -8908,8 +8908,8 @@ function drawQuartileComposition(companies) {
                     .attr('pointer-events', 'none')
                     .attr('opacity', 0)
                     .transition()
-                    .duration(200)
-                    .delay(segDelay + ki * 40 + 300)
+                    .duration(motionDuration(200))
+                    .delay(motionDelay(segDelay + ki * 40 + 300))
                     .attr('opacity', 1)
                     .text(Math.round(pct) + '%');
             }
@@ -8934,8 +8934,8 @@ function drawQuartileComposition(companies) {
                         .attr('pointer-events', 'none')
                         .attr('opacity', 0)
                         .transition()
-                        .duration(200)
-                        .delay(segDelay + ki * 40 + 300)
+                        .duration(motionDuration(200))
+                        .delay(motionDelay(segDelay + ki * 40 + 300))
                         .attr('opacity', 1)
                         .text(deltaSign + (delta > 0 ? '+' : '') + Math.round(delta) + 'pp');
                 }
@@ -9790,8 +9790,8 @@ function drawGovQuartileComp(companies) {
                 .attr('rx', cumX === 0 ? 4 : 0)
                 .attr('ry', cumX === 0 ? 4 : 0)
                 .transition()
-                .duration(400)
-                .delay(segDelay + ki * 40)
+                .duration(motionDuration(400))
+                .delay(motionDelay(segDelay + ki * 40))
                 .ease(d3.easeCubicOut)
                 .attr('width', segW);
 
@@ -9809,8 +9809,8 @@ function drawGovQuartileComp(companies) {
                     .attr('pointer-events', 'none')
                     .attr('opacity', 0)
                     .transition()
-                    .duration(200)
-                    .delay(segDelay + ki * 40 + 300)
+                    .duration(motionDuration(200))
+                    .delay(motionDelay(segDelay + ki * 40 + 300))
                     .attr('opacity', 1)
                     .text(Math.round(pct) + '%');
             }
@@ -10694,8 +10694,8 @@ function drawPayAnomalyChart(companies) {
                 if (typeof window.findCompanyInTable === 'function') window.findCompanyInTable(d.ticker);
             })
             .transition()
-            .duration(_anomalySectorFilter ? 350 : 500)
-            .delay(i * (_anomalySectorFilter ? 12 : 20))
+            .duration(motionDuration(_anomalySectorFilter ? 350 : 500))
+            .delay(motionDelay(i * (_anomalySectorFilter ? 12 : 20)))
             .ease(d3.easeCubicOut)
             .attr('width', barW);
 
@@ -10715,17 +10715,20 @@ function drawPayAnomalyChart(companies) {
                     .attr('opacity', 0)
                     .style('pointer-events', 'none');
                 // Animate in after bar finishes
-                hlRect.transition().delay(hlDelay).duration(300)
+                hlRect.transition().delay(motionDelay(hlDelay)).duration(motionDuration(300))
                     .attr('opacity', 1)
-                    .transition().duration(600).ease(d3.easeSinInOut)
+                    .transition().duration(motionDuration(600)).ease(d3.easeSinInOut)
                     .attr('opacity', 0.4)
-                    .transition().duration(600).ease(d3.easeSinInOut)
+                    .transition().duration(motionDuration(600)).ease(d3.easeSinInOut)
                     .attr('opacity', 1)
-                    .transition().duration(600).ease(d3.easeSinInOut)
+                    .transition().duration(motionDuration(600)).ease(d3.easeSinInOut)
                     .attr('opacity', 0.4)
-                    .transition().duration(600).ease(d3.easeSinInOut)
+                    .transition().duration(motionDuration(600)).ease(d3.easeSinInOut)
                     .attr('opacity', 0.8)
-                    .transition().duration(2000)
+                    // Reduced motion: pulses above collapse to instant, so
+                    // hold the static ring 3s (matching the arrow) instead
+                    // of removing it before it can be seen.
+                    .transition().delay(prefersReducedMotion() ? 3000 : 0).duration(motionDuration(2000))
                     .attr('opacity', 0)
                     .remove();
                 // Arrow pointer to the left of the company label
@@ -10738,9 +10741,9 @@ function drawPayAnomalyChart(companies) {
                     .attr('font-weight', '700')
                     .attr('opacity', 0)
                     .style('pointer-events', 'none')
-                    .transition().delay(hlDelay).duration(300)
+                    .transition().delay(motionDelay(hlDelay)).duration(motionDuration(300))
                     .attr('opacity', 1)
-                    .transition().delay(3000).duration(1000)
+                    .transition().delay(3000).duration(motionDuration(1000))
                     .attr('opacity', 0)
                     .remove()
                     .text('\u25B6');
@@ -10884,8 +10887,8 @@ function drawPayAnomalyChart(companies) {
             .attr('font-weight', '600')
             .attr('opacity', 0)
             .transition()
-            .duration(200)
-            .delay(i * (_anomalySectorFilter ? 12 : 20) + 300)
+            .duration(motionDuration(200))
+            .delay(motionDelay(i * (_anomalySectorFilter ? 12 : 20) + 300))
             .attr('opacity', 1)
             .text((d.pctDev > 0 ? '+' : '') + d.pctDev.toFixed(0) + '% (' + fmtCurr(d.actual) + ')');
 
@@ -11009,8 +11012,8 @@ function drawPayAnomalyChart(companies) {
                 }
             })
             .transition()
-            .duration(200)
-            .delay(i * (_anomalySectorFilter ? 12 : 20) + 500)
+            .duration(motionDuration(200))
+            .delay(motionDelay(i * (_anomalySectorFilter ? 12 : 20) + 500))
             .attr('opacity', 0.6)
             .text('\u2934');
     });
@@ -11454,8 +11457,8 @@ function drawTenurePayGrowthChart(companies) {
                 hideChartTooltip();
             })
             .transition()
-            .duration(600)
-            .delay(i * 120)
+            .duration(motionDuration(600))
+            .delay(motionDelay(i * 120))
             .ease(d3.easeCubicOut)
             .attr('height', barH);
 
@@ -11470,8 +11473,8 @@ function drawTenurePayGrowthChart(companies) {
             .attr('font-weight', '700')
             .attr('opacity', 0)
             .transition()
-            .delay(i * 120 + 400)
-            .duration(300)
+            .delay(motionDelay(i * 120 + 400))
+            .duration(motionDuration(300))
             .attr('opacity', 1)
             .text((b.median > 0 ? '+' : '') + b.median.toFixed(1) + '%');
 
@@ -12617,7 +12620,7 @@ function _drawScatterTrendTrail(company) {
         .attr('stroke-width', 2)
         .attr('stroke-dasharray', '6,3')
         .attr('opacity', 0)
-        .transition().duration(400)
+        .transition().duration(motionDuration(400))
         .attr('opacity', 1);
 
     // Draw arrow marker at current year end
@@ -12638,7 +12641,7 @@ function _drawScatterTrendTrail(company) {
             })
             .attr('fill', '#ef476f')
             .attr('opacity', 0)
-            .transition().duration(400).delay(200)
+            .transition().duration(motionDuration(400)).delay(motionDelay(200))
             .attr('opacity', 0.8);
     }
 
@@ -12658,7 +12661,7 @@ function _drawScatterTrendTrail(company) {
             .attr('stroke', dark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.3)')
             .attr('stroke-width', 1)
             .attr('opacity', 0)
-            .transition().duration(300).delay(idx * 100)
+            .transition().duration(motionDuration(300)).delay(motionDelay(idx * 100))
             .attr('opacity', opacity);
 
         // Interactive hover target (larger hit area)
@@ -12676,7 +12679,7 @@ function _drawScatterTrendTrail(company) {
                 // Enlarge the visual dot
                 trailGroup.selectAll('circle').filter(function() {
                     return +d3.select(this).attr('cx') === pt.x && +d3.select(this).attr('cy') === pt.y;
-                }).transition().duration(150).attr('r', 7).attr('opacity', Math.min(opacity + 0.3, 1));
+                }).transition().duration(motionDuration(150)).attr('r', 7).attr('opacity', Math.min(opacity + 0.3, 1));
 
                 // Build detailed breakdown tooltip
                 var tipHtml = '<div class="tt-trail-header">FY' + pt.year + ' — ' + company.ticker + '</div>';
@@ -12716,14 +12719,14 @@ function _drawScatterTrendTrail(company) {
                 // Restore visual dot
                 trailGroup.selectAll('circle').filter(function() {
                     return +d3.select(this).attr('cx') === pt.x && +d3.select(this).attr('cy') === pt.y;
-                }).transition().duration(150).attr('r', 5).attr('opacity', opacity);
+                }).transition().duration(motionDuration(150)).attr('r', 5).attr('opacity', opacity);
                 hideChartTooltip();
 
                 // Restart auto-fade timer (5s from now)
                 if (!_trendTrailTimer) {
                     _trendTrailTimer = setTimeout(function() {
-                        trailGroup.transition().duration(1200).style('opacity', 0).remove();
-                        dotsGroup.transition().duration(1200).style('opacity', 0).remove();
+                        trailGroup.transition().duration(motionDuration(1200)).style('opacity', 0).remove();
+                        dotsGroup.transition().duration(motionDuration(1200)).style('opacity', 0).remove();
                         _trendTrailTimer = null;
                     }, 5000);
                 }
@@ -12750,7 +12753,7 @@ function _drawScatterTrendTrail(company) {
             .attr('font-weight', '600')
             .attr('font-family', 'Inter, system-ui, sans-serif')
             .attr('opacity', 0)
-            .transition().duration(300).delay(idx * 100)
+            .transition().duration(motionDuration(300)).delay(motionDelay(idx * 100))
             .attr('opacity', opacity + 0.2)
             .text("'" + String(pt.year).slice(-2) + ' ' + (typeof fmtCurr === 'function' ? fmtCurr(pt.total) : '$' + (pt.total / 1e6).toFixed(1) + 'M'));
     });
@@ -12813,8 +12816,8 @@ function _drawScatterTrendTrail(company) {
 
     // Auto-fade trail after 8 seconds
     _trendTrailTimer = setTimeout(function() {
-        trailGroup.transition().duration(1200).style('opacity', 0).remove();
-        dotsGroup.transition().duration(1200).style('opacity', 0).remove();
+        trailGroup.transition().duration(motionDuration(1200)).style('opacity', 0).remove();
+        dotsGroup.transition().duration(motionDuration(1200)).style('opacity', 0).remove();
         _trendTrailTimer = null;
     }, 8000);
 }
@@ -12963,7 +12966,7 @@ function _applyScatterHighlight() {
 
     // Auto-remove highlight after 6 seconds
     _scatterHighlightTimer = setTimeout(function() {
-        ringGroup.transition().duration(800).style('opacity', 0).remove();
+        ringGroup.transition().duration(motionDuration(800)).style('opacity', 0).remove();
     }, 6000);
 }
 
@@ -13010,10 +13013,10 @@ function _applyScatterSectorPulse() {
                 .attr('stroke-width', 2)
                 .attr('opacity', 0)
                 .attr('class', 'scatter-sector-pulse-ring')
-                .transition().duration(400).delay(dotCount * 15)
+                .transition().duration(motionDuration(400)).delay(motionDelay(dotCount * 15))
                 .attr('opacity', 0.8)
                 .attr('r', cr + 10)
-                .transition().duration(600)
+                .transition().duration(motionDuration(600))
                 .attr('opacity', 0.5)
                 .attr('r', cr + 7);
             dotCount++;
@@ -13031,7 +13034,7 @@ function _applyScatterSectorPulse() {
 
         // Auto-fade after 3 seconds
         setTimeout(function() {
-            pulseGroup.transition().duration(1000).style('opacity', 0).remove();
+            pulseGroup.transition().duration(motionDuration(1000)).style('opacity', 0).remove();
             legendDiv.style.opacity = '0';
             setTimeout(function() {
                 if (legendDiv.parentNode) legendDiv.parentNode.removeChild(legendDiv);
@@ -13249,7 +13252,7 @@ function _clearGERHighlight() {
     var container = document.getElementById('ger-chart');
     if (container) {
         var svg = d3.select(container).select('svg');
-        if (!svg.empty()) svg.selectAll('.ger-highlight-ring').transition().duration(300).style('opacity', 0).remove();
+        if (!svg.empty()) svg.selectAll('.ger-highlight-ring').transition().duration(motionDuration(300)).style('opacity', 0).remove();
     }
 }
 window._clearGERHighlight = _clearGERHighlight;
@@ -13385,7 +13388,7 @@ function _applyGERHighlight() {
     // Auto-remove highlight after 6 seconds
     _gerHighlightTimer = setTimeout(function() {
         _gerHighlightActive = false;
-        hlGroup.transition().duration(800).style('opacity', 0).remove();
+        hlGroup.transition().duration(motionDuration(800)).style('opacity', 0).remove();
     }, 6000);
 }
 
@@ -15541,7 +15544,7 @@ function drawSopTierComp(companies) {
             // Animate width
             if (!prefersReducedMotion()) {
                 seg.attr('width', 0)
-                    .transition().duration(600).delay(segDelay + ki * 60)
+                    .transition().duration(motionDuration(600)).delay(motionDelay(segDelay + ki * 60))
                     .attr('width', segW);
             } else {
                 seg.attr('width', segW);
@@ -15578,7 +15581,7 @@ function drawSopTierComp(companies) {
 
                 if (!prefersReducedMotion()) {
                     lbl.attr('opacity', 0)
-                        .transition().duration(400).delay(segDelay + ki * 60 + 400)
+                        .transition().duration(motionDuration(400)).delay(motionDelay(segDelay + ki * 60 + 400))
                         .attr('opacity', 1);
                 }
             }
@@ -16290,7 +16293,7 @@ function _applyScatterPathOverlay(svg, pts, x, yScale, xMetric, yMetric, w, h) {
             .attr('stroke', color)
             .attr('stroke-width', 2)
             .attr('opacity', 0)
-            .transition().delay(nodeDelay).duration(300)
+            .transition().delay(motionDelay(nodeDelay)).duration(motionDuration(300))
             .attr('r', 10)
             .attr('opacity', 0.8);
 
@@ -16303,7 +16306,7 @@ function _applyScatterPathOverlay(svg, pts, x, yScale, xMetric, yMetric, w, h) {
             .attr('stroke', color)
             .attr('stroke-width', 1.5)
             .attr('opacity', 0)
-            .transition().delay(badgeDelay).duration(200)
+            .transition().delay(motionDelay(badgeDelay)).duration(motionDuration(200))
             .attr('opacity', 1);
 
         overlayG.append('text')
@@ -16314,7 +16317,7 @@ function _applyScatterPathOverlay(svg, pts, x, yScale, xMetric, yMetric, w, h) {
             .attr('font-family', 'Inter, system-ui, sans-serif')
             .attr('fill', color)
             .attr('opacity', 0)
-            .transition().delay(badgeDelay).duration(200)
+            .transition().delay(motionDelay(badgeDelay)).duration(motionDuration(200))
             .attr('opacity', 1);
 
         // Mini-bar: inline component breakdown next to step badge (salary/stock/options proportional bar)
@@ -16347,7 +16350,7 @@ function _applyScatterPathOverlay(svg, pts, x, yScale, xMetric, yMetric, w, h) {
                     .attr('stroke', dark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.1)')
                     .attr('stroke-width', 0.5)
                     .attr('opacity', 0)
-                    .transition().delay(badgeDelay + 50).duration(200)
+                    .transition().delay(motionDelay(badgeDelay + 50)).duration(motionDuration(200))
                     .attr('opacity', 1);
                 // Stacked segments
                 var _mbOff = 0;
@@ -16360,7 +16363,7 @@ function _applyScatterPathOverlay(svg, pts, x, yScale, xMetric, yMetric, w, h) {
                         .attr('rx', _mbOff === 0 ? 1.5 : 0).attr('ry', _mbOff === 0 ? 1.5 : 0)
                         .attr('fill', p.col)
                         .attr('opacity', 0)
-                        .transition().delay(badgeDelay + 50).duration(200)
+                        .transition().delay(motionDelay(badgeDelay + 50)).duration(motionDuration(200))
                         .attr('opacity', 0.9);
                     _mbOff += segW;
                 });
@@ -16466,13 +16469,13 @@ function _applyScatterPathOverlay(svg, pts, x, yScale, xMetric, yMetric, w, h) {
                 lineEl.attr('stroke-dasharray', lineLen)
                     .attr('stroke-dashoffset', lineLen)
                     .attr('opacity', 0.85)
-                    .transition().delay(segIdx * animBaseDelay).duration(250).ease(d3.easeLinear)
+                    .transition().delay(motionDelay(segIdx * animBaseDelay)).duration(motionDuration(250)).ease(d3.easeLinear)
                     .attr('stroke-dashoffset', 0);
             }
             if (arrows[segIdx]) {
                 d3.select(arrows[segIdx])
                     .attr('opacity', 0)
-                    .transition().delay(segIdx * animBaseDelay + 150).duration(150)
+                    .transition().delay(motionDelay(segIdx * animBaseDelay + 150)).duration(motionDuration(150))
                     .attr('opacity', 0.9);
             }
         })(ai);

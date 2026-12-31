@@ -10,6 +10,22 @@ function getScrollBehavior() {
     return prefersReducedMotion() ? 'instant' : 'smooth';
 }
 
+/* D3 transition timing respecting reduced motion (1001st review).
+   CSS transitions were already flattened by the style.css reduced-motion
+   block, but D3 transitions are JS-driven and ignored the preference:
+   46 hardcoded .duration() sites (150-2000ms) plus entrance stagger
+   stagger-delay sites animated for reduced-motion users. motionDuration /
+   motionDelay collapse entrance/stagger timing to instant so elements
+   land directly in their final state. Semantic hold delays (how long a
+   highlight stays readable before fading) must NOT use motionDelay:
+   they stay literal so reduced-motion users keep the information. */
+function motionDuration(ms) {
+    return prefersReducedMotion() ? 0 : ms;
+}
+function motionDelay(ms) {
+    return prefersReducedMotion() ? 0 : ms;
+}
+
 /* Total height of sticky elements (header + section nav) for scroll offset calculations */
 function getStickyOffset() {
     var header = document.querySelector('header');
@@ -18520,8 +18536,8 @@ function setupDualSparklineTooltips() {
                         .attr('opacity', 0.85);
                     // Animate bar growth
                     barFill.transition()
-                        .duration(500)
-                        .delay(i * 80)
+                        .duration(motionDuration(500))
+                        .delay(motionDelay(i * 80))
                         .ease(d3.easeCubicOut)
                         .attr('width', barW);
                 }
