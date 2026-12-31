@@ -560,3 +560,23 @@ input,textarea,select,[contenteditable]{caret-color:var(--accent)}
    covers Chrome/Android. Never use none: it can block desktop
    zoom scaling in some engines. */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* 1011th review: standalone touch targets get a 44px floor.
+   Rendered audit at touch 390px: the primary standalone controls
+   measured 19-34px tall (scatter-preset/density-preset 19px,
+   pagination 21px, top10-mode 23px, chip/legend-item ~24px,
+   control-btn 27px, trend-overlay 28px, theme-toggle 34px),
+   well under the 44px Apple HIG / WCAG 2.5.5 target size, so
+   adjacent chips and page numbers are easy to mis-tap. Raise
+   only standalone controls on coarse pointers; desktop density
+   is untouched. Dense inline table badges/cells are deliberately
+   excluded (WCAG inline exception; inflating every row would
+   wreck table density), as is the sticky section nav (taller
+   sticky bar would eat viewport on every screen). */
+@media (pointer:coarse){
+  .control-btn,.chip,.pagination-btn,.legend-item,
+  .scatter-preset-btn,.top10-mode-btn,.density-preset,
+  .trend-overlay-btn,.role-chip,.export-csv-btn,
+  .advanced-filters-toggle,.rs-mode-btn{min-height:44px}
+  .pagination-btn{min-width:44px}
+  .theme-toggle{min-width:44px;min-height:44px}
+}
