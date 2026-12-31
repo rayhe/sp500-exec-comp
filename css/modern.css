@@ -485,3 +485,29 @@ footer{border-top:2px solid var(--text-primary)}
   .pr-heatmap-gradient,.cc-heatmap-gradient,.sector-corr-legend-gradient{
     forced-color-adjust:none}
 }
+/* 1006th review: browser chrome follows the ledger theme.
+   theme-color metas still carried the pre-redesign #ffffff/#1a1a2e
+   (now #faf8f3/#141311 in index.html, re-synced by syncThemeColor()
+   in app.js when the in-page toggle overrides the OS scheme), and
+   the page declared no color-scheme, so native scrollbars, form
+   controls and the overscroll canvas rendered light against the
+   dark ledger (and vice versa after toggling). Declare it per
+   theme. prefers-reduced-transparency was also unhandled: the
+   sticky header/nav sit on 92%-opacity fills and the modal
+   overlays, tooltips and floating labels use backdrop blur over
+   translucent fills, exactly what that preference asks to remove.
+   Make those surfaces opaque and drop every backdrop blur. */
+:root{color-scheme:dark}
+[data-theme="light"]{color-scheme:light}
+@media (prefers-reduced-transparency: reduce){
+  *,*::before,*::after{backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+  header,.section-nav,[data-theme="light"] header,[data-theme="light"] .section-nav{background:var(--bg-primary)}
+  .kbd-modal-overlay,.methodology-modal-overlay{background:rgba(0,0,0,.88)}
+  .network-cluster-stats,.cf-flow-tooltip,.cm-sim-tooltip,
+  .community-hover-tooltip,.anomaly-compare-float,
+  .scatter-community-label,.scatter-path-label,
+  [data-theme="light"] .network-cluster-stats,[data-theme="light"] .cf-flow-tooltip,
+  [data-theme="light"] .cm-sim-tooltip,[data-theme="light"] .community-hover-tooltip,
+  [data-theme="light"] .anomaly-compare-float,[data-theme="light"] .scatter-path-label{
+    background:var(--bg-elevated);color:var(--text-primary)}
+}

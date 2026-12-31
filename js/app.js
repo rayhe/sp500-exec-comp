@@ -189,11 +189,20 @@ function _kbdUpgradeSvgRoving(svgNode, selector) {
 }
 
 /* === Theme Management === */
+function syncThemeColor() {
+    // theme-color metas key off the OS scheme, but the in-page toggle
+    // can override it; point both metas at the active theme's ledger
+    // background so browser chrome matches the page either way.
+    var color = document.documentElement.getAttribute('data-theme') === 'light' ? '#faf8f3' : '#141311';
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    for (var i = 0; i < metas.length; i++) metas[i].setAttribute('content', color);
+}
 function initTheme() {
     var saved = localStorage.getItem('sp500-theme');
     if (saved === 'light') {
         document.documentElement.setAttribute('data-theme', 'light');
     }
+    syncThemeColor();
 }
 // Apply theme immediately (before DOMContentLoaded) to prevent flash
 initTheme();
@@ -209,6 +218,7 @@ function toggleTheme() {
         localStorage.setItem('sp500-theme', 'light');
         announce('Light mode enabled');
     }
+    syncThemeColor();
     // Re-render charts with updated CSS variable colors
     if (typeof redrawAllCharts === 'function') redrawAllCharts();
     // Re-render network canvas
