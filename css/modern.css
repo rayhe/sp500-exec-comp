@@ -428,3 +428,33 @@ footer{border-top:2px solid var(--text-primary)}
   .metric-value{font-size:1.3rem}.metric-delta{font-size:.72rem}
   .metric-card svg,.metric-card-cta,.d3-fallback-banner{display:none}
 }
+/* 1000th review: forced-colors (Windows High Contrast) support.
+   The page had no forced-colors rules at all: the UA strips tinted
+   fills and box-shadow rings in this mode, so every active/selected
+   state (chips, control buttons, pagination, NEO year tabs, compare
+   buttons, selected table row, sector/community active rows) and
+   several box-shadow-only focus rings became invisible, while
+   data-encoding surfaces (canvas network/scatter, heatmap cells,
+   comp-bars) lost the colors that carry their values. Re-state
+   interactive state with system colors (Highlight/HighlightText,
+   which the UA guarantees contrast for) and opt only the
+   data-encoding surfaces out of color forcing. Text, links and
+   borders keep the UA's forced palette. */
+@media (forced-colors: active){
+  :focus-visible{outline:2px solid Highlight !important;outline-offset:2px}
+  .control-btn.active,.chip.active,.pagination-btn.active,.pagination-num.active,
+  .anomaly-chip.active,.top10-mode-btn.active,.scatter-preset-btn.active,
+  .neo-year-tab.active,.neo-compare-years-btn.active,.role-chip.active,
+  .rs-mode-btn.active,.compare-btn.selected,.detail-compare-btn.selected,
+  .insight-compare-btn.selected,.legend-item.legend-active,
+  .network-search-result.active,.table-search-result.active{
+    background:Highlight;color:HighlightText;border-color:Highlight}
+  tbody tr.selected,.sector-analytics-row.sa-active,.cm-row.cm-active{
+    outline:2px solid Highlight;outline-offset:-2px}
+  .section-nav-link.active{border-bottom-color:Highlight}
+  .badge,.pctile-badge,.neo-badge,.peer-pay-rank{border:1px solid CanvasText}
+  canvas,.comp-bar,.peer-dist-bar,.sector-peer-bar-company,
+  .corr-cell,.crosstab-cell,.cf-cell,.hm-cell,.sector-corr-data-cell,
+  .pr-heatmap-gradient,.cc-heatmap-gradient,.sector-corr-legend-gradient{
+    forced-color-adjust:none}
+}
