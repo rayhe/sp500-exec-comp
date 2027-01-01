@@ -580,3 +580,23 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .pagination-btn{min-width:44px}
   .theme-toggle{min-width:44px;min-height:44px}
 }
+/* 1012th review: icon/close buttons join the 44px touch floor.
+   The 1011th pass covered standalone text controls; the remaining
+   small targets were icon/close buttons: methodology-info 20x20,
+   detail-close and methodology-modal-close 28x28 (24px on small
+   screens), kbd-modal-close ~32px, comparison-close ~28px tall,
+   kbd-hint 34px min-height. Close/hint buttons are standalone, so
+   they take a real 44px box on coarse pointers. The methodology
+   info button sits inline inside section headings, where a 44px
+   box would inflate every heading line; instead it keeps its
+   20px visual circle and gains a 44x44 hit area via an absolutely
+   positioned ::after extending 12px on every side (heading text
+   beside it is not interactive, so the overlap steals nothing).
+   Desktop density untouched. */
+@media (pointer:coarse){
+  .detail-close-btn,.methodology-modal-close,
+  .kbd-modal-close{min-width:44px;min-height:44px}
+  .comparison-close-btn,.kbd-hint{min-height:44px}
+  .methodology-info-btn{position:relative}
+  .methodology-info-btn::after{content:"";position:absolute;inset:-12px}
+}
