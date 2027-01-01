@@ -649,3 +649,17 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .community-flow-panel,#cross-sector-corr-chart,
 #sector-corr-deepdive-panel,.section-nav-inner{
   overscroll-behavior-x:contain}
+/* 1015th review: tap flash follows the Proxy Ledger theme.
+   Only five histogram bar groups declared a tap highlight (all
+   transparent, in style.css coarse-pointer blocks); every other
+   tappable surface (buttons, chips, nav links, table rows, cards)
+   flashed the OS default gray-blue rectangle on tap, clashing with
+   the warm paper/ink palette in both themes. -webkit-tap-highlight-
+   color inherits, so one declaration on html themes every tap.
+   Deliberately a visible accent tint, not transparent: the flash is
+   the only immediate touch feedback on surfaces without an :active
+   state, so it stays, just in ledger colors. The five bar groups
+   keep their transparent override (they have :active scale/opacity
+   feedback of their own) because their class selectors outrank the
+   html element selector. */
+html{-webkit-tap-highlight-color:color-mix(in srgb,var(--accent) 22%,transparent)}
