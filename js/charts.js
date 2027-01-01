@@ -10323,6 +10323,7 @@ function _buildAnomalySectorChips(companies) {
     // "All S&P 500" chip
     var allChip = document.createElement('button');
     allChip.className = 'anomaly-chip' + (_anomalySectorFilter == null ? ' active' : '');
+    allChip.setAttribute('aria-pressed', allChip.classList.contains('active') ? 'true' : 'false'); // 1021st review
     allChip.textContent = 'All S&P 500';
     allChip.title = 'Show top anomalies across all sectors';
     allChip.addEventListener('click', function() {
@@ -10335,6 +10336,7 @@ function _buildAnomalySectorChips(companies) {
     sectors.forEach(function(sec) {
         var chip = document.createElement('button');
         chip.className = 'anomaly-chip' + (_anomalySectorFilter === sec ? ' active' : '');
+        chip.setAttribute('aria-pressed', chip.classList.contains('active') ? 'true' : 'false'); // 1021st review
         chip.setAttribute('data-sector', sec);
         chip.textContent = sec.replace('Consumer ', 'Cons. ').replace('Communication ', 'Comm. ').replace('Information ', 'Info ');
         chip.title = 'Show anomalies within ' + sec;
@@ -10367,6 +10369,7 @@ function _refreshAnomalyChips() {
             isActive = (chip.getAttribute('data-sector') === _anomalySectorFilter);
         }
         chip.classList.toggle('active', isActive);
+        chip.setAttribute('aria-pressed', isActive ? 'true' : 'false'); // 1021st review
         if (!isAll && isActive) {
             chip.style.backgroundColor = chip.style.borderColor;
             chip.style.color = '#111';
@@ -11202,6 +11205,7 @@ function _buildTenureGrowthSectorChips(companies) {
     // "All S&P 500" chip
     var allChip = document.createElement('button');
     allChip.className = 'anomaly-chip' + (_tenureGrowthSectorFilter == null ? ' active' : '');
+    allChip.setAttribute('aria-pressed', allChip.classList.contains('active') ? 'true' : 'false'); // 1021st review
     allChip.textContent = 'All S&P 500';
     allChip.title = 'Show tenure vs pay growth across all sectors';
     allChip.addEventListener('click', function() {
@@ -11216,6 +11220,7 @@ function _buildTenureGrowthSectorChips(companies) {
     sectors.forEach(function(sec) {
         var chip = document.createElement('button');
         chip.className = 'anomaly-chip' + (_tenureGrowthSectorFilter === sec ? ' active' : '');
+        chip.setAttribute('aria-pressed', chip.classList.contains('active') ? 'true' : 'false'); // 1021st review
         chip.setAttribute('data-sector', sec);
         chip.textContent = sec.replace('Consumer ', 'Cons. ').replace('Communication ', 'Comm. ').replace('Information ', 'Info ');
         chip.title = sec + ' (' + sectorSet[sec] + ' companies)';
@@ -11253,6 +11258,7 @@ function _refreshTenureGrowthChips() {
             isActive = (chip.getAttribute('data-sector') === _tenureGrowthSectorFilter);
         }
         chip.classList.toggle('active', isActive);
+        chip.setAttribute('aria-pressed', isActive ? 'true' : 'false'); // 1021st review
         if (!isAll && isActive) {
             chip.style.backgroundColor = chip.style.borderColor;
             chip.style.color = '#111';
@@ -11655,6 +11661,7 @@ function _buildCrosstabSectorChips(companies) {
     // "All S&P 500" chip
     var allChip = document.createElement('button');
     allChip.className = 'anomaly-chip' + (_crosstabSectorFilter == null ? ' active' : '');
+    allChip.setAttribute('aria-pressed', allChip.classList.contains('active') ? 'true' : 'false'); // 1021st review
     allChip.textContent = 'All S\u0026P 500';
     allChip.title = 'Show tenure vs governance across all sectors';
     allChip.addEventListener('click', function() {
@@ -11669,6 +11676,7 @@ function _buildCrosstabSectorChips(companies) {
     sectors.forEach(function(sec) {
         var chip = document.createElement('button');
         chip.className = 'anomaly-chip' + (_crosstabSectorFilter === sec ? ' active' : '');
+        chip.setAttribute('aria-pressed', chip.classList.contains('active') ? 'true' : 'false'); // 1021st review
         chip.setAttribute('data-sector', sec);
         chip.textContent = sec.replace('Consumer ', 'Cons. ').replace('Communication ', 'Comm. ').replace('Information ', 'Info ');
         chip.title = sec + ' (' + sectorSet[sec] + ' companies)';
@@ -11706,6 +11714,7 @@ function _refreshCrosstabChips() {
             isActive = (chip.getAttribute('data-sector') === _crosstabSectorFilter);
         }
         chip.classList.toggle('active', isActive);
+        chip.setAttribute('aria-pressed', isActive ? 'true' : 'false'); // 1021st review
         if (!isAll && isActive) {
             chip.style.backgroundColor = chip.style.borderColor;
             chip.style.color = '#111';
@@ -12124,6 +12133,7 @@ function _buildGerSectorChips(companies) {
 
     var allChip = document.createElement('button');
     allChip.className = 'anomaly-chip' + (_gerSectorFilter == null ? ' active' : '');
+    allChip.setAttribute('aria-pressed', allChip.classList.contains('active') ? 'true' : 'false'); // 1021st review
     allChip.textContent = 'All S&P 500';
     allChip.title = 'Show governance erosion risk across all sectors';
     allChip.addEventListener('click', function() {
@@ -12138,6 +12148,7 @@ function _buildGerSectorChips(companies) {
     sectors.forEach(function(sec) {
         var chip = document.createElement('button');
         chip.className = 'anomaly-chip' + (_gerSectorFilter === sec ? ' active' : '');
+        chip.setAttribute('aria-pressed', chip.classList.contains('active') ? 'true' : 'false'); // 1021st review
         chip.setAttribute('data-sector', sec);
         chip.textContent = sec.replace('Consumer ', 'Cons. ').replace('Communication ', 'Comm. ').replace('Information ', 'Info ');
         chip.title = sec + ' (' + sectorSet[sec] + ' companies)';
@@ -12175,6 +12186,7 @@ function _refreshGerChips() {
             isActive = (chip.getAttribute('data-sector') === _gerSectorFilter);
         }
         chip.classList.toggle('active', isActive);
+        chip.setAttribute('aria-pressed', isActive ? 'true' : 'false'); // 1021st review
         if (!isAll && isActive) {
             chip.style.backgroundColor = chip.style.borderColor;
             chip.style.color = '#111';
@@ -14049,6 +14061,7 @@ function _buildVolTenureSectorChips(companies) {
 
     var allChip = document.createElement('button');
     allChip.className = 'anomaly-chip' + (_volTenureSectorFilter == null ? ' active' : '');
+    allChip.setAttribute('aria-pressed', allChip.classList.contains('active') ? 'true' : 'false'); // 1021st review
     allChip.textContent = 'All Sectors (' + eligible.length + ')';
     allChip.title = 'Show volatility vs tenure across all sectors';
     allChip.addEventListener('click', function() {
@@ -14062,6 +14075,7 @@ function _buildVolTenureSectorChips(companies) {
     sorted.forEach(function(sec) {
         var chip = document.createElement('button');
         chip.className = 'anomaly-chip' + (_volTenureSectorFilter === sec ? ' active' : '');
+        chip.setAttribute('aria-pressed', chip.classList.contains('active') ? 'true' : 'false'); // 1021st review
         chip.textContent = sec + ' (' + sectors[sec] + ')';
         chip.setAttribute('data-sector', sec);
         chip.addEventListener('click', function() {
@@ -14086,8 +14100,10 @@ function _updateVolTenureSectorChips() {
         var isAll = !chip.getAttribute('data-sector');
         if (isAll) {
             chip.className = 'anomaly-chip' + (_volTenureSectorFilter == null ? ' active' : '');
+            chip.setAttribute('aria-pressed', chip.classList.contains('active') ? 'true' : 'false'); // 1021st review
         } else {
             chip.className = 'anomaly-chip' + (chip.getAttribute('data-sector') === _volTenureSectorFilter ? ' active' : '');
+            chip.setAttribute('aria-pressed', chip.classList.contains('active') ? 'true' : 'false'); // 1021st review
         }
     });
 }
@@ -14510,11 +14526,13 @@ function _buildVolGovSectorChips(companies) {
     // All chip
     var allChip = document.createElement('button');
     allChip.className = 'anomaly-sector-chip' + (_volGovSectorFilter ? '' : ' active');
+    allChip.setAttribute('aria-pressed', allChip.classList.contains('active') ? 'true' : 'false'); // 1021st review
     allChip.textContent = 'All (' + companies.filter(function(c) { return c._ceoVolatility != null && c._govScore != null; }).length + ')';
     allChip.addEventListener('click', function() {
         _volGovSectorFilter = null;
         chipWrap.querySelectorAll('.anomaly-sector-chip').forEach(function(ch) { ch.classList.remove('active'); });
         allChip.classList.add('active');
+        chipWrap.querySelectorAll('.anomaly-sector-chip').forEach(function(ch) { ch.setAttribute('aria-pressed', ch.classList.contains('active') ? 'true' : 'false'); }); // 1021st review
         drawVolGovCrossTab(_volGovCompaniesRef || companies);
     });
     chipWrap.appendChild(allChip);
@@ -14523,6 +14541,7 @@ function _buildVolGovSectorChips(companies) {
         if (sectors[s] < 5) return;
         var chip = document.createElement('button');
         chip.className = 'anomaly-sector-chip' + (_volGovSectorFilter === s ? ' active' : '');
+        chip.setAttribute('aria-pressed', chip.classList.contains('active') ? 'true' : 'false'); // 1021st review
         chip.textContent = s.replace('Information Technology', 'Info Tech').replace('Communication Services', 'Comm Svcs').replace('Consumer Discretionary', 'Cons Disc').replace('Consumer Staples', 'Cons Staples') + ' (' + sectors[s] + ')';
         chip.style.borderColor = typeof getSectorColor === 'function' ? getSectorColor(s) : '#94a3b8';
         if (_volGovSectorFilter === s) {
@@ -14533,6 +14552,7 @@ function _buildVolGovSectorChips(companies) {
             _volGovSectorFilter = s;
             chipWrap.querySelectorAll('.anomaly-sector-chip').forEach(function(ch) { ch.classList.remove('active'); ch.style.backgroundColor = ''; ch.style.color = ''; });
             chip.classList.add('active');
+            chipWrap.querySelectorAll('.anomaly-sector-chip').forEach(function(ch) { ch.setAttribute('aria-pressed', ch.classList.contains('active') ? 'true' : 'false'); }); // 1021st review
             chip.style.backgroundColor = chip.style.borderColor;
             chip.style.color = '#111';
             drawVolGovCrossTab(_volGovCompaniesRef || companies);
@@ -14956,10 +14976,12 @@ function _buildSopVolSectorChips(companies) {
 
     var allChip = document.createElement('button');
     allChip.className = 'anomaly-chip' + (_sopVolSectorFilter == null ? ' active' : '');
+    allChip.setAttribute('aria-pressed', allChip.classList.contains('active') ? 'true' : 'false'); // 1021st review
     allChip.textContent = 'All Sectors (' + eligible.length + ')';
     allChip.title = 'Show SoP vs volatility across all sectors';
     allChip.addEventListener('click', function() {
         _sopVolSectorFilter = null;
+        _refreshSopVolChips();
         var el = document.getElementById('sop-vol-crosstab-chart');
         if (el) el.innerHTML = '';
         drawSopVolCrossTab(_sopVolCompaniesRef || companies);
@@ -14969,17 +14991,35 @@ function _buildSopVolSectorChips(companies) {
     sorted.forEach(function(sec) {
         var chip = document.createElement('button');
         chip.className = 'anomaly-chip' + (_sopVolSectorFilter === sec ? ' active' : '');
+        chip.setAttribute('aria-pressed', chip.classList.contains('active') ? 'true' : 'false'); // 1021st review
         chip.textContent = sec + ' (' + sectors[sec] + ')';
         chip.setAttribute('data-sector', sec);
         chip.title = 'Filter to ' + sec;
         chip.addEventListener('click', function() {
             _sopVolSectorFilter = sec;
+            _refreshSopVolChips();
             var el = document.getElementById('sop-vol-crosstab-chart');
             if (el) el.innerHTML = '';
             drawSopVolCrossTab(_sopVolCompaniesRef || companies);
         });
         chipWrap.appendChild(chip);
     });
+}
+
+/* 1021st review: SoP x volatility sector chips had no refresh helper,
+   so .active (and now aria-pressed) went stale after the first click. */
+function _refreshSopVolChips() {
+    var chipWrap = document.getElementById('sop-vol-sector-chips');
+    if (!chipWrap) return;
+    var chips = chipWrap.querySelectorAll('.anomaly-chip');
+    for (var i = 0; i < chips.length; i++) {
+        var chip = chips[i];
+        var isActive = (i === 0)
+            ? (_sopVolSectorFilter == null)
+            : (chip.getAttribute('data-sector') === _sopVolSectorFilter);
+        chip.classList.toggle('active', isActive);
+        chip.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    }
 }
 
 function drawSopVolCrossTab(companies) {
