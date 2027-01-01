@@ -663,3 +663,17 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
    feedback of their own) because their class selectors outrank the
    html element selector. */
 html{-webkit-tap-highlight-color:color-mix(in srgb,var(--accent) 22%,transparent)}
+/* 1016th review: controls stop selecting text / long-press callout.
+   Only a handful of sortable headers declared user-select:none
+   (style.css); every generic button, chip, nav link, legend item
+   and toggle label still selected its label text on double-click /
+   double-tap and raised the iOS long-press callout, so rapid
+   filtering or sorting painted selection highlights over the
+   controls being operated. Scope is controls only: table cells,
+   prose and figures stay selectable/copyable, and text inputs keep
+   normal selection (they are not in this list). -webkit- prefix
+   for Safari/iOS, which also needs -webkit-touch-callout:none to
+   suppress the long-press menu on the same surfaces. */
+button,.chip,.section-nav-link,.legend-item,.density-preset,
+summary,label{-webkit-user-select:none;user-select:none;
+  -webkit-touch-callout:none}
