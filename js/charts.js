@@ -16030,6 +16030,9 @@ function drawSectorCorrDeepDive(companies) {
                                 chip.classList.remove('active');
                                 if (chip.textContent === sector) chip.classList.add('active');
                             });
+                            // 1019th: keep sector chips' aria-pressed in
+                            // sync with .active (see updateSectorChipStates).
+                            if (typeof updateSectorChipStates === 'function') updateSectorChipStates(sector);
                         }
                         // If this cell has an anomaly badge, pulse the sector dots after scatter redraws
                         if (hasAnomaly && sector !== 'S&P 500' && typeof window.setScatterSectorPulse === 'function') {

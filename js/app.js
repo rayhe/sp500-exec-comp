@@ -2320,6 +2320,7 @@ function sortTableByKey(key, dir) {
     document.querySelectorAll('.role-chip').forEach(function(rc) { rc.classList.remove('active'); });
     var firstRoleChip = document.querySelector('.role-chip');
     if (firstRoleChip) firstRoleChip.classList.add('active');
+    syncRoleChipPressed();
     updateRoleColumnHeader();
 
     // Remove filter chips for every filter whose state was cleared above.
@@ -3232,6 +3233,7 @@ function populateInsights(comp, trends, sectorFilter) {
         document.querySelectorAll('.role-chip').forEach(function(rc) { rc.classList.remove('active'); });
         var firstRoleChip = document.querySelector('.role-chip');
         if (firstRoleChip) firstRoleChip.classList.add('active');
+        syncRoleChipPressed();
         updateRoleColumnHeader();
         if (window._activeRatioBucket) {
             window._activeRatioBucket = null;
@@ -5502,6 +5504,22 @@ function updateSectorChipStates(activeSectorName) {
         chip.classList.remove('active');
         if (!activeSectorName && chip.textContent === 'All') chip.classList.add('active');
         else if (chip.textContent === activeSectorName) chip.classList.add('active');
+        // 1019th review: selection was visual-only (.active fill);
+        // expose it as aria-pressed so screen-reader users can tell
+        // which sector filter is on. Indicator (combined-filter)
+        // chips are excluded above: they are remove buttons, not
+        // toggles, and the PvP toggle syncs its own aria-pressed.
+        chip.setAttribute('aria-pressed', chip.classList.contains('active') ? 'true' : 'false');
+    });
+}
+
+// 1019th review: same visual-only selection on role chips, whose
+// .active class is mutated from the click handler, deep-link
+// restore, and several reset paths. Each mutation site calls this
+// after toggling classes so aria-pressed always mirrors .active.
+function syncRoleChipPressed() {
+    document.querySelectorAll('.role-chip').forEach(function(rc) {
+        rc.setAttribute('aria-pressed', rc.classList.contains('active') ? 'true' : 'false');
     });
 }
 
@@ -5513,6 +5531,7 @@ function buildSectorChips(companies) {
 
     var allChip = document.createElement('button');
     allChip.className = 'chip active';
+    allChip.setAttribute('aria-pressed', 'true');
     allChip.textContent = 'All';
     allChip.addEventListener('click', function() {
         setActiveSector(null);
@@ -5563,6 +5582,7 @@ function buildSectorChips(companies) {
     sectors.forEach(function(s) {
         var chip = document.createElement('button');
         chip.className = 'chip';
+        chip.setAttribute('aria-pressed', 'false');
         chip.textContent = s;
         chip.addEventListener('click', function() {
             setActiveSector(s);
@@ -5631,6 +5651,7 @@ function buildRoleChips(companies) {
     roles.forEach(function(role) {
         var chip = document.createElement('button');
         chip.className = 'role-chip' + ((!activeRole && role === 'CEO') || activeRole === role ? ' active' : '');
+        chip.setAttribute('aria-pressed', chip.className.indexOf('active') >= 0 ? 'true' : 'false');
         chip.style.setProperty('--role-color', ROLE_COLORS[role]);
         chip.textContent = role;
         chip.title = role + ' (' + roleCounts[role] + ' companies)';
@@ -5658,6 +5679,7 @@ function buildRoleChips(companies) {
             } else {
                 chip.classList.add('active');
             }
+            syncRoleChipPressed();
             // Update column header
             updateRoleColumnHeader();
             renderTable(companies);
@@ -13919,6 +13941,7 @@ function applyHashState(companies) {
                 rc.classList.remove('active');
                 if (rc.textContent === roleParsed) rc.classList.add('active');
             });
+            syncRoleChipPressed();
         }
     }
 
@@ -16567,10 +16590,12 @@ function setupDualSparklineTooltips() {
             chip.classList.remove('active');
             if (chip.textContent === 'All') chip.classList.add('active');
         });
+        updateSectorChipStates(null); // 1019th: aria-pressed mirrors .active
         // Reset role chips
         document.querySelectorAll('.role-chip').forEach(function(rc) { rc.classList.remove('active'); });
         var firstRoleChip = document.querySelector('.role-chip');
         if (firstRoleChip) firstRoleChip.classList.add('active');
+        syncRoleChipPressed();
         updateRoleColumnHeader();
 
         // Reset sortable headers
@@ -16700,6 +16725,7 @@ function setupDualSparklineTooltips() {
             document.querySelectorAll('.role-chip').forEach(function(rc) { rc.classList.remove('active'); });
             var firstRoleChip = document.querySelector('.role-chip');
             if (firstRoleChip) firstRoleChip.classList.add('active');
+            syncRoleChipPressed();
             updateRoleColumnHeader();
         }
         if (window._activeRatioBucket) {
@@ -16876,6 +16902,7 @@ function setupDualSparklineTooltips() {
             chip.classList.remove('active');
             if (chip.textContent === 'All') chip.classList.add('active');
         });
+        updateSectorChipStates(null); // 1019th: aria-pressed mirrors .active
 
         renderTable(companies);
         if (window.highlightSectorBar) window.highlightSectorBar(null);
@@ -20185,6 +20212,7 @@ function setupDualSparklineTooltips() {
         document.querySelectorAll('.role-chip').forEach(function(rc) { rc.classList.remove('active'); });
         var firstRoleChip = document.querySelector('.role-chip');
         if (firstRoleChip) firstRoleChip.classList.add('active');
+        syncRoleChipPressed();
         updateRoleColumnHeader();
         // 392nd review: same aria-sort class as insightResetAndSort --
         // the default reset set the class only, so after a hash change
@@ -20629,6 +20657,7 @@ function setupDualSparklineTooltips() {
                 document.querySelectorAll('.role-chip').forEach(function(rc) { rc.classList.remove('active'); });
                 var firstRoleChip = document.querySelector('.role-chip');
                 if (firstRoleChip) firstRoleChip.classList.add('active');
+                syncRoleChipPressed();
                 updateRoleColumnHeader();
                 if (window._activeRatioBucket) {
                     window._activeRatioBucket = null;
