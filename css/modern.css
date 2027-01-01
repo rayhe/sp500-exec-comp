@@ -600,3 +600,29 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .methodology-info-btn{position:relative}
   .methodology-info-btn::after{content:"";position:absolute;inset:-12px}
 }
+/* 1013th review: scrollbars follow the Proxy Ledger theme.
+   color-scheme (1006th) made native scrollbars scheme-correct,
+   but no scrollbar-color or ::-webkit-scrollbar rule existed
+   anywhere, so the page and the 21 inner overflow containers
+   (tables, detail panel, modals) still showed the OS default
+   gray thumb/track against the warm ledger surfaces in both
+   themes. scrollbar-color is inherited, so setting it on :root
+   themes the viewport and every inner scroller; the thumb is
+   --text-muted softened with color-mix so it reads as chrome,
+   not content, and the track stays transparent so each
+   container keeps its own surface color. Width is deliberately
+   left at the platform default (no scrollbar-width:thin) so
+   the grab target does not shrink. Safari does not honor
+   scrollbar-color, so the -webkit- pseudos mirror the same
+   colors there (engines honoring scrollbar-color ignore the
+   pseudos, so the two never stack); the section nav keeps its
+   hidden scrollbar from style.css (scrollbar-width:none beats
+   a color). Forced-colors mode hands scrollbars back to the
+   system palette. */
+:root{scrollbar-color:color-mix(in srgb,var(--text-muted) 55%,transparent) transparent}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--text-muted) 55%,transparent);border-radius:6px}
+::-webkit-scrollbar-thumb:hover{background:var(--text-muted)}
+@media (forced-colors: active){
+  :root{scrollbar-color:auto}
+}

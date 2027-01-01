@@ -21,6 +21,7 @@ Usage:
 Exit: 0 = all checks pass; 1 = a check failed.
 """
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -42,8 +43,12 @@ if "input,textarea,select,[contenteditable]{caret-color:var(--accent)}" not in m
 if "::selection{background:var(--accent);color:var(--bg-primary)}" not in modern:
     failures.append("A3: modern.css missing ::selection accent/bg-primary rule")
 
-fc = modern.rfind("@media (forced-colors: active)")
-if fc == -1 or "::selection{background:Highlight;color:HighlightText}" not in modern[fc:]:
+# Any forced-colors block counts (1013th review added a second one
+# for scrollbar-color after this guard's original rfind assumption).
+fc_blocks = re.findall(r"@media \(forced-colors: active\)\{(.*?)\n\}",
+                       modern, re.S)
+if not any("::selection{background:Highlight;color:HighlightText}" in b
+           for b in fc_blocks):
     failures.append("A4: forced-colors ::selection Highlight pair missing")
 
 if style.count("accent-color:") != 4:
