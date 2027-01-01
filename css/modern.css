@@ -677,3 +677,44 @@ html{-webkit-tap-highlight-color:color-mix(in srgb,var(--accent) 22%,transparent
 button,.chip,.section-nav-link,.legend-item,.density-preset,
 summary,label{-webkit-user-select:none;user-select:none;
   -webkit-touch-callout:none}
+/* 1017th review: press feedback on the main controls.
+   The primary filter/navigation controls (chips, control buttons,
+   section nav, legend items, density presets, pagination, theme
+   toggle, mode/preset/year/role/anomaly chips, filter summaries,
+   kbd hint) all had :hover and :focus-visible states but no
+   :active state at all, so a mouse press or touch-hold gave no
+   confirmation the control registered until the click completed
+   and the data changed (the 1015th tap flash is touch-only and
+   momentary). A scoped accent-tint press state fills that gap.
+   Deliberately class-scoped, not a generic button:active: the
+   semantic press colors already in style.css (reset orange,
+   export, compare, close) keep theirs. The tint is stronger
+   than the 15-18% selected (.active) fill above so pressing an
+   already-selected chip still visibly deepens, and this rule
+   sits after those fills at equal specificity. Disabled
+   controls (attribute or .disabled class) do not react.
+   Forced-colors strips the tint, so press gets a Highlight
+   outline there instead. */
+.chip:not(:disabled):not(.disabled):active,
+.control-btn:not(:disabled):not(.disabled):active,
+.section-nav-link:active,.legend-item:active,
+.density-preset:not(:disabled):not(.disabled):active,
+.pagination-btn:not(:disabled):not(.disabled):active,
+.theme-toggle:not(:disabled):active,
+.top10-mode-btn:not(:disabled):not(.disabled):active,
+.scatter-preset-btn:not(:disabled):not(.disabled):active,
+.neo-year-tab:not(:disabled):not(.disabled):active,
+.role-chip:not(:disabled):not(.disabled):active,
+.anomaly-chip:not(:disabled):not(.disabled):active,
+.af-cat-summary:active,.kbd-hint:not(:disabled):active{
+  background:color-mix(in srgb,var(--accent) 26%,transparent);
+  color:var(--text-primary);border-color:var(--accent)}
+@media (forced-colors: active){
+  .chip:active,.control-btn:active,.section-nav-link:active,
+  .legend-item:active,.density-preset:active,
+  .pagination-btn:active,.theme-toggle:active,
+  .top10-mode-btn:active,.scatter-preset-btn:active,
+  .neo-year-tab:active,.role-chip:active,.anomaly-chip:active,
+  .af-cat-summary:active,.kbd-hint:active{
+    outline:2px solid Highlight;outline-offset:-2px}
+}
