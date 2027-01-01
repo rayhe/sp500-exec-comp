@@ -14107,7 +14107,10 @@ function applyHashState(companies) {
                 var nav = document.getElementById('section-nav');
                 if (nav) {
                     nav.querySelectorAll('.section-nav-link').forEach(function(l) {
-                        l.classList.toggle('active', l.dataset.section === sectionId);
+                        var isCurrent = l.dataset.section === sectionId;
+                        l.classList.toggle('active', isCurrent);
+                        if (isCurrent) { l.setAttribute('aria-current', 'location'); }
+                        else { l.removeAttribute('aria-current'); }
                     });
                 }
             }
@@ -21089,8 +21092,12 @@ function setupDualSparklineTooltips() {
                 pushState();
 
                 // Update active state immediately
-                links.forEach(function(l) { l.classList.remove('active'); });
+                links.forEach(function(l) {
+                    l.classList.remove('active');
+                    l.removeAttribute('aria-current');
+                });
                 link.classList.add('active');
+                link.setAttribute('aria-current', 'location');
 
                 // ARIA announcement
                 var sectionName = link.textContent.trim();
@@ -21137,7 +21144,10 @@ function setupDualSparklineTooltips() {
 
             if (bestSection) {
                 links.forEach(function(l) {
-                    l.classList.toggle('active', l.dataset.section === bestSection);
+                    var isCurrent = l.dataset.section === bestSection;
+                    l.classList.toggle('active', isCurrent);
+                    if (isCurrent) { l.setAttribute('aria-current', 'location'); }
+                    else { l.removeAttribute('aria-current'); }
                 });
 
                 // Scroll the active link into view within the nav bar (for narrow screens)
