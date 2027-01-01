@@ -4027,7 +4027,7 @@ function initNetwork(peerData) {
     function _setPvpRings(on) {
         _pvpRingsEnabled = !!on;
         var toggle = document.getElementById('pvp-ring-toggle');
-        if (toggle) toggle.classList.toggle('active', _pvpRingsEnabled);
+        if (toggle) { toggle.classList.toggle('active', _pvpRingsEnabled); toggle.setAttribute('aria-pressed', _pvpRingsEnabled ? 'true' : 'false'); }
         var legendItem = document.querySelector('.network-legend .legend-item[data-pvp-legend="1"]');
         if (legendItem) {
             legendItem.classList.toggle('legend-active', _pvpRingsEnabled);
@@ -4055,6 +4055,7 @@ function initNetwork(peerData) {
         // Rings default ON: mark the toggle + legend accordingly and disclose the count
         if (toggle) {
             toggle.classList.add('active');
+            toggle.setAttribute('aria-pressed', 'true');
             toggle.title = 'Toggle the cyan ring around nodes with Pay vs Performance (SEC Item 402(v)) data — ' + count + ' companies';
             toggle.addEventListener('click', function() { _setPvpRings(!_pvpRingsEnabled); });
         }

@@ -17777,8 +17777,8 @@ function setupDualSparklineTooltips() {
         // Update button active state
         var absBtn = document.getElementById('rs-mode-abs');
         var deltaBtn = document.getElementById('rs-mode-delta');
-        if (absBtn) absBtn.classList.toggle('active', !_roleSectorDeltaMode);
-        if (deltaBtn) deltaBtn.classList.toggle('active', _roleSectorDeltaMode);
+        if (absBtn) { absBtn.classList.toggle('active', !_roleSectorDeltaMode); absBtn.setAttribute('aria-pressed', !_roleSectorDeltaMode ? 'true' : 'false'); }
+        if (deltaBtn) { deltaBtn.classList.toggle('active', _roleSectorDeltaMode); deltaBtn.setAttribute('aria-pressed', _roleSectorDeltaMode ? 'true' : 'false'); }
         // Update description
         var desc = document.getElementById('role-sector-desc');
         if (desc) {

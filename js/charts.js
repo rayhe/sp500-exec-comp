@@ -191,7 +191,14 @@ function initCharts(companies, trends, compData) {
     setupTrendOverlayToggle();
 }
 
-/* Sync active state of scatter preset buttons to match current dropdowns */
+/* Sync active state of scatter preset buttons to match current dropdowns.
+   1020th review: the chart toggle groups (scatter presets, Top 10
+   mode, trend overlay) plus role-sector mode and the PvP ring toggle
+   marked selection with a visual .active fill only, no aria-pressed,
+   so screen-reader users could not tell which mode/preset/series was
+   on -- same gap the sector/role filter chips had until the 1019th
+   review. Every .active mutation in these groups now mirrors into
+   aria-pressed, and initial HTML states carry it. */
 function _syncPresetActiveState() {
     var xSel = document.getElementById('scatter-x-metric');
     var ySel = document.getElementById('scatter-y-metric');
@@ -200,6 +207,8 @@ function _syncPresetActiveState() {
     document.querySelectorAll('.scatter-preset-btn').forEach(function(btn) {
         var match = btn.dataset.x === curX && btn.dataset.y === curY;
         btn.classList.toggle('active', match);
+        // 1020th review: mirror .active into aria-pressed (see below).
+        btn.setAttribute('aria-pressed', match ? 'true' : 'false');
     });
 }
 
@@ -231,8 +240,9 @@ function setupTop10ModeToggle() {
             if (mode === _top10Mode) return; // already active
             _top10Mode = mode;
             // Update active button state
-            toggleContainer.querySelectorAll('.top10-mode-btn').forEach(function(b) { b.classList.remove('active'); });
+            toggleContainer.querySelectorAll('.top10-mode-btn').forEach(function(b) { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
             btn.classList.add('active');
+            btn.setAttribute('aria-pressed', 'true');
             // Redraw chart with new mode
             drawTop10Chart(_chartData.companies, mode);
         });
@@ -261,6 +271,11 @@ function setupTrendOverlayToggle() {
             } else {
                 btn.classList.toggle('active');
             }
+            // 1020th review: aria-pressed mirrors .active for every
+            // overlay toggle (indexed auto-enables worker+ratio too).
+            toggleContainer.querySelectorAll('.trend-overlay-btn').forEach(function(b) {
+                b.setAttribute('aria-pressed', b.classList.contains('active') ? 'true' : 'false');
+            });
             // Redraw trend chart with new overlay state
             var el = document.getElementById('trend-chart');
             if (el) el.innerHTML = '';

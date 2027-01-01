@@ -293,7 +293,7 @@
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="7" cy="7" r="4"/><circle cx="17" cy="7" r="4"/><circle cx="12" cy="17" r="4"/></svg>
                         Communities
                     </button>
-                    <button class="control-btn pvp-ring-toggle active" id="pvp-ring-toggle" title="Toggle the cyan ring around nodes with Pay vs Performance (SEC Item 402(v)) data">
+                    <button class="control-btn pvp-ring-toggle active" aria-pressed="true" id="pvp-ring-toggle" title="Toggle the cyan ring around nodes with Pay vs Performance (SEC Item 402(v)) data">
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg>
                         PvP Rings
                     </button>
@@ -599,11 +599,11 @@
                 <h2 id="trend-title">Median CEO Pay Trend</h2>
                 <p class="section-desc" id="trend-desc">S&P 500 median CEO total compensation, 2020–2025</p>
                 <div class="trend-overlay-toggle" id="trend-overlay-toggle">
-                    <button class="trend-overlay-btn active" data-series="ceo" title="CEO median total compensation"><svg class="btn-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>CEO Pay</button>
-                    <button class="trend-overlay-btn" data-series="worker" title="Median worker pay (from proxy disclosure)"><svg class="btn-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>Worker Pay</button>
-                    <button class="trend-overlay-btn" data-series="ratio" title="CEO-to-worker pay ratio"><svg class="btn-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>Pay Ratio</button>
+                    <button class="trend-overlay-btn active" aria-pressed="true" data-series="ceo" title="CEO median total compensation"><svg class="btn-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>CEO Pay</button>
+                    <button class="trend-overlay-btn" aria-pressed="false" data-series="worker" title="Median worker pay (from proxy disclosure)"><svg class="btn-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>Worker Pay</button>
+                    <button class="trend-overlay-btn" aria-pressed="false" data-series="ratio" title="CEO-to-worker pay ratio"><svg class="btn-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>Pay Ratio</button>
                     <span class="trend-toggle-divider">|</span>
-                    <button class="trend-overlay-btn trend-index-btn" data-series="indexed" title="Index all series to 100 at base year for direct growth comparison"><svg class="btn-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="4" cy="18" r="1.6"/><polyline points="5.5 18 12 12 20 6"/></svg>Indexed</button>
+                    <button class="trend-overlay-btn trend-index-btn" aria-pressed="false" data-series="indexed" title="Index all series to 100 at base year for direct growth comparison"><svg class="btn-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="4" cy="18" r="1.6"/><polyline points="5.5 18 12 12 20 6"/></svg>Indexed</button>
                 </div>
             </div>
             <div id="trend-chart"></div>
@@ -647,12 +647,12 @@
                 <h2 id="top10-title">Top 10 Highest Paid CEOs</h2>
                 <p class="section-desc" id="top10-desc">FY 2025 total compensation from proxy statements</p>
                 <div class="top10-mode-toggle" id="top10-mode-toggle">
-                    <button class="top10-mode-btn active" data-mode="comp" title="Top 10 by total CEO compensation"><svg class="btn-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Highest Paid</button>
-                    <button class="top10-mode-btn" data-mode="ratio" title="Top 10 by CEO-to-worker pay ratio"><svg class="btn-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>Highest Ratio</button>
-                    <button class="top10-mode-btn" data-mode="raise" title="Top 10 biggest year-over-year raises"><svg class="btn-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>Biggest Raise</button>
-                    <button class="top10-mode-btn" data-mode="cut" title="Top 10 biggest year-over-year pay cuts"><svg class="btn-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>Biggest Cut</button>
-                    <button class="top10-mode-btn" data-mode="worker" title="Top 10 by median worker pay"><svg class="btn-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>Highest Worker Pay</button>
-                    <button class="top10-mode-btn" data-mode="sop" title="Top 10 lowest say-on-pay shareholder approval"><svg class="btn-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8 12 2.5 2.5L16 9"/></svg>Lowest SoP</button>
+                    <button class="top10-mode-btn active" aria-pressed="true" data-mode="comp" title="Top 10 by total CEO compensation"><svg class="btn-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Highest Paid</button>
+                    <button class="top10-mode-btn" aria-pressed="false" data-mode="ratio" title="Top 10 by CEO-to-worker pay ratio"><svg class="btn-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>Highest Ratio</button>
+                    <button class="top10-mode-btn" aria-pressed="false" data-mode="raise" title="Top 10 biggest year-over-year raises"><svg class="btn-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>Biggest Raise</button>
+                    <button class="top10-mode-btn" aria-pressed="false" data-mode="cut" title="Top 10 biggest year-over-year pay cuts"><svg class="btn-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>Biggest Cut</button>
+                    <button class="top10-mode-btn" aria-pressed="false" data-mode="worker" title="Top 10 by median worker pay"><svg class="btn-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>Highest Worker Pay</button>
+                    <button class="top10-mode-btn" aria-pressed="false" data-mode="sop" title="Top 10 lowest say-on-pay shareholder approval"><svg class="btn-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8 12 2.5 2.5L16 9"/></svg>Lowest SoP</button>
                 </div>
             </div>
             <div id="top10-chart"></div>
@@ -924,22 +924,22 @@
                 </div>
                 <div class="scatter-presets" id="scatter-presets">
                     <span class="scatter-presets-label">Presets:</span>
-                    <button class="scatter-preset-btn active" data-x="total_compensation" data-y="pay_ratio" title="Default: CEO pay vs pay ratio">Pay vs Ratio</button>
-                    <button class="scatter-preset-btn" data-x="median_worker_pay" data-y="pay_ratio" title="Worker pay vs CEO-to-worker ratio — reveals whether high ratios come from low worker pay or high CEO pay">Worker vs Ratio</button>
-                    <button class="scatter-preset-btn" data-x="_ceoStockPctSort" data-y="_ceoConcPct" title="Stock awards % vs CEO concentration — do equity-heavy packages concentrate power?">Stock vs Power</button>
-                    <button class="scatter-preset-btn" data-x="total_compensation" data-y="_ceoYoYPct" title="Current pay level vs year-over-year change — are the highest-paid getting bigger raises?">Pay vs Momentum</button>
-                    <button class="scatter-preset-btn" data-x="median_worker_pay" data-y="total_compensation" title="Worker pay vs CEO pay — the fundamental equity question">Worker vs CEO</button>
-                    <button class="scatter-preset-btn" data-x="total_compensation" data-y="_sopApproval" title="CEO total compensation vs say-on-pay approval — do shareholders resist higher pay?">Pay vs SoP</button>
-                    <button class="scatter-preset-btn" data-x="_pageRankScore" data-y="total_compensation" title="PageRank centrality vs CEO pay — do the most central peer-network companies pay more?">Centrality vs Pay</button>
-                    <button class="scatter-preset-btn" data-x="_boardIndepPct" data-y="total_compensation" title="Board independence % vs CEO pay — do more independent boards restrain pay?">Board vs Pay</button>
-                    <button class="scatter-preset-btn" data-x="_ceoTenureYears" data-y="total_compensation" title="CEO tenure vs total compensation — does longer tenure correlate with higher pay?">Tenure vs Pay</button>
-                    <button class="scatter-preset-btn" data-x="_govScore" data-y="total_compensation" title="Governance score vs CEO pay — do well-governed companies pay more or less?">Gov vs Pay</button>
-                    <button class="scatter-preset-btn" data-x="_ceoTenureYears" data-y="_govScore" title="CEO tenure vs governance score — does longer tenure erode governance quality?">Tenure vs Gov</button>
-                    <button class="scatter-preset-btn" data-x="_boardIndepPct" data-y="_govScore" title="Board independence % vs governance score — does independence predict better governance?">Board vs Gov</button>
-                    <button class="scatter-preset-btn" data-x="_gerScore" data-y="total_compensation" title="Governance erosion risk vs CEO pay — are the highest-risk companies also the highest-paid?">GER vs Pay</button>
-                    <button class="scatter-preset-btn" data-x="_ceoVolatility" data-y="total_compensation" title="CEO pay volatility (coefficient of variation) vs total compensation — do higher-paid CEOs have more volatile pay?">Volatility vs Pay</button>
-                    <button class="scatter-preset-btn" data-x="_ceoVolatility" data-y="_govScore" title="CEO pay volatility vs governance score — do poorly governed companies have more volatile pay?">Vol vs Gov</button>
-                    <button class="scatter-preset-btn" data-x="_sopApproval" data-y="_ceoVolatility" title="Say-on-pay approval vs CEO pay volatility — do shareholders punish volatile pay?">SoP vs Vol</button>
+                    <button class="scatter-preset-btn active" aria-pressed="true" data-x="total_compensation" data-y="pay_ratio" title="Default: CEO pay vs pay ratio">Pay vs Ratio</button>
+                    <button class="scatter-preset-btn" aria-pressed="false" data-x="median_worker_pay" data-y="pay_ratio" title="Worker pay vs CEO-to-worker ratio — reveals whether high ratios come from low worker pay or high CEO pay">Worker vs Ratio</button>
+                    <button class="scatter-preset-btn" aria-pressed="false" data-x="_ceoStockPctSort" data-y="_ceoConcPct" title="Stock awards % vs CEO concentration — do equity-heavy packages concentrate power?">Stock vs Power</button>
+                    <button class="scatter-preset-btn" aria-pressed="false" data-x="total_compensation" data-y="_ceoYoYPct" title="Current pay level vs year-over-year change — are the highest-paid getting bigger raises?">Pay vs Momentum</button>
+                    <button class="scatter-preset-btn" aria-pressed="false" data-x="median_worker_pay" data-y="total_compensation" title="Worker pay vs CEO pay — the fundamental equity question">Worker vs CEO</button>
+                    <button class="scatter-preset-btn" aria-pressed="false" data-x="total_compensation" data-y="_sopApproval" title="CEO total compensation vs say-on-pay approval — do shareholders resist higher pay?">Pay vs SoP</button>
+                    <button class="scatter-preset-btn" aria-pressed="false" data-x="_pageRankScore" data-y="total_compensation" title="PageRank centrality vs CEO pay — do the most central peer-network companies pay more?">Centrality vs Pay</button>
+                    <button class="scatter-preset-btn" aria-pressed="false" data-x="_boardIndepPct" data-y="total_compensation" title="Board independence % vs CEO pay — do more independent boards restrain pay?">Board vs Pay</button>
+                    <button class="scatter-preset-btn" aria-pressed="false" data-x="_ceoTenureYears" data-y="total_compensation" title="CEO tenure vs total compensation — does longer tenure correlate with higher pay?">Tenure vs Pay</button>
+                    <button class="scatter-preset-btn" aria-pressed="false" data-x="_govScore" data-y="total_compensation" title="Governance score vs CEO pay — do well-governed companies pay more or less?">Gov vs Pay</button>
+                    <button class="scatter-preset-btn" aria-pressed="false" data-x="_ceoTenureYears" data-y="_govScore" title="CEO tenure vs governance score — does longer tenure erode governance quality?">Tenure vs Gov</button>
+                    <button class="scatter-preset-btn" aria-pressed="false" data-x="_boardIndepPct" data-y="_govScore" title="Board independence % vs governance score — does independence predict better governance?">Board vs Gov</button>
+                    <button class="scatter-preset-btn" aria-pressed="false" data-x="_gerScore" data-y="total_compensation" title="Governance erosion risk vs CEO pay — are the highest-risk companies also the highest-paid?">GER vs Pay</button>
+                    <button class="scatter-preset-btn" aria-pressed="false" data-x="_ceoVolatility" data-y="total_compensation" title="CEO pay volatility (coefficient of variation) vs total compensation — do higher-paid CEOs have more volatile pay?">Volatility vs Pay</button>
+                    <button class="scatter-preset-btn" aria-pressed="false" data-x="_ceoVolatility" data-y="_govScore" title="CEO pay volatility vs governance score — do poorly governed companies have more volatile pay?">Vol vs Gov</button>
+                    <button class="scatter-preset-btn" aria-pressed="false" data-x="_sopApproval" data-y="_ceoVolatility" title="Say-on-pay approval vs CEO pay volatility — do shareholders punish volatile pay?">SoP vs Vol</button>
                 </div>
                 <div class="scatter-toggles">
                     <label class="scatter-toggle">
@@ -1014,8 +1014,8 @@
             <h2>Role Compensation by Sector</h2>
             <p class="section-desc" id="role-sector-desc">Median total compensation for each C-suite role across GICS sectors — revealing how industry context shapes pay at every level. Color intensity is scaled within each role column to highlight sector outliers. Click any cell to filter the table.</p>
             <div class="rs-mode-toggle">
-                <button class="rs-mode-btn active" id="rs-mode-abs" onclick="setRoleSectorMode('absolute')" title="Show absolute median compensation">$ Absolute</button>
-                <button class="rs-mode-btn" id="rs-mode-delta" onclick="setRoleSectorMode('delta')" title="Show ±% vs S&amp;P 500 role median">±% vs Index</button>
+                <button class="rs-mode-btn active" aria-pressed="true" id="rs-mode-abs" onclick="setRoleSectorMode('absolute')" title="Show absolute median compensation">$ Absolute</button>
+                <button class="rs-mode-btn" aria-pressed="false" id="rs-mode-delta" onclick="setRoleSectorMode('delta')" title="Show ±% vs S&amp;P 500 role median">±% vs Index</button>
             </div>
         </div>
         <div id="role-sector-heatmap"></div>
