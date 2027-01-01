@@ -2607,6 +2607,7 @@ function initNetwork(peerData) {
         vel.querySelectorAll('.verification-legend-item[data-tier]').forEach(function(item) {
             var t = item.getAttribute('data-tier');
             item.classList.toggle('verification-legend-active', activeVerificationTier === t);
+            item.setAttribute('aria-pressed', activeVerificationTier === t ? 'true' : 'false');
             item.classList.toggle('verification-legend-dimmed', !!activeVerificationTier && activeVerificationTier !== t);
         });
     }
@@ -2639,7 +2640,9 @@ function initNetwork(peerData) {
                     if (activeLegendSector) {
                         activeLegendSector = null;
                         document.querySelectorAll('.network-legend .legend-item').forEach(function(li) {
+                            if (li.getAttribute('data-pvp-legend') === '1') return;
                             li.classList.remove('legend-active', 'legend-dimmed');
+                            li.setAttribute('aria-pressed', 'false');
                         });
                         updateClusterStats(null);
                     }
@@ -2661,7 +2664,7 @@ function initNetwork(peerData) {
             verificationMode = false;
             activeVerificationTier = null;
             var vt = document.getElementById('verification-toggle');
-            if (vt) vt.classList.remove('active');
+            if (vt) { vt.classList.remove('active'); vt.setAttribute('aria-pressed', 'false'); }
             var vl = document.getElementById('verification-legend');
             if (vl) vl.style.display = 'none';
         }
@@ -3862,6 +3865,12 @@ function initNetwork(peerData) {
             }
             el.setAttribute('tabindex', '0');
             el.setAttribute('role', 'button');
+            if (!el.classList.contains('ngs-ddp-darling-ticker')) {
+                var _pressed = el.classList.contains('legend-active') ||
+                    el.classList.contains('verification-legend-active') ||
+                    el.classList.contains('community-legend-active');
+                el.setAttribute('aria-pressed', _pressed ? 'true' : 'false');
+            }
             el.setAttribute('aria-label', label);
             el.setAttribute('data-kbd-upgraded', '1');
             el.addEventListener('keydown', function(e) {
@@ -4010,6 +4019,7 @@ function initNetwork(peerData) {
                 if (!activeLegendSector) {
                     li.classList.remove('legend-dimmed');
                 }
+                li.setAttribute('aria-pressed', li.classList.contains('legend-active') ? 'true' : 'false');
             });
             if (!activeLegendSector) {
                 legendItems.forEach(function(li) { li.classList.remove('legend-dimmed'); });
@@ -4032,6 +4042,7 @@ function initNetwork(peerData) {
         if (legendItem) {
             legendItem.classList.toggle('legend-active', _pvpRingsEnabled);
             legendItem.classList.toggle('pvp-off', !_pvpRingsEnabled);
+            legendItem.setAttribute('aria-pressed', _pvpRingsEnabled ? 'true' : 'false');
         }
         draw();
         if (typeof announce === 'function') {
@@ -4061,6 +4072,7 @@ function initNetwork(peerData) {
         }
         if (legendItem) {
             legendItem.classList.add('legend-active');
+            legendItem.setAttribute('aria-pressed', 'true');
             legendItem.title = count + ' companies carry Pay vs Performance (SEC Item 402(v)) data — click to toggle the coverage ring';
         }
     })();
@@ -4075,6 +4087,7 @@ function initNetwork(peerData) {
                 li.classList.toggle('legend-active', _pvpRingsEnabled);
                 li.classList.toggle('pvp-off', !_pvpRingsEnabled);
             }
+            li.setAttribute('aria-pressed', li.classList.contains('legend-active') ? 'true' : 'false');
         });
         updateClusterStats(null);
         _updateHeatmapSectorNote();
@@ -4099,21 +4112,21 @@ function initNetwork(peerData) {
             if (compHeatmapMode) _clearCommunityMode();
             if (compHeatmapMode && prHeatmapMode) {
                 prHeatmapMode = false;
-                if (prHeatmapToggle) prHeatmapToggle.classList.remove('active');
+                if (prHeatmapToggle) { prHeatmapToggle.classList.remove('active'); prHeatmapToggle.setAttribute('aria-pressed', 'false'); }
                 if (prHeatmapLegendEl) prHeatmapLegendEl.style.display = 'none';
             }
             if (compHeatmapMode && ccHeatmapMode) {
                 ccHeatmapMode = false;
-                if (ccHeatmapToggle) ccHeatmapToggle.classList.remove('active');
+                if (ccHeatmapToggle) { ccHeatmapToggle.classList.remove('active'); ccHeatmapToggle.setAttribute('aria-pressed', 'false'); }
                 if (ccHeatmapLegendEl) ccHeatmapLegendEl.style.display = 'none';
             }
             if (compHeatmapMode && gerHeatmapMode) {
                 gerHeatmapMode = false;
-                if (gerHeatmapToggle) gerHeatmapToggle.classList.remove('active');
+                if (gerHeatmapToggle) { gerHeatmapToggle.classList.remove('active'); gerHeatmapToggle.setAttribute('aria-pressed', 'false'); }
                 if (gerHeatmapLegendEl) gerHeatmapLegendEl.style.display = 'none';
             }
             if (compHeatmapMode) _clearVerificationMode();
-            compHeatmapToggle.classList.toggle('active', compHeatmapMode);
+            compHeatmapToggle.classList.toggle('active', compHeatmapMode); compHeatmapToggle.setAttribute('aria-pressed', compHeatmapMode ? 'true' : 'false');
 
             // Show heatmap legend when active; keep sector legend visible for filtering
             if (compHeatmapLegendEl) compHeatmapLegendEl.style.display = compHeatmapMode ? 'flex' : 'none';
@@ -4136,21 +4149,21 @@ function initNetwork(peerData) {
             if (prHeatmapMode) _clearCommunityMode();
             if (prHeatmapMode && compHeatmapMode) {
                 compHeatmapMode = false;
-                if (compHeatmapToggle) compHeatmapToggle.classList.remove('active');
+                if (compHeatmapToggle) { compHeatmapToggle.classList.remove('active'); compHeatmapToggle.setAttribute('aria-pressed', 'false'); }
                 if (compHeatmapLegendEl) compHeatmapLegendEl.style.display = 'none';
             }
             if (prHeatmapMode && ccHeatmapMode) {
                 ccHeatmapMode = false;
-                if (ccHeatmapToggle) ccHeatmapToggle.classList.remove('active');
+                if (ccHeatmapToggle) { ccHeatmapToggle.classList.remove('active'); ccHeatmapToggle.setAttribute('aria-pressed', 'false'); }
                 if (ccHeatmapLegendEl) ccHeatmapLegendEl.style.display = 'none';
             }
             if (prHeatmapMode && gerHeatmapMode) {
                 gerHeatmapMode = false;
-                if (gerHeatmapToggle) gerHeatmapToggle.classList.remove('active');
+                if (gerHeatmapToggle) { gerHeatmapToggle.classList.remove('active'); gerHeatmapToggle.setAttribute('aria-pressed', 'false'); }
                 if (gerHeatmapLegendEl) gerHeatmapLegendEl.style.display = 'none';
             }
             if (prHeatmapMode) _clearVerificationMode();
-            prHeatmapToggle.classList.toggle('active', prHeatmapMode);
+            prHeatmapToggle.classList.toggle('active', prHeatmapMode); prHeatmapToggle.setAttribute('aria-pressed', prHeatmapMode ? 'true' : 'false');
             if (prHeatmapLegendEl) prHeatmapLegendEl.style.display = prHeatmapMode ? 'flex' : 'none';
             draw();
             announce(prHeatmapMode ? 'PageRank centrality heatmap enabled' : 'Sector coloring restored');
@@ -4166,21 +4179,21 @@ function initNetwork(peerData) {
             if (ccHeatmapMode) _clearCommunityMode();
             if (ccHeatmapMode && compHeatmapMode) {
                 compHeatmapMode = false;
-                if (compHeatmapToggle) compHeatmapToggle.classList.remove('active');
+                if (compHeatmapToggle) { compHeatmapToggle.classList.remove('active'); compHeatmapToggle.setAttribute('aria-pressed', 'false'); }
                 if (compHeatmapLegendEl) compHeatmapLegendEl.style.display = 'none';
             }
             if (ccHeatmapMode && prHeatmapMode) {
                 prHeatmapMode = false;
-                if (prHeatmapToggle) prHeatmapToggle.classList.remove('active');
+                if (prHeatmapToggle) { prHeatmapToggle.classList.remove('active'); prHeatmapToggle.setAttribute('aria-pressed', 'false'); }
                 if (prHeatmapLegendEl) prHeatmapLegendEl.style.display = 'none';
             }
             if (ccHeatmapMode && gerHeatmapMode) {
                 gerHeatmapMode = false;
-                if (gerHeatmapToggle) gerHeatmapToggle.classList.remove('active');
+                if (gerHeatmapToggle) { gerHeatmapToggle.classList.remove('active'); gerHeatmapToggle.setAttribute('aria-pressed', 'false'); }
                 if (gerHeatmapLegendEl) gerHeatmapLegendEl.style.display = 'none';
             }
             if (ccHeatmapMode) _clearVerificationMode();
-            ccHeatmapToggle.classList.toggle('active', ccHeatmapMode);
+            ccHeatmapToggle.classList.toggle('active', ccHeatmapMode); ccHeatmapToggle.setAttribute('aria-pressed', ccHeatmapMode ? 'true' : 'false');
             if (ccHeatmapLegendEl) ccHeatmapLegendEl.style.display = ccHeatmapMode ? 'flex' : 'none';
             // Update node-size legend and recalculate collision force for new radii
             updateNodeSizeLegend();
@@ -4200,21 +4213,21 @@ function initNetwork(peerData) {
             if (gerHeatmapMode) _clearCommunityMode();
             if (gerHeatmapMode && compHeatmapMode) {
                 compHeatmapMode = false;
-                if (compHeatmapToggle) compHeatmapToggle.classList.remove('active');
+                if (compHeatmapToggle) { compHeatmapToggle.classList.remove('active'); compHeatmapToggle.setAttribute('aria-pressed', 'false'); }
                 if (compHeatmapLegendEl) compHeatmapLegendEl.style.display = 'none';
             }
             if (gerHeatmapMode && prHeatmapMode) {
                 prHeatmapMode = false;
-                if (prHeatmapToggle) prHeatmapToggle.classList.remove('active');
+                if (prHeatmapToggle) { prHeatmapToggle.classList.remove('active'); prHeatmapToggle.setAttribute('aria-pressed', 'false'); }
                 if (prHeatmapLegendEl) prHeatmapLegendEl.style.display = 'none';
             }
             if (gerHeatmapMode && ccHeatmapMode) {
                 ccHeatmapMode = false;
-                if (ccHeatmapToggle) ccHeatmapToggle.classList.remove('active');
+                if (ccHeatmapToggle) { ccHeatmapToggle.classList.remove('active'); ccHeatmapToggle.setAttribute('aria-pressed', 'false'); }
                 if (ccHeatmapLegendEl) ccHeatmapLegendEl.style.display = 'none';
             }
             if (gerHeatmapMode) _clearVerificationMode();
-            gerHeatmapToggle.classList.toggle('active', gerHeatmapMode);
+            gerHeatmapToggle.classList.toggle('active', gerHeatmapMode); gerHeatmapToggle.setAttribute('aria-pressed', gerHeatmapMode ? 'true' : 'false');
             if (gerHeatmapLegendEl) gerHeatmapLegendEl.style.display = gerHeatmapMode ? 'flex' : 'none';
             // Reset threshold when turning off GER mode
             if (!gerHeatmapMode) {
@@ -4393,22 +4406,22 @@ function initNetwork(peerData) {
                 _clearCommunityMode();
                 if (compHeatmapMode) {
                     compHeatmapMode = false;
-                    if (compHeatmapToggle) compHeatmapToggle.classList.remove('active');
+                    if (compHeatmapToggle) { compHeatmapToggle.classList.remove('active'); compHeatmapToggle.setAttribute('aria-pressed', 'false'); }
                     if (compHeatmapLegendEl) compHeatmapLegendEl.style.display = 'none';
                 }
                 if (prHeatmapMode) {
                     prHeatmapMode = false;
-                    if (prHeatmapToggle) prHeatmapToggle.classList.remove('active');
+                    if (prHeatmapToggle) { prHeatmapToggle.classList.remove('active'); prHeatmapToggle.setAttribute('aria-pressed', 'false'); }
                     if (prHeatmapLegendEl) prHeatmapLegendEl.style.display = 'none';
                 }
                 if (ccHeatmapMode) {
                     ccHeatmapMode = false;
-                    if (ccHeatmapToggle) ccHeatmapToggle.classList.remove('active');
+                    if (ccHeatmapToggle) { ccHeatmapToggle.classList.remove('active'); ccHeatmapToggle.setAttribute('aria-pressed', 'false'); }
                     if (ccHeatmapLegendEl) ccHeatmapLegendEl.style.display = 'none';
                 }
                 if (gerHeatmapMode) {
                     gerHeatmapMode = false;
-                    if (gerHeatmapToggle) gerHeatmapToggle.classList.remove('active');
+                    if (gerHeatmapToggle) { gerHeatmapToggle.classList.remove('active'); gerHeatmapToggle.setAttribute('aria-pressed', 'false'); }
                     if (gerHeatmapLegendEl) gerHeatmapLegendEl.style.display = 'none';
                     gerThreshold = 0;
                     var _gs = document.getElementById('ger-threshold-slider');
@@ -4419,7 +4432,7 @@ function initNetwork(peerData) {
                     if (_gc) _gc.textContent = '';
                 }
             }
-            verificationToggle.classList.toggle('active', verificationMode);
+            verificationToggle.classList.toggle('active', verificationMode); verificationToggle.setAttribute('aria-pressed', verificationMode ? 'true' : 'false');
             if (verificationLegendEl) {
                 verificationLegendEl.style.display = verificationMode ? 'block' : 'none';
                 if (verificationMode) _populateVerificationLegend();
@@ -4445,22 +4458,22 @@ function initNetwork(peerData) {
                 _clearVerificationMode();
                 if (compHeatmapMode) {
                     compHeatmapMode = false;
-                    if (compHeatmapToggle) compHeatmapToggle.classList.remove('active');
+                    if (compHeatmapToggle) { compHeatmapToggle.classList.remove('active'); compHeatmapToggle.setAttribute('aria-pressed', 'false'); }
                     if (compHeatmapLegendEl) compHeatmapLegendEl.style.display = 'none';
                 }
                 if (prHeatmapMode) {
                     prHeatmapMode = false;
-                    if (prHeatmapToggle) prHeatmapToggle.classList.remove('active');
+                    if (prHeatmapToggle) { prHeatmapToggle.classList.remove('active'); prHeatmapToggle.setAttribute('aria-pressed', 'false'); }
                     if (prHeatmapLegendEl) prHeatmapLegendEl.style.display = 'none';
                 }
                 if (ccHeatmapMode) {
                     ccHeatmapMode = false;
-                    if (ccHeatmapToggle) ccHeatmapToggle.classList.remove('active');
+                    if (ccHeatmapToggle) { ccHeatmapToggle.classList.remove('active'); ccHeatmapToggle.setAttribute('aria-pressed', 'false'); }
                     if (ccHeatmapLegendEl) ccHeatmapLegendEl.style.display = 'none';
                 }
                 if (gerHeatmapMode) {
                     gerHeatmapMode = false;
-                    if (gerHeatmapToggle) gerHeatmapToggle.classList.remove('active');
+                    if (gerHeatmapToggle) { gerHeatmapToggle.classList.remove('active'); gerHeatmapToggle.setAttribute('aria-pressed', 'false'); }
                     if (gerHeatmapLegendEl) gerHeatmapLegendEl.style.display = 'none';
                     gerThreshold = 0;
                     var _gs = document.getElementById('ger-threshold-slider');
@@ -4471,7 +4484,7 @@ function initNetwork(peerData) {
                     if (_gc) _gc.textContent = '';
                 }
             }
-            communityToggle.classList.toggle('active', communityMode);
+            communityToggle.classList.toggle('active', communityMode); communityToggle.setAttribute('aria-pressed', communityMode ? 'true' : 'false');
             if (communityLegendEl) {
                 communityLegendEl.style.display = communityMode ? 'block' : 'none';
                 if (communityMode) _populateCommunityLegend();
@@ -4502,7 +4515,7 @@ function initNetwork(peerData) {
     function _clearCommunityMode() {
         if (communityMode) {
             communityMode = false;
-            if (communityToggle) communityToggle.classList.remove('active');
+            if (communityToggle) { communityToggle.classList.remove('active'); communityToggle.setAttribute('aria-pressed', 'false'); }
             if (communityLegendEl) communityLegendEl.style.display = 'none';
             _removeCommunityMetrics();
             // Hide scatter community color toggle and uncheck
@@ -4540,7 +4553,7 @@ function initNetwork(peerData) {
             // re-populated on mode toggles, which would otherwise
             // drop the marking.
             var isActiveComm = window._activeCommunityFilter && window._activeCommunityFilter.id === cs.id;
-            html += '<span class="community-legend-item' + (isActiveComm ? ' community-legend-active' : '') + '" data-community="' + cs.id + '" title="' + cs.size + ' companies — top sectors: ' + escapeHtml(cs.sectors.slice(0, 3).map(function(s) { return s.name + ' (' + s.count + ')'; }).join(', ')) + '">';
+            html += '<span class="community-legend-item' + (isActiveComm ? ' community-legend-active' : '') + '" data-community="' + cs.id + '" aria-pressed="' + (isActiveComm ? 'true' : 'false') + '" title="' + cs.size + ' companies — top sectors: ' + escapeHtml(cs.sectors.slice(0, 3).map(function(s) { return s.name + ' (' + s.count + ')'; }).join(', ')) + '">';
             html += '<span class="legend-dot" style="background:' + cs.color + '"></span>';
             html += '<span class="community-legend-label">' + cs.label + '</span>';
             html += '<span class="community-legend-size">' + cs.size + '</span>';
@@ -4567,6 +4580,7 @@ function initNetwork(peerData) {
                 var isActive = item.classList.contains('community-legend-active');
                 communityLegendEl.querySelectorAll('.community-legend-item').forEach(function(el) {
                     el.classList.remove('community-legend-active');
+                    el.setAttribute('aria-pressed', 'false');
                 });
 
                 if (isActive) {
@@ -4583,6 +4597,7 @@ function initNetwork(peerData) {
                 } else {
                     // Set community filter
                     item.classList.add('community-legend-active');
+                    item.setAttribute('aria-pressed', 'true');
                     window._activeCommunityFilter = { tickers: cs.tickers, label: cs.label, id: cid };
                     window._activeCommunityScatterTickers = new Set(cs.tickers);
                     if (typeof window._clearPersistentScatterHighlight === 'function') window._clearPersistentScatterHighlight();
@@ -4855,6 +4870,7 @@ function initNetwork(peerData) {
                 chip.remove();
                 document.querySelectorAll('.community-legend-active').forEach(function(el) {
                     el.classList.remove('community-legend-active');
+                    el.setAttribute('aria-pressed', 'false');
                 });
                 document.querySelectorAll('.cm-data.cm-active').forEach(function(r) {
                     r.classList.remove('cm-active');
@@ -5257,6 +5273,7 @@ function initNetwork(peerData) {
                 if (communityLegendEl) {
                     communityLegendEl.querySelectorAll('.community-legend-item').forEach(function(el) {
                         el.classList.remove('community-legend-active');
+                        el.setAttribute('aria-pressed', 'false');
                     });
                 }
 
@@ -5283,7 +5300,7 @@ function initNetwork(peerData) {
                     // Also activate the matching legend item
                     if (communityLegendEl) {
                         var legendItem = communityLegendEl.querySelector('.community-legend-item[data-community="' + cid + '"]');
-                        if (legendItem) legendItem.classList.add('community-legend-active');
+                        if (legendItem) { legendItem.classList.add('community-legend-active'); legendItem.setAttribute('aria-pressed', 'true'); }
                     }
                     if (typeof announce === 'function') announce('Filtered to ' + cs.tickers.length + ' companies in ' + cs.label);
                     updateCommunityFilterIndicator();

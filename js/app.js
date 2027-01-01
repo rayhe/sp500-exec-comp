@@ -3338,7 +3338,7 @@ function populateInsights(comp, trends, sectorFilter) {
             window._activeCommunityFilter = null;
             // Clear community legend active state
             document.querySelectorAll('.community-legend-active').forEach(function(el) {
-                el.classList.remove('community-legend-active');
+                el.classList.remove('community-legend-active'); el.setAttribute('aria-pressed', 'false');
             });
             // 407th review: the community chip exists now (network.js),
             // so this path must remove it like the quartile block below.
@@ -13851,7 +13851,7 @@ function applyHashState(companies) {
             if (window._updateCommunityFilterIndicator) window._updateCommunityFilterIndicator();
             if (!isNaN(cmId)) {
                 var cmLegendItem = document.querySelector('.community-legend-item[data-community="' + cmId + '"]');
-                if (cmLegendItem) cmLegendItem.classList.add('community-legend-active');
+                if (cmLegendItem) { cmLegendItem.classList.add('community-legend-active'); cmLegendItem.setAttribute('aria-pressed', 'true'); }
                 var cmRow = document.querySelector('.cm-data[data-cm-community="' + cmId + '"]');
                 if (cmRow) cmRow.classList.add('cm-active');
             }
@@ -16476,7 +16476,7 @@ function setupDualSparklineTooltips() {
         var hadLegend = !!document.querySelector('.community-legend-active');
         var hadZone = !!document.querySelector('.cm-bp-zone-clicked');
         document.querySelectorAll('.community-legend-active').forEach(function(el) {
-            el.classList.remove('community-legend-active');
+            el.classList.remove('community-legend-active'); el.setAttribute('aria-pressed', 'false');
         });
         document.querySelectorAll('.cm-bp-zone-clicked').forEach(function(el) {
             el.classList.remove('cm-bp-zone-clicked');
@@ -16852,7 +16852,7 @@ function setupDualSparklineTooltips() {
         if (window._activeCommunityFilter) {
             window._activeCommunityFilter = null;
             document.querySelectorAll('.community-legend-active').forEach(function(el) {
-                el.classList.remove('community-legend-active');
+                el.classList.remove('community-legend-active'); el.setAttribute('aria-pressed', 'false');
             });
             if (window.clearCommunityHighlight) window.clearCommunityHighlight();
             // 407th review: the community chip exists now (network.js),
@@ -20198,7 +20198,7 @@ function setupDualSparklineTooltips() {
         // applyHashState re-marks them when the new hash carries the
         // filter, so clearing here is safe.
         document.querySelectorAll('.community-legend-active').forEach(function(el) {
-            el.classList.remove('community-legend-active');
+            el.classList.remove('community-legend-active'); el.setAttribute('aria-pressed', 'false');
         });
         document.querySelectorAll('.cm-data.cm-active').forEach(function(r) {
             r.classList.remove('cm-active');

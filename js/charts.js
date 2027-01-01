@@ -13173,7 +13173,7 @@ function _renderScatterCommunityLabel(container, totalTickers, visibleDots) {
         window._activeCommunityScatterTickers = null;
         // Clear the active legend state in network
         var legendItems = document.querySelectorAll('.community-legend-item');
-        legendItems.forEach(function(el) { el.classList.remove('community-legend-active'); });
+        legendItems.forEach(function(el) { el.classList.remove('community-legend-active'); el.setAttribute('aria-pressed', 'false'); });
         // Redraw scatter
         container.innerHTML = '';
         if (typeof drawScatterChart === 'function' && window._chartData) drawScatterChart(window._chartData.companies);
