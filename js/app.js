@@ -20455,6 +20455,10 @@ function setupDualSparklineTooltips() {
         if (kbdOverlay) {
             _preFocusElement = document.activeElement;
             kbdOverlay.classList.add('visible');
+            // 1014th review: body scroll lock, matching the methodology
+            // modal; without it wheel/touch over the backdrop (or past
+            // the modal's own scroll end) scrolled the page behind.
+            document.body.style.overflow = 'hidden';
             // Focus the close button so keyboard users can dismiss immediately
             if (kbdCloseBtn) setTimeout(function() { kbdCloseBtn.focus(); }, 50);
         }
@@ -20462,6 +20466,12 @@ function setupDualSparklineTooltips() {
     function hideKbdModal() {
         if (kbdOverlay) {
             kbdOverlay.classList.remove('visible');
+            // Unlock body scroll unless the methodology modal is open
+            // underneath (it holds the same lock; 1014th review).
+            var methOverlay = document.getElementById('methodology-modal-overlay');
+            if (!methOverlay || methOverlay.hidden) {
+                document.body.style.overflow = '';
+            }
             // Return focus to the element that was focused before the modal opened
             if (_preFocusElement && _preFocusElement.isConnected) {
                 _preFocusElement.focus();
@@ -21749,7 +21759,12 @@ function setupDualSparklineTooltips() {
         var overlay = document.getElementById('methodology-modal-overlay');
         if (!overlay) return;
         overlay.hidden = true;
-        document.body.style.overflow = '';
+        // Unlock body scroll unless the kbd modal is open on top of it
+        // (it holds the same lock; 1014th review).
+        var kbdOverlayEl = document.getElementById('kbd-modal-overlay');
+        if (!kbdOverlayEl || !kbdOverlayEl.classList.contains('visible')) {
+            document.body.style.overflow = '';
+        }
         if (typeof announce === 'function') announce('Methodology closed');
     }
 

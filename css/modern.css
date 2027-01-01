@@ -626,3 +626,26 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (forced-colors: active){
   :root{scrollbar-color:auto}
 }
+/* 1014th review: inner scrollers stop chaining scroll to the page.
+   No overscroll-behavior existed anywhere, so scrolling any of the
+   inner overflow containers to its edge handed the gesture to the
+   page behind it: wheel over a modal body or autocomplete list
+   scrolled the dashboard once the list bottomed out, and a
+   horizontal swipe across a wide table wrapper chained into the
+   browser back/forward swipe at the table edge. contain keeps the
+   gesture inside the scroller that received it (local bounce/glow
+   still allowed; this is not none). The page root is deliberately
+   untouched, so pull-to-refresh and normal page overscroll keep
+   working. The kbd modal also lacked the body scroll lock the
+   methodology modal already had, so wheel/touch over its backdrop
+   scrolled the page; app.js now locks body overflow while it is
+   open (and each modal only unlocks if the other is closed). */
+.methodology-modal-body,.kbd-modal,.network-search-results,
+.table-search-results,.sbr-list-wrap{overscroll-behavior:contain}
+.table-wrapper,.neo-table-wrap,.pvp-table-wrap,.pvp-comp-wrap,
+.role-table-wrap,.sector-comp-heatmap-wrapper,
+.role-sector-heatmap-wrapper,.crosstab-wrapper,
+.comparison-chart-container,.community-metrics-panel,
+.community-flow-panel,#cross-sector-corr-chart,
+#sector-corr-deepdive-panel,.section-nav-inner{
+  overscroll-behavior-x:contain}
