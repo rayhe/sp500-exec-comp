@@ -8567,13 +8567,36 @@ function setupSearch(companies) {
     var tsrActiveIdx = -1;
     var _tsrDebounce = null;
 
+    // 1022nd review: the autocomplete was visual-only (no combobox
+    // semantics, arrow-key .active invisible to screen readers). All
+    // show/hide paths go through these helpers so aria-expanded and
+    // aria-activedescendant never drift from the .visible class.
+    function hideSearchSuggestions() {
+        if (searchResultsEl) searchResultsEl.classList.remove('visible');
+        searchInput.setAttribute('aria-expanded', 'false');
+        searchInput.removeAttribute('aria-activedescendant');
+        tsrActiveIdx = -1;
+    }
+    function _syncTsrActive(items) {
+        items.forEach(function(el, i) {
+            var on = i === tsrActiveIdx;
+            el.classList.toggle('active', on);
+            el.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        if (tsrActiveIdx >= 0 && items[tsrActiveIdx]) {
+            searchInput.setAttribute('aria-activedescendant', items[tsrActiveIdx].id);
+        } else {
+            searchInput.removeAttribute('aria-activedescendant');
+        }
+    }
+
     function renderSearchSuggestions(query) {
         if (!searchResultsEl) return;
         searchResultsEl.innerHTML = '';
         tsrActiveIdx = -1;
 
         if (!query || query.length === 0) {
-            searchResultsEl.classList.remove('visible');
+            hideSearchSuggestions();
             return;
         }
 
@@ -8616,13 +8639,16 @@ function setupSearch(companies) {
         var shown = matches.slice(0, 8);
 
         if (shown.length === 0) {
-            searchResultsEl.classList.remove('visible');
+            hideSearchSuggestions();
             return;
         }
 
         shown.forEach(function(c) {
             var div = document.createElement('div');
             div.className = 'table-search-result';
+            div.id = 'tsr-option-' + c.ticker;
+            div.setAttribute('role', 'option');
+            div.setAttribute('aria-selected', 'false');
             div.setAttribute('data-ticker', c.ticker);
             div.innerHTML = '<span class="tsr-ticker">' + c.ticker + '</span>' +
                 '<span class="tsr-info">' +
@@ -8642,6 +8668,7 @@ function setupSearch(companies) {
         if (matches.length > 8) {
             var hint = document.createElement('div');
             hint.className = 'table-search-result';
+            hint.setAttribute('role', 'presentation');
             hint.style.justifyContent = 'center';
             hint.style.color = 'var(--text-muted)';
             hint.style.fontStyle = 'italic';
@@ -8652,11 +8679,13 @@ function setupSearch(companies) {
         }
 
         searchResultsEl.classList.add('visible');
+        searchInput.setAttribute('aria-expanded', 'true');
+        searchInput.removeAttribute('aria-activedescendant');
     }
 
     function selectSearchCompany(company) {
         searchInput.value = company.ticker;
-        searchResultsEl.classList.remove('visible');
+        hideSearchSuggestions();
         searchTerm = company.ticker;
         currentPage = 1;
         renderTable(companies);
@@ -8699,13 +8728,13 @@ function setupSearch(companies) {
         if (e.key === 'ArrowDown') {
             e.preventDefault();
             tsrActiveIdx = Math.min(tsrActiveIdx + 1, items.length - 1);
-            items.forEach(function(el, i) { el.classList.toggle('active', i === tsrActiveIdx); });
+            _syncTsrActive(items);
             // Scroll active item into view within the dropdown
             if (items[tsrActiveIdx]) items[tsrActiveIdx].scrollIntoView({ block: 'nearest' });
         } else if (e.key === 'ArrowUp') {
             e.preventDefault();
             tsrActiveIdx = Math.max(tsrActiveIdx - 1, 0);
-            items.forEach(function(el, i) { el.classList.toggle('active', i === tsrActiveIdx); });
+            _syncTsrActive(items);
             if (items[tsrActiveIdx]) items[tsrActiveIdx].scrollIntoView({ block: 'nearest' });
         } else if (e.key === 'Enter') {
             if (tsrActiveIdx >= 0 && tsrActiveIdx < items.length) {
@@ -8719,7 +8748,7 @@ function setupSearch(companies) {
             // Otherwise let the default input behavior proceed (filter-as-you-type)
         } else if (e.key === 'Escape') {
             if (searchResultsEl.classList.contains('visible')) {
-                searchResultsEl.classList.remove('visible');
+                hideSearchSuggestions();
                 e.stopPropagation(); // Don't let the outer Escape handler fire
             }
         }
@@ -8728,7 +8757,7 @@ function setupSearch(companies) {
     searchInput.addEventListener('blur', function() {
         // Small delay to allow mousedown events on results to fire
         setTimeout(function() {
-            if (searchResultsEl) searchResultsEl.classList.remove('visible');
+            if (searchResultsEl) hideSearchSuggestions();
         }, 150);
     });
 
@@ -16580,7 +16609,11 @@ function setupDualSparklineTooltips() {
         var searchInput = document.getElementById('table-search');
         if (searchInput) searchInput.value = '';
         var searchResults = document.getElementById('table-search-results');
-        if (searchResults) searchResults.style.display = 'none';
+        if (searchResults) searchResults.classList.remove('visible');
+        if (searchInput) {
+            searchInput.setAttribute('aria-expanded', 'false');
+            searchInput.removeAttribute('aria-activedescendant');
+        }
 
         // Reset the PvP-covered toggle (aria-pressed kept in sync with the global)
         if (window._updatePvpOnlyToggle) window._updatePvpOnlyToggle();

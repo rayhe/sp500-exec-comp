@@ -377,8 +377,8 @@
         <div class="table-controls">
             <div class="search-box">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-                <input type="text" id="table-search" placeholder="Search companies, CEOs, tickers... (/)" aria-label="Search companies, CEOs, or tickers" autocomplete="off">
-                <div id="table-search-results" class="table-search-results"></div>
+                <input type="text" id="table-search" placeholder="Search companies, CEOs, tickers... (/)" aria-label="Search companies, CEOs, or tickers" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="table-search-results" aria-autocomplete="list">
+                <div id="table-search-results" class="table-search-results" role="listbox" aria-label="Company suggestions"></div>
             </div>
             <div class="export-btn-group">
                 <button class="export-csv-btn" id="export-csv-btn" title="Download current view as CSV (summary — one row per company)">
