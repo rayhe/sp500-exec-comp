@@ -3974,6 +3974,19 @@ function initNetwork(peerData) {
             if (!label) return;
             el.setAttribute('tabindex', '0');
             el.setAttribute('role', 'button');
+            // 1026th review: rows/zones/sparklines are toggles (filter /
+            // quartile filter / trend lock); seed pressed state from the
+            // visual active class so build-time restored filters read
+            // correctly. cs-node-ticker/path-node-chip are one-shot
+            // actions, not toggles, and get no pressed state.
+            if (el.classList.contains('cm-data') ||
+                el.classList.contains('cm-bp-zone') ||
+                el.classList.contains('cm-sparkline')) {
+                var _cmPressed = el.classList.contains('cm-active') ||
+                    el.classList.contains('cm-bp-zone-clicked') ||
+                    el.classList.contains('cm-sparkline-locked');
+                el.setAttribute('aria-pressed', _cmPressed ? 'true' : 'false');
+            }
             el.setAttribute('aria-label', label);
             el.setAttribute('data-kbd-upgraded', '1');
             el.addEventListener('keydown', function(e) {
@@ -4865,7 +4878,7 @@ function initNetwork(peerData) {
             chip.addEventListener('click', function() {
                 window._activeQuartileFilter = null;
                 chip.remove();
-                if (_communityMetricsEl) _communityMetricsEl.querySelectorAll('.cm-bp-zone-clicked').forEach(function(z) { z.classList.remove('cm-bp-zone-clicked'); });
+                if (_communityMetricsEl) _communityMetricsEl.querySelectorAll('.cm-bp-zone-clicked').forEach(function(z) { z.classList.remove('cm-bp-zone-clicked'); z.setAttribute('aria-pressed', 'false'); });
                 if (typeof renderTable === 'function') renderTable(window._chartData.companies);
                 var scEl = document.getElementById('scatter-chart');
                 if (scEl) scEl.innerHTML = '';
@@ -4913,6 +4926,7 @@ function initNetwork(peerData) {
                 });
                 document.querySelectorAll('.cm-data.cm-active').forEach(function(r) {
                     r.classList.remove('cm-active');
+                    r.setAttribute('aria-pressed', 'false');
                 });
                 if (typeof renderTable === 'function') renderTable(window._chartData.companies);
                 var scEl = document.getElementById('scatter-chart');
@@ -5078,7 +5092,7 @@ function initNetwork(peerData) {
             html += '<div class="cm-cell cm-name-cell">';
             html += '<span class="cm-dot" style="background:' + r.color + '"></span>';
             html += '<span class="cm-label">' + r.label + '</span>';
-            html += '<button class="cm-path-btn" data-cm-path-cid="' + r.id + '" title="Find path to another community" aria-label="Find path from ' + r.label + '">⇄</button>';
+            html += '<button type="button" class="cm-path-btn" data-cm-path-cid="' + r.id + '" aria-pressed="false" title="Find path to another community" aria-label="Find path from ' + r.label + '">⇄</button>';
             html += '</div>';
             // Size
             html += '<div class="cm-cell cm-right">' + r.size + '</div>';
@@ -5326,7 +5340,7 @@ function initNetwork(peerData) {
                     if (typeof announce === 'function') announce('Community filter cleared');
                     updateCommunityFilterIndicator();
                     // Update row highlight
-                    _communityMetricsEl.querySelectorAll('.cm-data').forEach(function(r) { r.classList.remove('cm-active'); });
+                    _communityMetricsEl.querySelectorAll('.cm-data').forEach(function(r) { r.classList.remove('cm-active'); r.setAttribute('aria-pressed', 'false'); });
                 } else {
                     // Set filter
                     window._activeCommunityFilter = { tickers: cs.tickers, label: cs.label, id: cid };
@@ -5344,8 +5358,8 @@ function initNetwork(peerData) {
                     if (typeof announce === 'function') announce('Filtered to ' + cs.tickers.length + ' companies in ' + cs.label);
                     updateCommunityFilterIndicator();
                     // Update row highlight
-                    _communityMetricsEl.querySelectorAll('.cm-data').forEach(function(r) { r.classList.remove('cm-active'); });
-                    row.classList.add('cm-active');
+                    _communityMetricsEl.querySelectorAll('.cm-data').forEach(function(r) { r.classList.remove('cm-active'); r.setAttribute('aria-pressed', 'false'); });
+                    row.classList.add('cm-active'); row.setAttribute('aria-pressed', 'true');
                     // Scroll to table
                     var tableSection = document.getElementById('compensation-table-section');
                     if (tableSection) {
@@ -5434,6 +5448,7 @@ function initNetwork(peerData) {
                 // Clear all clicked states
                 _communityMetricsEl.querySelectorAll('.cm-bp-zone-clicked').forEach(function(z) {
                     z.classList.remove('cm-bp-zone-clicked');
+                    z.setAttribute('aria-pressed', 'false');
                 });
 
                 if (wasActive) {
@@ -5451,7 +5466,7 @@ function initNetwork(peerData) {
                     var zLabel = zone.title.split(':')[0] || 'Quartile';
                     var filterLabel = cs.label + ' ' + zLabel + ' (' + tickers.length + ')';
                     window._activeQuartileFilter = { tickers: tickers, label: filterLabel, communityId: cid, _lo: lo, _hi: hi };
-                    zone.classList.add('cm-bp-zone-clicked');
+                    zone.classList.add('cm-bp-zone-clicked'); zone.setAttribute('aria-pressed', 'true');
                     if (typeof window._clearPersistentScatterHighlight === 'function') window._clearPersistentScatterHighlight();
                     // 394th review: render the chip through the updater
                     // (sector prefix when a sector is already active).
@@ -5539,7 +5554,7 @@ function initNetwork(peerData) {
                     _lockedTrendTickers = null;
                     _lockedTrendCommunityColor = null;
                     _lockedTrendCommunityId = null;
-                    if (_lockedTrendSparkEl) _lockedTrendSparkEl.classList.remove('cm-sparkline-locked');
+                    if (_lockedTrendSparkEl) { _lockedTrendSparkEl.classList.remove('cm-sparkline-locked'); _lockedTrendSparkEl.setAttribute('aria-pressed', 'false'); }
                     _lockedTrendSparkEl = null;
                     // Remove existing tooltip
                     var oldTip = _communityMetricsEl.querySelector('.cm-trend-tooltip');
@@ -5556,7 +5571,7 @@ function initNetwork(peerData) {
                 if (!cs) return;
 
                 // Clear any previous lock
-                if (_lockedTrendSparkEl) _lockedTrendSparkEl.classList.remove('cm-sparkline-locked');
+                if (_lockedTrendSparkEl) { _lockedTrendSparkEl.classList.remove('cm-sparkline-locked'); _lockedTrendSparkEl.setAttribute('aria-pressed', 'false'); }
                 var oldTip2 = _communityMetricsEl.querySelector('.cm-trend-tooltip');
                 if (oldTip2) oldTip2.remove();
 
@@ -5565,7 +5580,7 @@ function initNetwork(peerData) {
                 _lockedTrendCommunityColor = cs.color;
                 _lockedTrendCommunityId = cid;
                 _lockedTrendSparkEl = spark;
-                spark.classList.add('cm-sparkline-locked');
+                spark.classList.add('cm-sparkline-locked'); spark.setAttribute('aria-pressed', 'true');
                 spark.classList.add('cm-sparkline-active');
                 draw();
 
@@ -5613,8 +5628,10 @@ function initNetwork(peerData) {
                     // Highlight this button, clear others
                     _communityMetricsEl.querySelectorAll('.cm-path-btn').forEach(function(b) {
                         b.classList.remove('cm-path-from');
+                        b.setAttribute('aria-pressed', 'false');
                     });
                     btn.classList.add('cm-path-from');
+                    btn.setAttribute('aria-pressed', 'true');
                     // Show all path buttons for similarity heat comparison
                     _communityMetricsEl.classList.add('cm-path-selecting');
                     btn.textContent = '⇤';
@@ -5865,6 +5882,7 @@ function initNetwork(peerData) {
                     _communityMetricsEl.classList.remove('cm-path-selecting');
                     _communityMetricsEl.querySelectorAll('.cm-path-btn').forEach(function(b) {
                         b.classList.remove('cm-path-from');
+                        b.setAttribute('aria-pressed', 'false');
                         b.textContent = '⇄';
                         b.title = 'Find path to another community';
                         // Remove hop badges
@@ -5908,7 +5926,7 @@ function initNetwork(peerData) {
         _lockedTrendTickers = null;
         _lockedTrendCommunityColor = null;
         _lockedTrendCommunityId = null;
-        if (_lockedTrendSparkEl) { _lockedTrendSparkEl.classList.remove('cm-sparkline-locked'); _lockedTrendSparkEl = null; }
+        if (_lockedTrendSparkEl) { _lockedTrendSparkEl.classList.remove('cm-sparkline-locked'); _lockedTrendSparkEl.setAttribute('aria-pressed', 'false'); _lockedTrendSparkEl = null; }
         var _oldTipClean = document.querySelector('.cm-trend-tooltip');
         if (_oldTipClean) _oldTipClean.remove();
         _simEdgeDetails = null;

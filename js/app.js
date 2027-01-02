@@ -3358,7 +3358,7 @@ function populateInsights(comp, trends, sectorFilter) {
             var _qfcReset = document.getElementById('quartile-filter-chip');
             if (_qfcReset) _qfcReset.remove();
             document.querySelectorAll('.cm-bp-zone-clicked').forEach(function(el) {
-                el.classList.remove('cm-bp-zone-clicked');
+                el.classList.remove('cm-bp-zone-clicked'); el.setAttribute('aria-pressed', 'false');
             });
         }
         if (window._activePositionFilter) {
@@ -13869,7 +13869,7 @@ function applyHashState(companies) {
                 var cmLegendItem = document.querySelector('.community-legend-item[data-community="' + cmId + '"]');
                 if (cmLegendItem) { cmLegendItem.classList.add('community-legend-active'); cmLegendItem.setAttribute('aria-pressed', 'true'); }
                 var cmRow = document.querySelector('.cm-data[data-cm-community="' + cmId + '"]');
-                if (cmRow) cmRow.classList.add('cm-active');
+                if (cmRow) { cmRow.classList.add('cm-active'); cmRow.setAttribute('aria-pressed', 'true'); }
             }
         }
     }
@@ -13923,7 +13923,7 @@ function applyHashState(companies) {
         if (window._updateQuartileFilterIndicator) window._updateQuartileFilterIndicator();
         if (!isNaN(qCid) && !isNaN(qLo) && !isNaN(qHi)) {
             document.querySelectorAll('.cm-bp-zone[data-bp-cid="' + qCid + '"]').forEach(function(z) {
-                if (parseFloat(z.dataset.bpLo) === qLo && parseFloat(z.dataset.bpHi) === qHi) z.classList.add('cm-bp-zone-clicked');
+                if (parseFloat(z.dataset.bpLo) === qLo && parseFloat(z.dataset.bpHi) === qHi) { z.classList.add('cm-bp-zone-clicked'); z.setAttribute('aria-pressed', 'true'); }
             });
         }
     }
@@ -16495,7 +16495,7 @@ function setupDualSparklineTooltips() {
             el.classList.remove('community-legend-active'); el.setAttribute('aria-pressed', 'false');
         });
         document.querySelectorAll('.cm-bp-zone-clicked').forEach(function(el) {
-            el.classList.remove('cm-bp-zone-clicked');
+            el.classList.remove('cm-bp-zone-clicked'); el.setAttribute('aria-pressed', 'false');
         });
         window._activeCommunityScatterTickers = null;
         if ((hadScatter || hadLegend || hadZone) && typeof drawScatterChart === 'function' && window._chartData && window._chartData.companies) {
@@ -16527,7 +16527,7 @@ function setupDualSparklineTooltips() {
     // keeps quartile (339th review), so it must NOT call this.
     window.clearQuartileHighlight = function() {
         document.querySelectorAll('.cm-bp-zone-clicked').forEach(function(el) {
-            el.classList.remove('cm-bp-zone-clicked');
+            el.classList.remove('cm-bp-zone-clicked'); el.setAttribute('aria-pressed', 'false');
         });
     };
 
@@ -16881,7 +16881,7 @@ function setupDualSparklineTooltips() {
             var qff2 = document.getElementById('quartile-filter-chip');
             if (qff2) qff2.remove();
             document.querySelectorAll('.cm-bp-zone-clicked').forEach(function(el) {
-                el.classList.remove('cm-bp-zone-clicked');
+                el.classList.remove('cm-bp-zone-clicked'); el.setAttribute('aria-pressed', 'false');
             });
         }
         if (window._activePositionFilter) {
@@ -20217,7 +20217,7 @@ function setupDualSparklineTooltips() {
             el.classList.remove('community-legend-active'); el.setAttribute('aria-pressed', 'false');
         });
         document.querySelectorAll('.cm-data.cm-active').forEach(function(r) {
-            r.classList.remove('cm-active');
+            r.classList.remove('cm-active'); r.setAttribute('aria-pressed', 'false');
         });
         // 410th review: same class as the legend clear above -- a
         // dropped position filter must not leave its detail row
@@ -20234,7 +20234,7 @@ function setupDualSparklineTooltips() {
         // (restore-time query above, or build-time marking in
         // network.js), so clearing here is safe.
         document.querySelectorAll('.cm-bp-zone-clicked').forEach(function(el) {
-            el.classList.remove('cm-bp-zone-clicked');
+            el.classList.remove('cm-bp-zone-clicked'); el.setAttribute('aria-pressed', 'false');
         });
         // 374th review: the strip is a persistent container, not a chip --
         // empty it, never remove it (applyHashState re-fills it via the
