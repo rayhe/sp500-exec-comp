@@ -13869,7 +13869,7 @@ function applyHashState(companies) {
                 var cmLegendItem = document.querySelector('.community-legend-item[data-community="' + cmId + '"]');
                 if (cmLegendItem) { cmLegendItem.classList.add('community-legend-active'); cmLegendItem.setAttribute('aria-pressed', 'true'); }
                 var cmRow = document.querySelector('.cm-data[data-cm-community="' + cmId + '"]');
-                if (cmRow) { cmRow.classList.add('cm-active'); cmRow.setAttribute('aria-pressed', 'true'); }
+                if (cmRow) { cmRow.classList.add('cm-active'); var cmBtn = cmRow.querySelector('.cm-filter-btn'); if (cmBtn) cmBtn.setAttribute('aria-pressed', 'true'); }
             }
         }
     }
@@ -20217,7 +20217,7 @@ function setupDualSparklineTooltips() {
             el.classList.remove('community-legend-active'); el.setAttribute('aria-pressed', 'false');
         });
         document.querySelectorAll('.cm-data.cm-active').forEach(function(r) {
-            r.classList.remove('cm-active'); r.setAttribute('aria-pressed', 'false');
+            r.classList.remove('cm-active'); var cmBtn2 = r.querySelector('.cm-filter-btn'); if (cmBtn2) cmBtn2.setAttribute('aria-pressed', 'false');
         });
         // 410th review: same class as the legend clear above -- a
         // dropped position filter must not leave its detail row

@@ -337,6 +337,11 @@ body.light-mode .cross-sector-pair-select:hover,body.light-mode .cross-sector-pa
 [data-theme="light"] .community-legend-active{background:color-mix(in srgb,var(--accent) 12%,transparent) !important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 35%,transparent)}
 .verification-legend-active{background:color-mix(in srgb,var(--accent) 15%,transparent) !important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 40%,transparent)}
 [data-theme="light"] .verification-legend-active{background:color-mix(in srgb,var(--accent) 12%,transparent) !important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 35%,transparent)}
+/* 1027th review: community-filter toggle is a native button in the name
+   cell (row role=button nested the focusable zones/sparkline/path button);
+   reset to the plain label look it replaces, accent focus ring. */
+.cm-filter-btn{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left;white-space:nowrap;display:inline-flex;align-items:center}
+.cm-filter-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
 .cm-row.cm-active{background:color-mix(in srgb,var(--accent) 12%,transparent);box-shadow:inset 2px 0 0 color-mix(in srgb,var(--accent) 60%,transparent)}
 [data-theme="light"] .cm-row.cm-active{background:color-mix(in srgb,var(--accent) 8%,transparent);box-shadow:inset 2px 0 0 color-mix(in srgb,var(--accent) 50%,transparent)}
 .detail-trajectory-clickable:hover,.detail-trajectory-clickable:focus-visible{background:color-mix(in srgb,var(--accent) 10%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 30%,transparent)}

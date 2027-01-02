@@ -93,7 +93,7 @@ def static_checks():
     css = open(CSS, encoding="utf-8").read()
 
     # S1: native <button> render + click wiring in js/network.js.
-    s1 = ('<button class="cm-path-btn"' in js
+    s1 = ('<button type="button" class="cm-path-btn"' in js
           and 'aria-label="Find path from ' in js
           and "querySelectorAll('.cm-path-btn')" in js
           and "addEventListener('click'" in js)

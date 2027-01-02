@@ -3924,9 +3924,13 @@ function initNetwork(peerData) {
 
     // === Network Residual Click Surfaces → Keyboard (2026-10-11 10:00 PT) ===
     // The last click-only surfaces on the network tab: the community-metrics
-    // table rows (.cm-data), its box-plot quartile zones (.cm-bp-zone) and
-    // pay-trend sparklines (.cm-sparkline), the cluster-stats panel tickers
-    // (.cs-node-ticker), and the path-finder node chips (.path-node-chip).
+    // box-plot quartile zones (.cm-bp-zone) and pay-trend sparklines
+    // (.cm-sparkline), the cluster-stats panel tickers (.cs-node-ticker),
+    // and the path-finder node chips (.path-node-chip). (The metrics rows
+    // themselves left this upgrade in the 1027th review: role=button on a
+    // row containing focusable zones/sparkline/path button is invalid
+    // nested-interactive, so the row toggle is now the real
+    // .cm-filter-btn button in the name cell.)
     // Same pilot contract as _kbdUpgradeNetworkLegendControls: tabindex="0"
     // role="button" with a data-bearing aria-label, data-kbd-upgraded="1",
     // and Enter/Space replays the click (preventDefault + stopPropagation so
@@ -3934,8 +3938,7 @@ function initNetwork(peerData) {
     // the same stopPropagation the mouse click path already uses).
     function _kbdUpgradeNetworkResidualControls(root) {
         if (!root || !root.querySelectorAll) return;
-        var SEL = '.cm-data[data-cm-community], ' +
-            '.cm-bp-zone[data-bp-cid], ' +
+        var SEL = '.cm-bp-zone[data-bp-cid], ' +
             '.cm-sparkline, ' +
             '.cs-node-ticker[data-ticker], ' +
             '.path-node-chip[data-ticker]';
@@ -3948,12 +3951,7 @@ function initNetwork(peerData) {
             if (el.getAttribute('role') === 'button') return;
             var text = (el.textContent || '').replace(/\s+/g, ' ').trim();
             var label = '';
-            if (el.classList.contains('cm-data')) {
-                var nm = el.querySelector('.cm-label');
-                var cname = nm ? nm.textContent.trim()
-                    : ('community ' + el.getAttribute('data-cm-community'));
-                label = cname + ' community - Press Enter to filter the compensation table to this community';
-            } else if (el.classList.contains('cm-bp-zone')) {
+            if (el.classList.contains('cm-bp-zone')) {
                 var zt = el.getAttribute('title') || 'pay range';
                 label = zt + ' - Press Enter to filter the compensation table to this pay range';
             } else if (el.classList.contains('cm-sparkline')) {
@@ -3974,16 +3972,14 @@ function initNetwork(peerData) {
             if (!label) return;
             el.setAttribute('tabindex', '0');
             el.setAttribute('role', 'button');
-            // 1026th review: rows/zones/sparklines are toggles (filter /
-            // quartile filter / trend lock); seed pressed state from the
-            // visual active class so build-time restored filters read
-            // correctly. cs-node-ticker/path-node-chip are one-shot
-            // actions, not toggles, and get no pressed state.
-            if (el.classList.contains('cm-data') ||
-                el.classList.contains('cm-bp-zone') ||
+            // 1026th review: zones/sparklines are toggles (quartile
+            // filter / trend lock); seed pressed state from the visual
+            // active class so build-time restored filters read correctly.
+            // cs-node-ticker/path-node-chip are one-shot actions, not
+            // toggles, and get no pressed state.
+            if (el.classList.contains('cm-bp-zone') ||
                 el.classList.contains('cm-sparkline')) {
-                var _cmPressed = el.classList.contains('cm-active') ||
-                    el.classList.contains('cm-bp-zone-clicked') ||
+                var _cmPressed = el.classList.contains('cm-bp-zone-clicked') ||
                     el.classList.contains('cm-sparkline-locked');
                 el.setAttribute('aria-pressed', _cmPressed ? 'true' : 'false');
             }
@@ -4926,7 +4922,8 @@ function initNetwork(peerData) {
                 });
                 document.querySelectorAll('.cm-data.cm-active').forEach(function(r) {
                     r.classList.remove('cm-active');
-                    r.setAttribute('aria-pressed', 'false');
+                    var _cmBtn = r.querySelector('.cm-filter-btn');
+                    if (_cmBtn) _cmBtn.setAttribute('aria-pressed', 'false');
                 });
                 if (typeof renderTable === 'function') renderTable(window._chartData.companies);
                 var scEl = document.getElementById('scatter-chart');
@@ -5090,8 +5087,18 @@ function initNetwork(peerData) {
             html += '<div class="cm-row cm-data' + (isActiveCmRow ? ' cm-active' : '') + '" data-cm-community="' + r.id + '" data-cm-idx="' + ri + '">';
             // Community name cell with color dot + path button
             html += '<div class="cm-cell cm-name-cell">';
+            // 1027th review: the community-filter toggle is a real button
+            // in the name cell, not role=button on the whole row. The row
+            // also contains focusable quartile zones, the trend sparkline
+            // and the path button; nesting those inside a role=button made
+            // them presentational to assistive tech (nested-interactive)
+            // and the row aria-label hid every data cell. Row click still
+            // toggles for mouse users; this button is the keyboard/AT path
+            // and carries aria-pressed.
+            html += '<button type="button" class="cm-filter-btn" aria-pressed="' + (isActiveCmRow ? 'true' : 'false') + '" aria-label="' + r.label + ' community - filter the compensation table to this community" title="Filter the compensation table to this community">';
             html += '<span class="cm-dot" style="background:' + r.color + '"></span>';
             html += '<span class="cm-label">' + r.label + '</span>';
+            html += '</button>';
             html += '<button type="button" class="cm-path-btn" data-cm-path-cid="' + r.id + '" aria-pressed="false" title="Find path to another community" aria-label="Find path from ' + r.label + '">⇄</button>';
             html += '</div>';
             // Size
@@ -5340,7 +5347,7 @@ function initNetwork(peerData) {
                     if (typeof announce === 'function') announce('Community filter cleared');
                     updateCommunityFilterIndicator();
                     // Update row highlight
-                    _communityMetricsEl.querySelectorAll('.cm-data').forEach(function(r) { r.classList.remove('cm-active'); r.setAttribute('aria-pressed', 'false'); });
+                    _communityMetricsEl.querySelectorAll('.cm-data').forEach(function(r) { r.classList.remove('cm-active'); var b = r.querySelector('.cm-filter-btn'); if (b) b.setAttribute('aria-pressed', 'false'); });
                 } else {
                     // Set filter
                     window._activeCommunityFilter = { tickers: cs.tickers, label: cs.label, id: cid };
@@ -5358,8 +5365,8 @@ function initNetwork(peerData) {
                     if (typeof announce === 'function') announce('Filtered to ' + cs.tickers.length + ' companies in ' + cs.label);
                     updateCommunityFilterIndicator();
                     // Update row highlight
-                    _communityMetricsEl.querySelectorAll('.cm-data').forEach(function(r) { r.classList.remove('cm-active'); r.setAttribute('aria-pressed', 'false'); });
-                    row.classList.add('cm-active'); row.setAttribute('aria-pressed', 'true');
+                    _communityMetricsEl.querySelectorAll('.cm-data').forEach(function(r) { r.classList.remove('cm-active'); var b = r.querySelector('.cm-filter-btn'); if (b) b.setAttribute('aria-pressed', 'false'); });
+                    row.classList.add('cm-active'); var _rowBtn = row.querySelector('.cm-filter-btn'); if (_rowBtn) _rowBtn.setAttribute('aria-pressed', 'true');
                     // Scroll to table
                     var tableSection = document.getElementById('compensation-table-section');
                     if (tableSection) {
@@ -5388,7 +5395,9 @@ function initNetwork(peerData) {
                 draw();
             });
         });
-        // Keyboard pilot (2026-10-11 10:00 PT): rows are click-only surfaces
+        // Keyboard pilot (2026-10-11 10:00 PT): zones/sparklines are
+        // click-only surfaces (rows use the native .cm-filter-btn since
+        // the 1027th review)
         _kbdUpgradeNetworkResidualControls(_communityMetricsEl);
 
         // Wire box plot quartile hover zones — highlight matching companies on network graph
