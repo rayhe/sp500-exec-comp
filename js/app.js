@@ -2865,6 +2865,7 @@ function populateInsights(comp, trends, sectorFilter) {
                 })() +
                 'Longest-tenured: ' + longestCeo.ceo_name + ' (' + longestCeo.ticker + ') at ' + longestCeo._ceoTenureYears + ' years (since ' + longestCeo._ceoTenureStart + ').',
             _tickers: [longestCeo.ticker],
+            actionHint: 'Sort by tenure',
             action: function() {
                 insightResetAndSort('_ceoTenureYears', 'desc');
                 renderTable(companies, {});
@@ -5029,8 +5030,18 @@ function populateInsights(comp, trends, sectorFilter) {
             html += '<div class="corr-legend"><span class="corr-leg-neg">−1 Negative</span><span class="corr-leg-bar"></span><span class="corr-leg-pos">Positive +1</span></div>';
             html += '</div>';
         }
-        if (ins.action && ins.actionHint) {
-            html += '<div class="insight-cta">' + ins.actionHint + ' →</div>';
+        if (ins.action) {
+            // 1028th review: the CTA is a native <button>, not a div inside
+            // a role="button" card. The card contained focusable compare
+            // buttons, clickable bars, corr cells and gov-grade filters, so
+            // the card-level button role made those descendants
+            // presentational to assistive tech and its aria-label hid every
+            // data cell (nested-interactive, same class as the 1027th
+            // community-metrics fix). The button click bubbles to the card
+            // click handler, so mouse and keyboard fire ins.action once.
+            var ctaHint = ins.actionHint || 'View details';
+            var ctaLabel = (ins.label + '. ' + ctaHint).replace(/"/g, '&quot;');
+            html += '<button type="button" class="insight-cta insight-cta-btn" aria-label="' + ctaLabel + '">' + ctaHint + ' →</button>';
         }
         // Add compare buttons for insights that reference specific tickers
         if (ins._tickers && ins._tickers.length > 0) {
@@ -5050,24 +5061,12 @@ function populateInsights(comp, trends, sectorFilter) {
         _upgradeInlineOnclickControls(card);
         if (ins.action) {
             card.style.cursor = 'pointer';
-            // Keyboard pilot (2026-10-09 14:00 PT run): insight cards with a
-            // click action are full keyboard surfaces — one tab stop, role
-            // button, data-bearing aria-label (label + CTA hint), Enter/Space
-            // firing the same action as a click. The e.target === card guard
-            // keeps keys on nested buttons (compare toggles) out of the card
-            // path; e.preventDefault() keeps the single-key global shortcuts
-            // from double-firing.
-            card.setAttribute('tabindex', '0');
-            card.setAttribute('role', 'button');
-            card.setAttribute('aria-label', ins.label + (ins.actionHint ? '. ' + ins.actionHint : ''));
+            // 1028th review: no tabindex/role/aria-label/keydown on the card
+            // itself (nested-interactive: focusable descendants inside a
+            // button role). Keyboard reachability is the native
+            // .insight-cta-btn button above; its click bubbles here, and
+            // nested compare/bar/cell handlers stopPropagation as before.
             card.addEventListener('click', ins.action);
-            card.addEventListener('keydown', function(e) {
-                if (e.target !== card) return;
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    ins.action();
-                }
-            });
         }
         // Wire sector rank chart bar click handlers
         card.querySelectorAll('.src-row').forEach(function(row) {

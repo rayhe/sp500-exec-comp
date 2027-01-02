@@ -9,38 +9,48 @@ renderInsights) as the largest remaining mouse-only surface: the
 "View scatter plot" / "Filter to CEO transitions") had zero keyboard
 reachability — no tabindex, no role, no keydown, no focus ring.
 
-This run makes every .insight-clickable card a full keyboard surface:
+That run made every .insight-clickable card a full keyboard surface
+(tabindex/role/aria-label on the card). The 1028th review replaced that
+contract: a site-wide nested-interactive audit found exactly 21
+role="button" containers with focusable descendants, all insight cards
+(compare buttons, clickable tenure bars, corr cells, gov-grade filters),
+so descendants were presentational to assistive tech and the card
+aria-label hid every data cell. Now:
 
-  1. tabindex="0", role="button", and a data-bearing aria-label
-     ("<label>. <actionHint>") on the card when ins.action is set.
-  2. Enter/Space fires the SAME ins.action the click handler fires.
-     The keydown guards on e.target === card so keys pressed on nested
-     buttons (insight-compare-btn) stay on the button path, and calls
-     e.preventDefault() so document-level single-key shortcuts do not
-     double-fire (the 2026-10-09 double-fire fix convention).
-  3. :focus-visible ring on .insight-clickable uses the --accent
-     convention (compare-btn / sector-bar / donut pilots), and the CTA
-     hint (.insight-cta) reveals on focus just as on hover.
+  1. The card carries no tabindex/role/aria-label/keydown; mouse click
+     anywhere on the card still fires ins.action.
+  2. The CTA hint is a native <button type="button" class="insight-cta
+     insight-cta-btn"> with aria-label "<label>. <actionHint>"; its
+     click bubbles to the card handler, so Enter/Space fire ins.action
+     exactly once. CEO Tenure gained its missing actionHint
+     ("Sort by tenure"); any action card without a hint falls back to
+     "View details" so every clickable card has exactly one CTA button.
+  3. :focus-visible ring on .insight-cta-btn uses the --accent
+     convention and reveals the CTA (opacity 1) on focus as on hover.
 
 Checks:
   A. Static (fast, runs in the pre-commit hook):
-     S1 the ins.action wiring block sets tabindex="0", role="button",
-        and an aria-label built from ins.label + ins.actionHint.
-     S2 a keydown listener handles Enter and Space, guards on
-        e.target === card, calls e.preventDefault(), then ins.action().
-     S3 the original click handler is retained (keyboard/click parity).
-     S4 css/style.css has the .insight-clickable:focus-visible rule
-        with the --accent outline convention plus the .insight-cta
-        opacity reveal on focus.
-     S5 the keyboard additions are attribute-bound (no innerHTML).
+     S1 the CTA build emits a native button with aria-label from
+        ins.label + actionHint, and the ins.action block sets no
+        tabindex/role/aria-label on the card.
+     S2 no card keydown listener (native button activation instead);
+        CEO Tenure carries its "Sort by tenure" hint.
+     S3 the original click handler is retained (keyboard/click parity
+        via CTA click bubbling to it).
+     S4 css/style.css has the .insight-cta-btn reset plus
+        :focus-visible --accent ring with opacity-1 reveal.
+     S5 exactly one innerHTML assignment (card.innerHTML = html) in the
+        spanned block; the CTA rides the existing card build.
   B. Render (headless Chromium via playwright, 1440px desktop, d3 shim):
-     R1 every rendered .insight-clickable card has role="button",
-        tabindex="0", and a non-empty aria-label.
-     R2 pressing Enter on the "Pay vs Performance Alignment" card fires
+     R1 every rendered .insight-clickable card has no role/tabindex/
+        aria-label and exactly one native .insight-cta-btn button with
+        a "<label>. <hint>" aria-label; zero nested-interactive
+        containers in the insights grid.
+     R2 pressing Enter on the "Pay vs Performance Alignment" CTA fires
         its scroll action (stubbed scrollToSectionById records the id)
         — keyboard/click parity for the card action path.
      R3 pressing Enter while focus is on a nested compare button does
-        NOT fire the card action (e.target guard) — the button path is
+        NOT fire the card action (stopPropagation) — the button path is
         handled by the button itself.
      R4 zero JS page errors.
 
@@ -105,8 +115,10 @@ def check(name, ok, detail=""):
 
 
 def action_block(app):
+    # The CTA-build `if (ins.action)` precedes the wiring block; anchor on
+    # the click-handler block (1028th review).
     m = re.search(
-        r"if \(ins\.action\) \{\n([\s\S]*?)\n        \}",
+        r"if \(ins\.action\) \{\n(?:[\s\S]*?)card\.addEventListener\('click', ins\.action\);\n        \}",
         app)
     return m.group(0) if m else None
 
@@ -117,22 +129,20 @@ def static_checks():
     block = action_block(app)
 
     s1 = (block is not None
-          and "card.setAttribute('tabindex', '0')" in block
-          and "card.setAttribute('role', 'button')" in block
-          and "card.setAttribute('aria-label', ins.label" in block
-          and "ins.actionHint" in block)
-    check("S1 ins.action block sets tabindex=0, role=button, aria-label from label+actionHint",
-          s1, "" if s1 else "card keyboard attributes missing from the action block")
+          and "card.setAttribute('tabindex'" not in block
+          and "card.setAttribute('role'" not in block
+          and "card.setAttribute('aria-label'" not in block
+          and '<button type="button" class="insight-cta insight-cta-btn"' in app
+          and "ins.label + '. ' + ctaHint" in app)
+    check("S1 CTA is a native button labelled label+hint; card carries no tabindex/role/aria-label",
+          s1, "" if s1 else "CTA button build missing or card keyboard attributes remain")
 
     s2 = (block is not None
-          and "card.addEventListener('keydown'" in block
-          and "e.target !== card" in block
-          and "e.key === 'Enter'" in block
-          and "e.key === ' '" in block
-          and "e.preventDefault()" in block
-          and "ins.action();" in block)
-    check("S2 Enter/Space keydown guarded on e.target===card, preventDefault, then ins.action()",
-          s2, "" if s2 else "keydown wiring missing or unguarded")
+          and "card.addEventListener('keydown'" not in block
+          and "actionHint: 'Sort by tenure'" in app
+          and "ins.actionHint || 'View details'" in app)
+    check("S2 no card keydown; CEO Tenure hint + View-details fallback present",
+          s2, "" if s2 else "card keydown remains or hint/fallback missing")
 
     s3 = (block is not None
           and "card.addEventListener('click', ins.action)" in block)
@@ -140,20 +150,20 @@ def static_checks():
           s3, "" if s3 else "click handler removed or diverged from ins.action")
 
     m = re.search(
-        r"\.insight-clickable:focus-visible\s*\{([\s\S]*?)\}",
+        r"\.insight-cta-btn:focus-visible\s*\{([\s\S]*?)\}",
         css)
     s4 = (m is not None
           and "outline: 2px solid var(--accent)" in m.group(1)
-          and ".insight-clickable:focus-visible .insight-cta" in css
-          and re.search(
-              r"\.insight-clickable:focus-visible \.insight-cta\s*\{[^}]*opacity: 1",
-              css) is not None)
-    check("S4 :focus-visible --accent ring on .insight-clickable + CTA reveal on focus",
-          s4, "" if s4 else "focus ring or CTA reveal missing or off-convention")
+          and "opacity: 1" in m.group(1)
+          and re.search(r"\.insight-cta-btn\s*\{[^}]*background: none", css) is not None
+          and ".insight-clickable:focus-visible" not in css)
+    check("S4 .insight-cta-btn reset + :focus-visible --accent ring with opacity reveal; no card focus rule",
+          s4, "" if s4 else "CTA button reset/focus rule missing or card focus rule remains")
 
-    s5 = (block is not None and "innerHTML" not in block)
-    check("S5 keyboard additions are attribute-bound (no innerHTML)",
-          s5, "" if s5 else "innerHTML found in the action block")
+    s5 = (block is not None and block.count("innerHTML") == 1
+          and "card.innerHTML = html;" in block)
+    check("S5 exactly one innerHTML assignment (card.innerHTML = html)",
+          s5, "" if s5 else "unexpected innerHTML count in the action block")
 
 
 def free_port():
@@ -201,21 +211,30 @@ def render_checks():
                 timeout=90000)
             pg.wait_for_timeout(1500)
 
-            # R1: every action card is a labelled button with one tab stop.
+            # R1: cards carry no button role; exactly one native CTA
+            # button each; zero nested-interactive in the grid.
             r1info = pg.evaluate("""() => {
               const cards = [...document.querySelectorAll('.insight-clickable')];
-              const bad = c =>
-                c.getAttribute('role') !== 'button' ||
-                c.getAttribute('tabindex') !== '0' ||
-                !(c.getAttribute('aria-label') || '').length;
-              return {n: cards.length, bad: cards.filter(bad).length,
-                      sample: cards[0] ? cards[0].getAttribute('aria-label') : null};
+              const focusSel = 'a[href],button,input,select,textarea,[tabindex]:not([tabindex="-1"]),[role="button"]';
+              let nested = 0;
+              document.querySelectorAll('#insights-grid [role="button"], #insights-grid button').forEach(el => {
+                if (el.querySelectorAll(focusSel).length) nested++;
+              });
+              const bad = c => {
+                const ctas = c.querySelectorAll(':scope .insight-cta-btn');
+                return c.hasAttribute('role') || c.hasAttribute('tabindex') ||
+                  c.hasAttribute('aria-label') || ctas.length !== 1 ||
+                  ctas[0].tagName !== 'BUTTON' || ctas[0].type !== 'button' ||
+                  !(ctas[0].getAttribute('aria-label') || '').includes('. ');
+              };
+              return {n: cards.length, bad: cards.filter(bad).length, nested: nested,
+                      sample: cards[0] ? cards[0].querySelector('.insight-cta-btn').getAttribute('aria-label') : null};
             }""")
-            r1 = (r1info["n"] > 5 and r1info["bad"] == 0)
-            check("R1 all %d insight cards are role=button tabindex=0 with aria-label"
+            r1 = (r1info["n"] > 5 and r1info["bad"] == 0 and r1info["nested"] == 0)
+            check("R1 all %d insight cards: no card role/tabindex/label, one native CTA button, nested=0"
                   % r1info["n"],
-                  r1, ("n=%d bad=%d sample=%r" % (
-                      r1info["n"], r1info["bad"], r1info["sample"]))
+                  r1, ("n=%d bad=%d nested=%d sample=%r" % (
+                      r1info["n"], r1info["bad"], r1info["nested"], r1info["sample"]))
                   if not r1 else "")
 
             # R2: stub the scroll target, Enter on the PvP card fires its
@@ -226,19 +245,19 @@ def render_checks():
                 window.__scrollCalls.push(id); };
             }""")
             pg.evaluate("""() => {
-              const card = [...document.querySelectorAll('.insight-clickable')]
+              const btn = [...document.querySelectorAll('.insight-cta-btn')]
                 .find(c => (c.getAttribute('aria-label') || '')
                   .indexOf('Pay vs Performance Alignment') === 0);
-              if (!card) throw new Error('pvp card not found');
-              card.scrollIntoView({block: 'center'});
-              card.focus();
+              if (!btn) throw new Error('pvp CTA not found');
+              btn.scrollIntoView({block: 'center'});
+              btn.focus();
             }""")
             pg.wait_for_timeout(400)
             pg.keyboard.press("Enter")
             pg.wait_for_timeout(500)
             r2info = pg.evaluate("window.__scrollCalls")
             r2 = (r2info == ["pvp-comparison-section"])
-            check("R2 Enter on Pay-vs-Performance card fires scrollToSectionById('pvp-comparison-section')",
+            check("R2 Enter on Pay-vs-Performance CTA button fires scrollToSectionById('pvp-comparison-section')",
                   r2, "calls recorded: %r" % (r2info,) if not r2 else "")
 
             # R3: Enter on a nested compare button must NOT fire the card
