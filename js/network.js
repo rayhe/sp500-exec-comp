@@ -3555,6 +3555,41 @@ function initNetwork(peerData) {
     var searchResults = document.getElementById('network-search-results');
     var activeIdx = -1;
 
+    // 1024th review: the network search and both path-finder inputs are
+    // comboboxes (mirroring the table search, 1022nd review), but their
+    // dropdowns were visual-only: no combobox/listbox/option semantics,
+    // and arrow-key navigation toggled a visual .active class screen
+    // readers never saw. Every show/hide of the three dropdowns routes
+    // through these helpers so aria-expanded and aria-activedescendant
+    // cannot drift from the .visible class.
+    function _nsrShow(input, results) {
+        results.classList.add('visible');
+        if (input) input.setAttribute('aria-expanded', 'true');
+    }
+    function _nsrHide(input, results) {
+        results.classList.remove('visible');
+        if (input) {
+            input.setAttribute('aria-expanded', 'false');
+            input.removeAttribute('aria-activedescendant');
+        }
+    }
+    function _nsrMakeOption(div, prefix, ticker, disabled) {
+        div.id = prefix + ticker;
+        div.setAttribute('role', 'option');
+        div.setAttribute('aria-selected', 'false');
+        if (disabled) div.setAttribute('aria-disabled', 'true');
+    }
+    function _nsrSyncActive(input, items, idx) {
+        items.forEach(function(el, i) {
+            el.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+        });
+        if (input && idx >= 0 && idx < items.length) {
+            input.setAttribute('aria-activedescendant', items[idx].id);
+        } else if (input) {
+            input.removeAttribute('aria-activedescendant');
+        }
+    }
+
     // Extract heatmap dot color from an .nsr-dot element and return as low-opacity background tint
     function _dotBgTint(dotEl) {
         var bg = dotEl.style.background || dotEl.style.backgroundColor || '';
@@ -3567,12 +3602,13 @@ function initNetwork(peerData) {
         searchResults.innerHTML = '';
         activeIdx = -1;
         if (matches.length === 0) {
-            searchResults.classList.remove('visible');
+            _nsrHide(searchInput, searchResults);
             return;
         }
         matches.forEach(function(n, i) {
             var div = document.createElement('div');
             div.className = 'network-search-result';
+            _nsrMakeOption(div, 'nsr-option-', n.ticker, false);
             var comp = _compLookup[n.ticker];
             var payHtml = '';
             if (comp && comp.total != null && comp.total > 0) {
@@ -3593,7 +3629,7 @@ function initNetwork(peerData) {
             });
             searchResults.appendChild(div);
         });
-        searchResults.classList.add('visible');
+        _nsrShow(searchInput, searchResults);
     }
 
     // Renders an explanatory, non-selectable row when the query names an S&P 500
@@ -3606,12 +3642,13 @@ function initNetwork(peerData) {
         activeIdx = -1;
         var div = document.createElement('div');
         div.className = 'network-search-result network-search-no-node';
+        _nsrMakeOption(div, 'nsr-option-', company.ticker, true);
         div.innerHTML =
             '<span class="nsr-ticker">' + company.ticker + '</span>' +
             '<span class="nsr-name">' + (company.company_name || '') + '</span>' +
             '<span class="nsr-no-node-note">Not in the peer network: no extractable peer-group disclosure in its DEF 14A</span>';
         searchResults.appendChild(div);
-        searchResults.classList.add('visible');
+        _nsrShow(searchInput, searchResults);
     }
 
     function selectSearchNode(node) {
@@ -3621,7 +3658,7 @@ function initNetwork(peerData) {
             if (typeof announce === 'function') announce('Density filter cleared to show ' + node.ticker);
         }
         searchInput.value = node.ticker + ' — ' + node.name;
-        searchResults.classList.remove('visible');
+        _nsrHide(searchInput, searchResults);
 
         // ARIA announcement for network node focus
         var adj = adjacency[node.ticker];
@@ -3713,7 +3750,7 @@ function initNetwork(peerData) {
         searchInput.addEventListener('input', function() {
             var q = searchInput.value.trim().toLowerCase();
             if (q.length === 0) {
-                searchResults.classList.remove('visible');
+                _nsrHide(searchInput, searchResults);
                 // Clear highlight
                 hoveredNode = null;
                 _stopPulseAnimation();
@@ -3773,6 +3810,7 @@ function initNetwork(peerData) {
                     el.classList.toggle('active', i === activeIdx);
                     el.style.backgroundColor = '';
                 });
+                _nsrSyncActive(searchInput, items, activeIdx);
                 if ((compHeatmapMode || prHeatmapMode || ccHeatmapMode || gerHeatmapMode || verificationMode || communityMode) && activeIdx >= 0 && activeIdx < items.length) {
                     var dot = items[activeIdx].querySelector('.nsr-dot');
                     if (dot) items[activeIdx].style.backgroundColor = _dotBgTint(dot);
@@ -3784,6 +3822,7 @@ function initNetwork(peerData) {
                     el.classList.toggle('active', i === activeIdx);
                     el.style.backgroundColor = '';
                 });
+                _nsrSyncActive(searchInput, items, activeIdx);
                 if ((compHeatmapMode || prHeatmapMode || ccHeatmapMode || gerHeatmapMode || verificationMode || communityMode) && activeIdx >= 0 && activeIdx < items.length) {
                     var dot = items[activeIdx].querySelector('.nsr-dot');
                     if (dot) items[activeIdx].style.backgroundColor = _dotBgTint(dot);
@@ -3796,7 +3835,7 @@ function initNetwork(peerData) {
                     items[0].dispatchEvent(new MouseEvent('mousedown'));
                 }
             } else if (e.key === 'Escape') {
-                searchResults.classList.remove('visible');
+                _nsrHide(searchInput, searchResults);
                 searchInput.value = '';
                 _stopPulseAnimation();
                 hoveredNode = null;
@@ -3808,7 +3847,7 @@ function initNetwork(peerData) {
 
         searchInput.addEventListener('blur', function() {
             // Small delay to allow click events on results to fire
-            setTimeout(function() { searchResults.classList.remove('visible'); }, 150);
+            setTimeout(function() { _nsrHide(searchInput, searchResults); }, 150);
         });
 
         searchInput.addEventListener('focus', function() {
@@ -7230,12 +7269,13 @@ function initNetwork(peerData) {
         return matches.slice(0, 6);
     }
 
-    function pfRenderDropdown(matches, container, onSelect) {
+    function pfRenderDropdown(matches, container, onSelect, input, prefix) {
         container.innerHTML = '';
-        if (matches.length === 0) { container.classList.remove('visible'); return; }
+        if (matches.length === 0) { _nsrHide(input, container); return; }
         matches.forEach(function(n) {
             var div = document.createElement('div');
             div.className = 'network-search-result';
+            _nsrMakeOption(div, prefix, n.ticker, false);
             // Contextual color dot — heatmap color in heatmap mode, sector color otherwise
             var dotColor = getNodeColor(n.ticker, n.sector);
             var dotHtml = '<span class="nsr-dot" style="background:' + dotColor + '"></span>';
@@ -7255,7 +7295,7 @@ function initNetwork(peerData) {
             });
             container.appendChild(div);
         });
-        container.classList.add('visible');
+        _nsrShow(input, container);
     }
 
     // Path-finder variant of the network-search no-node explanation: when the
@@ -7264,16 +7304,17 @@ function initNetwork(peerData) {
     // disclosure), render an explanatory, non-selectable row into the given
     // path-finder dropdown container instead of closing it silently. Reuses
     // the .network-search-no-node CSS.
-    function pfRenderNoNodeRow(container, company) {
+    function pfRenderNoNodeRow(container, company, input, prefix) {
         container.innerHTML = '';
         var div = document.createElement('div');
         div.className = 'network-search-result network-search-no-node';
+        _nsrMakeOption(div, prefix, company.ticker, true);
         div.innerHTML =
             '<span class="nsr-ticker">' + company.ticker + '</span>' +
             '<span class="nsr-name">' + (company.company_name || '') + '</span>' +
             '<span class="nsr-no-node-note">Not in the peer network: no extractable peer-group disclosure in its DEF 14A</span>';
         container.appendChild(div);
-        container.classList.add('visible');
+        _nsrShow(input, container);
     }
 
     function pfUpdateGoState() {
@@ -7286,6 +7327,8 @@ function initNetwork(peerData) {
         pfToTicker = null;
         if (pfFromInput) pfFromInput.value = '';
         if (pfToInput) pfToInput.value = '';
+        if (pfFromResults) _nsrHide(pfFromInput, pfFromResults);
+        if (pfToResults) _nsrHide(pfToInput, pfToResults);
         if (pfResult) pfResult.classList.remove('visible');
         pfUpdateGoState();
         // Clear scatter path overlay
@@ -7938,7 +7981,7 @@ function initNetwork(peerData) {
         });
     }
 
-    function pfSetupInput(input, resultsEl, setTicker) {
+    function pfSetupInput(input, resultsEl, setTicker, prefix) {
         if (!input) return;
         input.addEventListener('input', function() {
             var matches = pfMatchNodes(input.value);
@@ -7950,19 +7993,19 @@ function initNetwork(peerData) {
                 var comp = (typeof compData !== 'undefined' && compData && compData.companies) ?
                     compData.companies.find(function(c) { return c.ticker === q; }) : null;
                 if (comp && !nodeMap[q]) {
-                    pfRenderNoNodeRow(resultsEl, comp);
+                    pfRenderNoNodeRow(resultsEl, comp, input, prefix);
                     return;
                 }
             }
             pfRenderDropdown(matches, resultsEl, function(n) {
                 input.value = n.ticker;
-                resultsEl.classList.remove('visible');
+                _nsrHide(input, resultsEl);
                 setTicker(n.ticker);
                 pfUpdateGoState();
-            });
+            }, input, prefix);
         });
         input.addEventListener('blur', function() {
-            setTimeout(function() { resultsEl.classList.remove('visible'); }, 150);
+            setTimeout(function() { _nsrHide(input, resultsEl); }, 150);
         });
         input.addEventListener('focus', function() {
             if (input.value.trim().length > 0) input.dispatchEvent(new Event('input'));
@@ -7981,7 +8024,7 @@ function initNetwork(peerData) {
                     pfExecute();
                 }
             } else if (e.key === 'Escape') {
-                resultsEl.classList.remove('visible');
+                _nsrHide(input, resultsEl);
                 input.blur();
             } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
                 e.preventDefault();
@@ -7992,6 +8035,7 @@ function initNetwork(peerData) {
                     el.classList.toggle('active', i === newIdx);
                     el.style.backgroundColor = '';
                 });
+                _nsrSyncActive(input, items, newIdx);
                 if ((compHeatmapMode || prHeatmapMode || ccHeatmapMode || gerHeatmapMode || verificationMode || communityMode) && newIdx >= 0 && newIdx < items.length) {
                     var dot = items[newIdx].querySelector('.nsr-dot');
                     if (dot) items[newIdx].style.backgroundColor = _dotBgTint(dot);
@@ -8000,8 +8044,8 @@ function initNetwork(peerData) {
         });
     }
 
-    pfSetupInput(pfFromInput, pfFromResults, function(t) { pfFromTicker = t; });
-    pfSetupInput(pfToInput, pfToResults, function(t) { pfToTicker = t; });
+    pfSetupInput(pfFromInput, pfFromResults, function(t) { pfFromTicker = t; }, 'pf-from-option-');
+    pfSetupInput(pfToInput, pfToResults, function(t) { pfToTicker = t; }, 'pf-to-option-');
 
     if (pfGoBtn) {
         pfGoBtn.addEventListener('click', function() { pfExecute(); });

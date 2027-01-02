@@ -225,8 +225,8 @@
         <div class="network-controls">
             <div class="network-search-box">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-                <input type="text" id="network-search" placeholder="Find company in network..." autocomplete="off" aria-label="Search for a company in the peer network">
-                <div id="network-search-results" class="network-search-results"></div>
+                <input type="text" id="network-search" placeholder="Find company in network..." autocomplete="off" aria-label="Search for a company in the peer network" role="combobox" aria-expanded="false" aria-controls="network-search-results" aria-autocomplete="list">
+                <div id="network-search-results" class="network-search-results" role="listbox" aria-label="Network company suggestions"></div>
             </div>
             <button class="control-btn path-finder-toggle" id="path-finder-toggle" aria-expanded="false" aria-controls="path-finder-bar" title="Find shortest peer path between two companies">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="5" cy="12" r="3"/><circle cx="19" cy="12" r="3"/><path d="M8 12h8"/></svg>
@@ -236,16 +236,16 @@
                 <div class="path-finder-input-group">
                     <label class="path-finder-label">From</label>
                     <div class="path-finder-search-box">
-                        <input type="text" id="path-from-input" placeholder="e.g. AAPL" autocomplete="off" aria-label="Path start company">
-                        <div id="path-from-results" class="network-search-results"></div>
+                        <input type="text" id="path-from-input" placeholder="e.g. AAPL" autocomplete="off" aria-label="Path start company" role="combobox" aria-expanded="false" aria-controls="path-from-results" aria-autocomplete="list">
+                        <div id="path-from-results" class="network-search-results" role="listbox" aria-label="Path start company suggestions"></div>
                     </div>
                 </div>
                 <span class="path-finder-arrow">→</span>
                 <div class="path-finder-input-group">
                     <label class="path-finder-label">To</label>
                     <div class="path-finder-search-box">
-                        <input type="text" id="path-to-input" placeholder="e.g. XOM" autocomplete="off" aria-label="Path destination company">
-                        <div id="path-to-results" class="network-search-results"></div>
+                        <input type="text" id="path-to-input" placeholder="e.g. XOM" autocomplete="off" aria-label="Path destination company" role="combobox" aria-expanded="false" aria-controls="path-to-results" aria-autocomplete="list">
+                        <div id="path-to-results" class="network-search-results" role="listbox" aria-label="Path destination company suggestions"></div>
                     </div>
                 </div>
                 <button class="path-finder-go" id="path-finder-go" title="Find path" disabled>Find</button>
