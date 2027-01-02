@@ -8443,12 +8443,22 @@ function renderTable(companies, options) {
     if (!options || !options.suppressAnnounce) announce(announceMsg);
 
     if (totalPages > 1) {
-        var paginationDiv = document.createElement('div');
+        // 1025th review: pagination was a plain div of bare-number
+        // buttons; the current page was marked by the visual .active
+        // fill only, so screen-reader users heard "1, 2, 3..." with no
+        // landmark and no indication of which page they were on. It is
+        // now a labelled nav landmark, page buttons carry "Page N"
+        // labels with aria-current="page" on the current one, and the
+        // ellipsis is hidden from assistive tech.
+        var paginationDiv = document.createElement('nav');
         paginationDiv.className = 'pagination';
+        paginationDiv.setAttribute('aria-label', 'Table pages');
 
         var prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
         prevBtn.className = 'pagination-btn' + (currentPage <= 1 ? ' disabled' : '');
         prevBtn.textContent = '← Prev';
+        prevBtn.setAttribute('aria-label', 'Previous page');
         prevBtn.disabled = currentPage <= 1;
         prevBtn.addEventListener('click', function() {
             if (currentPage > 1) { currentPage--; renderTable(companies); scrollToTable(); }
@@ -8463,11 +8473,15 @@ function renderTable(companies, options) {
                 var ellipsis = document.createElement('span');
                 ellipsis.className = 'pagination-ellipsis';
                 ellipsis.textContent = '…';
+                ellipsis.setAttribute('aria-hidden', 'true');
                 paginationDiv.appendChild(ellipsis);
             } else {
                 var pageBtn = document.createElement('button');
+                pageBtn.type = 'button';
                 pageBtn.className = 'pagination-btn pagination-num' + (p === currentPage ? ' active' : '');
                 pageBtn.textContent = p;
+                pageBtn.setAttribute('aria-label', 'Page ' + p);
+                if (p === currentPage) pageBtn.setAttribute('aria-current', 'page');
                 pageBtn.addEventListener('click', (function(pg) {
                     return function() { currentPage = pg; renderTable(companies); scrollToTable(); };
                 })(p));
@@ -8476,8 +8490,10 @@ function renderTable(companies, options) {
         });
 
         var nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
         nextBtn.className = 'pagination-btn' + (currentPage >= totalPages ? ' disabled' : '');
         nextBtn.textContent = 'Next →';
+        nextBtn.setAttribute('aria-label', 'Next page');
         nextBtn.disabled = currentPage >= totalPages;
         nextBtn.addEventListener('click', function() {
             if (currentPage < totalPages) { currentPage++; renderTable(companies); scrollToTable(); }
